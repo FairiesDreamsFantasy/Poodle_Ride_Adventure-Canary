@@ -1,6 +1,8 @@
 {
-  "name": "Poodle Ride Adventure - Canary Edition",
-  "description": "An experimental Canary edition of Poodle Ride Adventure featuring whimsical poodle rides, fantastical realms, interactive obstacles, customizable poodles, and advanced experimental sandbox toggles.",
+  "name": "Poodle Ride Adventure",
+  "description": "A blind-accessible adventure game promoting an adventure as you ride a poodle.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

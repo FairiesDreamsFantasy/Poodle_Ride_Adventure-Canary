@@ -1,33 +1,48 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, '.', '');
   return {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
-      {
-        name: 'copy-unbundled-src-assets',
-        apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
-        },
-      },
     ],
+    base: './',
+    build: {
+      outDir: 'Poodle_Ride_Adventure',
+      emptyOutDir: true,
+      chunkSizeWarningLimit: 1500,
+      rollupOptions: {
+        output: {
+          inlineDynamicImports: true,
+          entryFileNames: 'Assets/JS/index.js',
+          chunkFileNames: 'Assets/JS/[name].js',
+          assetFileNames: (assetInfo) => {
+            const name = assetInfo.name || '';
+            const lower = name.toLowerCase();
+            if (lower.endsWith('.css')) {
+              if (lower === 'index.css' || lower === 'game_style.css') {
+                return 'Assets/CSS/Game_Style.css';
+              }
+              return 'Assets/CSS/[name][extname]';
+            }
+            if (/\.(png|jpe?g|gif|svg|webp|ico|avif|bmp)$/i.test(lower)) {
+              return 'Assets/Images/[name][extname]';
+            }
+            if (/\.(woff2?|ttf|otf|eot)$/i.test(lower)) {
+              return 'Assets/Fonts/[name][extname]';
+            }
+            if (/\.(mp3|wav|ogg|m4a|flac|mp4|webm)$/i.test(lower)) {
+              return 'Assets/Media/[name][extname]';
+            }
+            return 'Assets/[name][extname]';
+          }
+        }
+      }
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -35,10 +50,8 @@ export default defineConfig(() => {
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
 });
