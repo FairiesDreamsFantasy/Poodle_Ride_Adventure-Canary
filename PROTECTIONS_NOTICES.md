@@ -559,3 +559,8 @@
   - Preserved 100% of White Fox's Beta audio synthesis (`playClassicFoxYip` `1200 -> 800Hz` triangle yip, `playWhiteFoxThumpAtTime` hard `60Hz` sine thump & soft `1500Hz` bandpass grass swish, `playWhiteFoxGait` gait cadence, `playWhiteFoxJump` jump yip + sine sweeps, and pet/lean sounds) in `src/Characters/Foxes/White_Fox/Sounds/` and `src/System/Sound/SFX/Category/Animal/Fox/`.
   - Preserved Beta interaction dialogue (`src/System/UI/Play_Area/Main/Logic/Interaction/Fox/FoxInteractions.ts`) including her collarless guideline check, narration (`Narration/Animal/Fox/`), welcome intro (`Welcome/General/`), 2D/Rider/POV rendering (`Drawing.ts`, `CanvasRenderer.ts`), and both Initial & In-Game Mount Selection (`Other Animals` tab).
   - Guarded every new directory and subdirectory with localized uppercase `AGENTS.md` notices under 2000% Ultra-Broad Protections without altering any crafted/classic/Babylonian poodle logic or Rasta-Manor Level 0.
+
+## 54. Canary Edition Header Branding (`<header><h1>`)
+- **Unified Canary Edition Header Title**:
+  - Updated every screen's `<header><h1>` title (`src/System/Registry/Landing_Page/LandingPageContainer.tsx`, `src/System/UI/Rider_Selection_Screen/Header/index.tsx`, `src/System/UI/Initial_Mount_Selection_Screen/Header/index.tsx`, and `src/System/UI/Play_Area/Header/General/index.tsx`) to display `Canary edition of<br/>Poodle Ride<br/>Adventure` with clean multi-line alignment (`leading-none` / `leading-tight`).
+  - Synchronized `AGENTS.md` notices in `Rider_Selection_Screen/Header/` and `Initial_Mount_Selection_Screen/Header/`.

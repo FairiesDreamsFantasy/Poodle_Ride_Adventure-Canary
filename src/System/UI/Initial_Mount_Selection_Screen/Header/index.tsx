@@ -13,12 +13,12 @@ export const MountSelectionHeader: React.FC<MountSelectionHeaderProps> = ({ onBa
   return (
     <header className="mb-6 flex justify-between items-center border-b border-pink-900/60 pb-4">
       <div>
-        <h1 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-pink-500">
+        <h1 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-pink-500 leading-tight">
           <button
             onClick={onBack}
             className="hover:text-pink-300 transition-colors cursor-pointer text-left"
           >
-            Poodle Ride Adventure
+            Canary edition of<br/>Poodle Ride<br/>Adventure
           </button>
         </h1>
         <p className="text-xs uppercase font-mono tracking-widest text-stone-400 mt-0.5">
