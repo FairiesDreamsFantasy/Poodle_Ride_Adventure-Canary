@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/fairiesd/public_html/Arcade/Poodle_Ride_Adventure
+    - export DEPLOYPATH=/home/fairiesd/public_html/Arcade/Poodle_Ride_Adventure/Canary
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/bash scripts/deploy_cpanel.sh

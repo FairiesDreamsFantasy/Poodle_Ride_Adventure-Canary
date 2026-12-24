@@ -3,6 +3,7 @@ name: Build & Deploy Poodle Ride Adventure
 on:
   push:
     branches:
+      - Canary
       - Stable
   workflow_dispatch:
 
@@ -15,7 +16,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    name: Build & Publish Stable Release
+    name: Build & Publish Canary Release
     runs-on: ubuntu-latest
 
     steps:
@@ -78,8 +79,8 @@ jobs:
             exit 0
           fi
 
-          # Commit linearly on top of existing Stable branch history (never main)
+          # Commit linearly on top of existing Canary branch history (never main)
           git commit -m "Production release build ${{ github.sha }}"
 
-          # Push linearly back to the Stable branch only
+          # Push linearly back to the Canary branch only
           git push origin "HEAD:${TARGET_BRANCH}"

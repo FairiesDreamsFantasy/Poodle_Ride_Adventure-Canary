@@ -10,6 +10,7 @@ import {
   PoodleOption
 } from '@/src/System/AI/In-Game/Category/UI/Initial_Mount_Selection_Screen/Poodle/Crafted';
 import { CLASSIC_POODLE_OPTIONS } from '@/src/System/AI/In-Game/Category/UI/Initial_Mount_Selection_Screen/Poodle/Classic';
+import { OTHER_ANIMAL_OPTIONS } from '@/src/System/AI/In-Game/Category/UI/Initial_Mount_Selection_Screen/Other_Animals';
 import { MountSelectionHeader } from './Header';
 import { MountSelectionMain } from './Main';
 import { MountSelectionFooter } from './Footer';
@@ -72,6 +73,7 @@ export const InitialMountSelectionScreen: React.FC<InitialMountSelectionScreenPr
         <MountSelectionMain
           craftedPoodles={CRAFTED_POODLE_OPTIONS}
           classicPoodles={CLASSIC_POODLE_OPTIONS}
+          otherAnimals={OTHER_ANIMAL_OPTIONS}
           selectedPoodle={selectedPoodle}
           onSelectPoodle={handleSelectPoodle}
           onStart={handleStart}

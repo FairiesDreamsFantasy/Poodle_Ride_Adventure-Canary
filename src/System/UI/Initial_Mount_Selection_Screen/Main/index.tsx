@@ -8,6 +8,9 @@ import { PoodleOption } from '@/src/System/AI/In-Game/Category/UI/Initial_Mount_
 import { MountSelectionTabs, MountSelectionTab } from './Tabs';
 import { CraftedPoodleGrid } from '../Poodle/Crafted';
 import { ClassicPoodleGrid } from '../Poodle/Classic';
+import { OtherAnimalGrid } from '../Other_Animals';
+import { OTHER_ANIMAL_OPTIONS } from '@/src/System/AI/In-Game/Category/UI/Initial_Mount_Selection_Screen/Other_Animals';
+import { drawFox } from '@/src/Characters/Foxes/White_Fox/Animations';
 import { MountPagination } from './Pagination';
 import { getPoodleNarration } from '@/src/System/AI/In-Game/Category/Accessibility/Narration/Animal/Poodle';
 import { RiderCharacter } from '@/src/types';
@@ -15,6 +18,7 @@ import { RiderCharacter } from '@/src/types';
 interface MountSelectionMainProps {
   craftedPoodles: PoodleOption[];
   classicPoodles: PoodleOption[];
+  otherAnimals?: PoodleOption[];
   selectedPoodle: PoodleOption;
   onSelectPoodle: (poodle: PoodleOption) => void;
   onStart: (poodle: PoodleOption) => void;
@@ -25,6 +29,7 @@ interface MountSelectionMainProps {
 export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
   craftedPoodles,
   classicPoodles,
+  otherAnimals = OTHER_ANIMAL_OPTIONS,
   selectedPoodle,
   onSelectPoodle,
   onStart,
@@ -36,7 +41,12 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
   const itemsPerPage = 8;
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  const activePoodles = activeTab === 'CRAFTED' ? craftedPoodles : classicPoodles;
+  const activePoodles =
+    activeTab === 'CRAFTED'
+      ? craftedPoodles
+      : activeTab === 'CLASSIC'
+      ? classicPoodles
+      : otherAnimals;
   const totalPages = Math.max(1, Math.ceil(activePoodles.length / itemsPerPage));
   const startIndex = (currentPage - 1) * itemsPerPage;
   const displayedPoodles = activePoodles.slice(startIndex, startIndex + itemsPerPage);
@@ -57,6 +67,20 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
       const time = (Date.now() - startTime) / 1000;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      if (selectedPoodle.id === 'fox' || selectedPoodle.name === 'White Fox') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.4)';
+        ctx.beginPath();
+        ctx.ellipse(canvas.width / 2, canvas.height - 18, 70, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.translate(canvas.width / 2, canvas.height - 22);
+        ctx.scale(0.42, 0.42);
+        drawFox(ctx, 0, 0, Math.sin(time * 4) * 4, time);
+        ctx.restore();
+        animId = requestAnimationFrame(render);
+        return;
+      }
+
       const cx = canvas.width / 2;
       const cy = canvas.height / 2 + 25;
       const breathing = Math.sin(time * 3) * 2;
@@ -70,7 +94,7 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
 
       // Front body sphere
       const bodyGrad = ctx.createRadialGradient(cx - 15, cy - 10, 5, cx, cy, 60);
-      bodyGrad.addColorStop(0, '#ffffff');
+      bodyGrad.addColorStop(0, selectedPoodle.previewColor === '#FFFFFF' ? '#ffffff' : selectedPoodle.previewColor);
       bodyGrad.addColorStop(1, selectedPoodle.previewColor === '#FFFFFF' ? '#e0e0e0' : selectedPoodle.previewColor);
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
@@ -84,7 +108,7 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
       // Head sphere
       const headY = cy - 90;
       const headGrad = ctx.createRadialGradient(cx - 10, headY - 10, 3, cx, headY, 40);
-      headGrad.addColorStop(0, '#ffffff');
+      headGrad.addColorStop(0, selectedPoodle.previewColor === '#FFFFFF' ? '#ffffff' : selectedPoodle.previewColor);
       headGrad.addColorStop(1, selectedPoodle.previewColor === '#FFFFFF' ? '#e5e5e5' : selectedPoodle.previewColor);
       ctx.fillStyle = headGrad;
       ctx.beginPath();
@@ -119,7 +143,17 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
       ctx.fill();
 
       // Nose
-      const noseColor = selectedPoodle.category === 'Classic' ? '#ffb6c1' : selectedPoodle.name.includes('Anninne') ? '#ff6347' : '#ff69b4';
+      const noseColor = selectedPoodle.name.includes('Brown')
+        ? '#3b1e0e'
+        : selectedPoodle.name.includes('Blue')
+        ? '#1e3a8a'
+        : selectedPoodle.name.includes('Lavender')
+        ? '#6b21a8'
+        : selectedPoodle.category === 'Classic'
+        ? '#ffb6c1'
+        : selectedPoodle.name.includes('Anninne')
+        ? '#ff6347'
+        : '#ff69b4';
       ctx.fillStyle = noseColor;
       ctx.beginPath();
       ctx.ellipse(cx, headY + 6, 6, 4, 0, 0, Math.PI * 2);
@@ -162,11 +196,17 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
         onTabChange={(t) => {
           setActiveTab(t);
           setCurrentPage(1);
-          const first = t === 'CRAFTED' ? craftedPoodles[0] : classicPoodles[0];
+          const first =
+            t === 'CRAFTED'
+              ? craftedPoodles[0]
+              : t === 'CLASSIC'
+              ? classicPoodles[0]
+              : otherAnimals[0];
           if (first) onSelectPoodle(first);
         }}
         craftedCount={craftedPoodles.length}
         classicCount={classicPoodles.length}
+        otherCount={otherAnimals.length}
       />
 
       <div className="w-full mb-6">
@@ -176,10 +216,16 @@ export const MountSelectionMain: React.FC<MountSelectionMainProps> = ({
             selectedPoodleId={selectedPoodle.id}
             onSelect={onSelectPoodle}
           />
-        ) : (
+        ) : activeTab === 'CLASSIC' ? (
           <ClassicPoodleGrid
             poodles={displayedPoodles}
             selectedPoodleId={selectedPoodle.id}
+            onSelect={onSelectPoodle}
+          />
+        ) : (
+          <OtherAnimalGrid
+            animals={displayedPoodles}
+            selectedAnimalId={selectedPoodle.id}
             onSelect={onSelectPoodle}
           />
         )}

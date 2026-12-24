@@ -6,7 +6,7 @@
 export interface PoodleOption {
   id: string;
   name: string;
-  category: 'Crafted' | 'Classic';
+  category: 'Crafted' | 'Classic' | 'Other Animals';
   shoulderHeight: string;
   length: string;
   width: string;
@@ -14,7 +14,7 @@ export interface PoodleOption {
   tiara: string;
   collar: string;
   nose: string;
-  barkType: 'BOW' | 'Classic_A';
+  barkType: 'BOW' | 'Classic_A' | 'Fox_Yip';
   movementMode: 'Gallop';
   previewColor: string;
   previewTiaraColor: string;

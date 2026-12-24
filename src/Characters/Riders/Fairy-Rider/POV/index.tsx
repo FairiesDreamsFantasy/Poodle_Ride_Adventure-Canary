@@ -3,6 +3,7 @@
  * Logic for first-person and rider-centric perspectives.
  */
 import { ABIGAY_FUR_RANDOM as FUR_RANDOM_VALUES } from '@/src/Characters/Poodles/Abigay_Rose_Kone/Animations/2-D';
+import { getClassicVisualPalette } from '@/src/Characters/Poodles/Classic/General/ClassicVisualPalettes';
 
 /**
  * Draws the rider's hands and arms from the POV perspective
@@ -116,17 +117,34 @@ export function drawPoodlePOV(
   const centerY = GAME_HEIGHT - 100 + (isJumping ? -50 : 0) + (isLeaning ? 50 : 0);
   
   const isAnninneAmelia = ridingAnimal === 'Anninne-Amelia Rose Julisus';
-  
+  const classicPalette = getClassicVisualPalette(ridingAnimal);
+
   // Dynamic scaling for immersion (Head feels closer when leaning)
   const headScale = isLeaning ? 1.1 : 1.0;
   const headOffset = isLeaning ? 20 : 0;
-  
-  // Custom colors for Anninne-Amelia
-  const headColor = isAnninneAmelia ? "#ffffff" : "#ffffff"; // Both are white
-  const earColor = isAnninneAmelia ? "#ff8c00" : "#f5f5f5"; // Orange wavy hair for Anninne-Amelia
-  const tiaraColor = isAnninneAmelia ? "#ffd700" : "#c71585"; // Gold tiara for Anninne-Amelia
-  const noseColor = isAnninneAmelia ? "#ff6347" : "#ffc0cb"; // Darker pink/orange nose for Anninne-Amelia
-  const collarColor = isAnninneAmelia ? "#ffd700" : "#c71585"; // Gold collar for Anninne-Amelia
+
+  // Custom colors: Crafted Abigay & Anninne-Amelia invariants preserved, modular Classic palettes applied when active
+  const bodyCore = classicPalette ? classicPalette.bodyCore : "#ffffff";
+  const bodyEdge = classicPalette ? classicPalette.bodyEdge : "#e0e0e0";
+  const neckEdge = classicPalette ? classicPalette.neckEdge : "#e0e0e0";
+  const neckCenter = classicPalette ? classicPalette.neckCenter : "#ffffff";
+  const headColor = classicPalette ? classicPalette.headCenter : "#ffffff";
+  const headEdge = classicPalette ? classicPalette.headEdge : (isAnninneAmelia ? "#f5f5f5" : "#f0f0f0");
+  const earColor = classicPalette ? classicPalette.earCenter : (isAnninneAmelia ? "#ff8c00" : "#f5f5f5");
+  const earEdge = classicPalette ? classicPalette.earEdge : (isAnninneAmelia ? "#e67e22" : "#f5f5f5");
+  const tiaraColor = classicPalette ? classicPalette.tiaraEdge : (isAnninneAmelia ? "#ffd700" : "#c71585");
+  const tiaraMidColor = classicPalette ? classicPalette.tiaraMid : (isAnninneAmelia ? "#fffacd" : "#ff69b4");
+  const gemCenterColor = classicPalette ? classicPalette.gemCenter : "#ff69b4";
+  const gemEdgeColor = classicPalette ? classicPalette.gemEdge : "#ff1493";
+  const noseColor = classicPalette ? classicPalette.noseInner : (isAnninneAmelia ? "#ff6347" : "#ffc0cb");
+  const noseMidColor = classicPalette ? classicPalette.noseMid : (isAnninneAmelia ? "#ff7f50" : "#ffb6c1");
+  const noseOuterColor = classicPalette ? classicPalette.noseOuter : (isAnninneAmelia ? "#ff4500" : "#ff69b4");
+  const collarColor = classicPalette ? classicPalette.collarEdge : (isAnninneAmelia ? "#ffd700" : "#c71585");
+  const collarMidColor = classicPalette ? classicPalette.collarMid : (isAnninneAmelia ? "#fffacd" : "#ff69b4");
+  const diamondAccentColor = classicPalette ? classicPalette.diamondAccent : "#ffffff";
+  const charmCenterColor = classicPalette ? classicPalette.charmCenter : "#e0ffff";
+  const charmEdgeColor = classicPalette ? classicPalette.charmEdge : "#afeeee";
+  const shimmerRgb = classicPalette ? classicPalette.shimmerRgb : "255, 255, 255";
 
   // Iconic 1-2-3 Gallop Rhythm Bounce (Subtle idle movement)
   const gallopTime = (time * 1000) % 400;
@@ -141,8 +159,8 @@ export function drawPoodlePOV(
   // Poodle Body (Front sphere visible in POV - 3D Shaded)
   const breathing = Math.sin(time * 3) * 2;
   const bodyGrad = ctx.createRadialGradient(centerX - 30, centerY + 30 + poodleYOffset, 10, centerX, centerY + 50 + poodleYOffset, 120 + breathing);
-  bodyGrad.addColorStop(0, "#ffffff");
-  bodyGrad.addColorStop(1, "#e0e0e0");
+  bodyGrad.addColorStop(0, bodyCore);
+  bodyGrad.addColorStop(1, bodyEdge);
   ctx.fillStyle = bodyGrad;
   ctx.beginPath();
   ctx.ellipse(centerX, centerY + 50 + poodleYOffset, 100 + breathing * 0.5, 80 + breathing * 0.5, 0, 0, Math.PI * 2);
@@ -150,7 +168,7 @@ export function drawPoodlePOV(
 
   // Fur Shimmer (Subtle 3D highlights)
   const shimmer = Math.sin(time * 2) * 0.1 + 0.5;
-  ctx.strokeStyle = `rgba(255, 255, 255, ${shimmer})`;
+  ctx.strokeStyle = `rgba(${shimmerRgb}, ${shimmer})`;
   ctx.lineWidth = 1.5;
   for(let i=0; i<40; i++) {
     const { angle, r2 } = FUR_RANDOM_VALUES[i % 100];
@@ -164,9 +182,9 @@ export function drawPoodlePOV(
   // Neck (Shaded Cylinder - Sturdy and majestic)
   const neckWidth = 80 * headScale;
   const neckGrad = ctx.createLinearGradient(centerX - neckWidth/2, centerY - 160 + headOffset + poodleYOffset, centerX + neckWidth/2, centerY - 160 + headOffset + poodleYOffset);
-  neckGrad.addColorStop(0, "#e0e0e0");
-  neckGrad.addColorStop(0.5, "#ffffff");
-  neckGrad.addColorStop(1, "#e0e0e0");
+  neckGrad.addColorStop(0, neckEdge);
+  neckGrad.addColorStop(0.5, neckCenter);
+  neckGrad.addColorStop(1, neckEdge);
   ctx.fillStyle = neckGrad;
   ctx.fillRect(centerX - neckWidth/2, centerY - 160 + headOffset + poodleYOffset, neckWidth, 110 * headScale);
   
@@ -175,7 +193,7 @@ export function drawPoodlePOV(
   const headY = centerY - 210 + headOffset + poodleYOffset;
   const headGrad = ctx.createRadialGradient(centerX - 20 * headScale, headY - 15 * headScale, 5 * headScale, centerX, headY, headRadius);
   headGrad.addColorStop(0, headColor);
-  headGrad.addColorStop(1, isAnninneAmelia ? "#f5f5f5" : "#f0f0f0");
+  headGrad.addColorStop(1, headEdge);
   ctx.fillStyle = headGrad;
   ctx.beginPath();
   ctx.arc(centerX, headY, headRadius, 0, Math.PI * 2);
@@ -190,7 +208,7 @@ export function drawPoodlePOV(
   const leftEarY = centerY - 190 + headOffset + poodleYOffset;
   const leftEarGrad = ctx.createRadialGradient(leftEarX, leftEarY, 5 * headScale, leftEarX, leftEarY, 95 * headScale);
   leftEarGrad.addColorStop(0, earColor);
-  leftEarGrad.addColorStop(1, isAnninneAmelia ? "#e67e22" : "#f5f5f5");
+  leftEarGrad.addColorStop(1, earEdge);
   ctx.fillStyle = leftEarGrad;
   ctx.beginPath();
   ctx.ellipse(leftEarX, leftEarY, 40 * headScale, 90 * headScale, Math.PI / 12 + earSway, 0, Math.PI * 2);
@@ -201,7 +219,7 @@ export function drawPoodlePOV(
   const rightEarY = centerY - 190 + headOffset + poodleYOffset;
   const rightEarGrad = ctx.createRadialGradient(rightEarX, rightEarY, 5 * headScale, rightEarX, rightEarY, 95 * headScale);
   rightEarGrad.addColorStop(0, earColor);
-  rightEarGrad.addColorStop(1, isAnninneAmelia ? "#e67e22" : "#f5f5f5");
+  rightEarGrad.addColorStop(1, earEdge);
   ctx.fillStyle = rightEarGrad;
   ctx.beginPath();
   ctx.ellipse(rightEarX, rightEarY, 40 * headScale, 90 * headScale, -Math.PI / 12 - earSway, 0, Math.PI * 2);
@@ -212,7 +230,7 @@ export function drawPoodlePOV(
   const tiaraY = centerY - 270 + headOffset + poodleYOffset;
   const tiaraGrad = ctx.createLinearGradient(centerX - tiaraWidth, tiaraY - 50 * headScale, centerX + tiaraWidth, tiaraY);
   tiaraGrad.addColorStop(0, tiaraColor);
-  tiaraGrad.addColorStop(0.5, isAnninneAmelia ? "#fffacd" : "#ff69b4");
+  tiaraGrad.addColorStop(0.5, tiaraMidColor);
   tiaraGrad.addColorStop(1, tiaraColor);
   ctx.fillStyle = tiaraGrad;
   ctx.beginPath();
@@ -242,10 +260,10 @@ export function drawPoodlePOV(
     ctx.closePath();
     ctx.fill();
   } else {
-    // Heart gem for Abigay
+    // Heart gem for Abigay / Classic Poodles
     const gemGrad = ctx.createRadialGradient(centerX - 1 * headScale, gemY - 1 * headScale, 0.5 * headScale, centerX, gemY, (gemRadius + gemPulse));
-    gemGrad.addColorStop(0, "#ff69b4");
-    gemGrad.addColorStop(1, "#ff1493");
+    gemGrad.addColorStop(0, gemCenterColor);
+    gemGrad.addColorStop(1, gemEdgeColor);
     ctx.fillStyle = gemGrad;
     ctx.beginPath();
     ctx.arc(centerX, gemY, gemRadius, 0, Math.PI * 2);
@@ -269,14 +287,14 @@ export function drawPoodlePOV(
     ctx.fill();
   }
  
-  // Pink button nose (No nostrils, warm and dry - Enhanced 3D Rounded Form)
+  // Button nose (Enhanced 3D Rounded Form)
   const noseY = centerY - 200 + headOffset + poodleYOffset;
   const noseWidth = 12 * headScale;
   const noseHeight = 8 * headScale;
   const noseGrad = ctx.createRadialGradient(centerX - 3 * headScale, noseY - 2 * headScale, 2 * headScale, centerX, noseY, noseWidth);
   noseGrad.addColorStop(0, noseColor);
-  noseGrad.addColorStop(0.7, isAnninneAmelia ? "#ff7f50" : "#ffb6c1");
-  noseGrad.addColorStop(1, isAnninneAmelia ? "#ff4500" : "#ff69b4");
+  noseGrad.addColorStop(0.7, noseMidColor);
+  noseGrad.addColorStop(1, noseOuterColor);
   ctx.fillStyle = noseGrad;
   ctx.beginPath();
   ctx.ellipse(centerX, noseY, noseWidth, noseHeight, 0, 0, Math.PI * 2);
@@ -293,18 +311,19 @@ export function drawPoodlePOV(
   ctx.arc(centerX + 4 * headScale, noseY + 2 * headScale, 2 * headScale, 0, Math.PI * 2);
   ctx.fill();
  
-  // Pink Collar with white diamonds and diamond charm (3D Shaded)
+  // Collar with diamonds and diamond charm (3D Shaded)
   const collarY = centerY - 110 + headOffset * 0.5 + poodleYOffset;
   const collarGrad = ctx.createLinearGradient(centerX - 45 * headScale, collarY, centerX - 45 * headScale, collarY + 25 * headScale);
   collarGrad.addColorStop(0, collarColor);
-  collarGrad.addColorStop(0.5, isAnninneAmelia ? "#fffacd" : "#ff69b4");
+  collarGrad.addColorStop(0.5, collarMidColor);
   collarGrad.addColorStop(1, collarColor);
   ctx.fillStyle = collarGrad;
   ctx.fillRect(centerX - 45 * headScale, collarY, 90 * headScale, 25 * headScale);
   
-  // White diamonds (Shiny and precisely placed)
+  // Diamonds (Shiny and precisely placed)
   const sparkle = Math.sin(time * 5) * 0.2 + 0.8;
-  ctx.fillStyle = `rgba(255, 255, 255, ${sparkle})`;
+  ctx.fillStyle = diamondAccentColor;
+  ctx.globalAlpha = sparkle;
   for (let i = 0; i < 3; i++) {
     ctx.beginPath();
     ctx.moveTo(centerX - (30 - i * 30) * headScale, collarY + 12 * headScale);
@@ -314,14 +333,15 @@ export function drawPoodlePOV(
     ctx.closePath();
     ctx.fill();
   }
+  ctx.globalAlpha = 1.0;
  
   // Diamond Charm (Faceted 3D - A symbol of love and partnership)
   const charmY = collarY + 35 * headScale;
   const charmSparkle = Math.cos(time * 4) * 0.3 + 0.7;
   const charmGrad = ctx.createRadialGradient(centerX - 5 * headScale, charmY - 5 * headScale, 2 * headScale, centerX, charmY, 15 * headScale);
   charmGrad.addColorStop(0, `rgba(255, 255, 255, ${charmSparkle})`);
-  charmGrad.addColorStop(0.5, isAnninneAmelia ? "#e0ffff" : "#e0ffff");
-  charmGrad.addColorStop(1, isAnninneAmelia ? "#afeeee" : "#afeeee");
+  charmGrad.addColorStop(0.5, charmCenterColor);
+  charmGrad.addColorStop(1, charmEdgeColor);
   ctx.fillStyle = charmGrad;
   
   if (isAnninneAmelia) {
@@ -334,7 +354,7 @@ export function drawPoodlePOV(
      ctx.closePath();
      ctx.fill();
   } else {
-    // Vertical-ish Diamond Charm for Abigay
+    // Vertical-ish Diamond Charm for Abigay & Classic Poodles
     ctx.beginPath();
     ctx.moveTo(centerX, charmY - 10 * headScale);
     ctx.lineTo(centerX - 15 * headScale, charmY + 5 * headScale);

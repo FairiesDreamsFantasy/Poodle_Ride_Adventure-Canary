@@ -1,5 +1,5 @@
 import { InputContext } from '../../../InputTypes';
-import { getSystemStatusDescription } from '../../../Engine/Scientific_Imports/S/SystemStatus';
+import { getSystemStatusDescription } from '../../../Engine/Core/SystemStatus';
 import { handleWorldInteraction } from '../Common/Interactions';
 import { RIDER_CHARACTERS, FAIRY_RIDER } from '@/src/Characters/Riders/Index';
 import { RiderNarrationEngine } from '@/src/System/AI/In-Game/Category/Accessibility/Narration/Riders';
@@ -32,10 +32,11 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
   // Key H: Show Love
   if (e.code === 'KeyH' && !isShift) {
     if (state.isInventoryOpen || state.isPaused) return true;
+    const companionLabel = state.ridingAnimal === 'White Fox' ? 'White Fox' : 'poodle';
     if (!state.isSpanked) {
-      speak("The poodle nuzzles your hand. She loves you because you treat her with kindness and oppose Babylonian norms.");
+      speak(`The ${companionLabel} nuzzles your hand. She loves you because you treat her with kindness and oppose Babylonian norms.`);
     } else {
-      speak("The poodle seems distant.");
+      speak(`The ${companionLabel} seems distant.`);
     }
     return true;
   }

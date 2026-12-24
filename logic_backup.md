@@ -184,3 +184,80 @@ In the event of automated script interference:
 - **`package-lock.json`, `.github/CODEOWNERS` & `.github/workflows/actions.lock`**: Regenerated `package-lock.json` to sync with `@google/genai@^3.9.0` in `package.json`, added `.github/CODEOWNERS` to protect `.github/`, lockfiles, and build/server configs, added `.github/workflows/actions.lock` (`v0.0.3` schema) pinning `actions/checkout@v4` and `actions/setup-node@v4` to verified SHA1 commits/IDs, and updated `scripts/verify_build_config.mjs` to enforce `actions.lock`, lockfile sync, and Node.js `22` consistency across `ci.yml` and `deploy.yml`.
 - **Surface & Audio Safety**: Completed `MATERIAL_SPECS` and `mapMaterialToSurfaceId` for all 28+ physical materials (eliminating `slate`/`hardwood` collapse), routed generic stone/rock matches in `SpecialEffectsEngine` to `stone`, and added runtime method checks in `SoundManager.playWithSynth`.
 - **Insert AI Modal & Gemini Hardening**: Synced both Insert AI modals (`src/System/Modal/Insert_AI/index.tsx` and `Toolbox/Insert_AI_Modal.tsx`) + `ToolboxMenu` across `GEMINI_API_KEY`, `GEMINI_API_KEY_OVERRIDE`, and `window.GEMINI_API_KEY`; exported `SmartArenaAIGenerator` / `SmartArenas.generateFromTemplate` and `isPlayerGeminiAvailable`; added safe `ThinkingLevel.MINIMAL` and `inlineData.mimeType` handling in `server.ts`.
+
+## 17. Canary Phase One 7-Rider Evolution & Selection Architecture
+- **8 Babylon-Free Rider Profiles & Index (`src/Characters/Riders/`)**:
+  - `FAIRY_RIDER`: Black person, male, 5'4", blue onesie, Rastafarian heritage, vertical blue lines sleeve pattern.
+  - `MARY`: White / Caucasian, female, 6'3", pink onesie with flower patterns, flower accents sleeve pattern, flat silver shoes.
+  - `EDWARD`: Football helmet, red hair, 6'1", green jersey with horizontal yellow stripes, white shoes.
+  - `GEORGE_BLAKE`: Crown, 4'4", beehive yellow hexagons sleeve pattern, green shoes, compact rider.
+  - `ANGELA_BLAKE`: Cinderella pink apron, gold & red tiara, red hair, 6'8", white shoes.
+  - `SEAN_WHITE`: Yellow hat, 3'3", indigo horizontal stripes sleeve pattern, orange shoes, compact rider.
+  - `SHANNON_WHITE`: Silver moon tiara, blonde hair, 5'11.5", blue outfit with white apron trim, white shoes.
+  - `FEMMY`: Rainbow circles & black stripes sleeve pattern, red hair, 3'11", golden shoes, compact rider.
+- **Rider & Initial Mount Selection Screens**:
+  - Integrated `src/System/UI/Rider_Selection_Screen/` (Babylon-Free filters, header/footer controls, quilt grid) and `src/System/UI/Initial_Mount_Selection_Screen/` (Classic & Crafted Poodle tabs, pagination, and preview logic) within the session effects lifecycle.
+
+## 18. Experimental Classic Poodles Modular Architecture
+- **Classic Poodle Expansion (`src/Characters/Poodles/Classic/`)**:
+  - `Classic Brown Female Poodle`: Rich vintage chocolate brown fur (`#a05a2c`), amber tiara, gold collar, dark chocolate wet nose; bark `640/590 Hz` (modulated `600 Hz` @ 112 Hz), 1-2-3 gallop `53/49/44 Hz` (400ms).
+  - `Classic Blue Poodle`: Ethereal frost blue fur (`#bae6fd`), sapphire tiara, silver collar, midnight blue nose; bark `740/685 Hz` (modulated `700 Hz` @ 128 Hz), 1-2-3 gallop `59/55/50 Hz` (400ms).
+  - `Classic Lavender Poodle`: Soft pastel lavender fur (`#f5f3ff`), amethyst tiara, violet collar, soft plum nose; bark `780/720 Hz` (modulated `740 Hz` @ 136 Hz), 1-2-3 gallop `61/57/52 Hz` (400ms).
+  - Fully articulated into dedicated submodules (`General`, `Description`, `Animations`, `Sounds/Synthesizer/{General,Elegant_Bark,Gallop,Movement,Interactions}`) backed by `ClassicSynthesizerFactory.ts` and `ClassicVisualPalettes.ts`, wired across `ClassicSynth`, `AdvancedSynth` FM profiles, `Synthesis64Bit`, `Bark/index.tsx`, `Jump/index.tsx`, `Interactions/index.tsx`, `SFXEngine`, `CLASSIC_POODLES` in-game selection menu, `CLASSIC_INITIAL_MOUNTS`, `InitialMountSelectionAI`, `Narration/Animal/Poodle/Classic/`, `handlePoodleAboutAI`, `Welcome/General/index.tsx`, and `Fairy-Rider/POV/index.tsx`.
+
+## 19. Canary Build Version & 300m Path Arena Obstacle Spacing
+- **Game Version**: `1.0 (Canary build)` (`package.json` `1.0.0-canary`, `CURRENT_GAME_VERSION`).
+- **Minimum Path Obstacle Spacing**: `MIN_PATH_OBSTACLE_SPACING_METERS = 300` (`300 * 3.28084 = 984.252 ft`, `985 ft` integer spacing) enforced by `enforceMinimumPathObstacleSpacing()` in `ObstacleManager.ts`, `Adventure_Path/index.ts`, `SmartLevelsPolyglotBridge.ts`, and `smart_levels.rs` (`JUMPABLE_OBSTACLE_SPAWNING_ENABLED = false` preserved).
+
+## 20. Categorized SFX & Computer Science Consolidation
+- **Categorized SFX Hierarchy**: `src/System/Sound/SFX/Category/Building_Blocks/Doors/Sliding_Door/Crafted/General/` (`SCIENTIFIC_SLIDING_DOOR_VOLUME = 0.73671875`, door acoustic metrics, `createSlidingDoorGainCurve`) + `src/System/Registry/Sound/SFX/Doors/Sliding_Door/Crafted/`; legacy `SFX/Alphabetical/`, `SFX/Gallop_Sounds_List/`, and `Registry/Sound/SFX/Alphebetical/` deprecated and removed.
+- **Computer Science Algorithms**: Root `src/Algorithms/` relocated into `src/System/Engine/Computer_Science/Algorithms/Legacy_Modules.ts` and `src/System/Engine/Science/Graphical_Renderer/Tarsis_Effects/`.
+- **Semantic Audio & Art Consolidation**: `src/System/Sound/BGM/Caribbean/Honored_Childhood/`, `src/System/Sound/Reverberation_Effects_List/Profiles/`, `src/System/Sound/Reverberation_Effects_List/Algorithms/Areas/`, and `src/System/Items/Art/Pieces/` replacing single-letter alphabetical subfolders.
+
+## 21. World 1 Path-Based Arena Goal Gate Auto-Advance & Distance-Spine Resolution
+- **Distance-Spine Boundary Invariant**:
+  - `src/System/Engine/Core/C/Collision.ts` default rectangular perimeter check guarded with `!CourseGraphEngine.hasDistanceSpine(area)`, ensuring 8-cardinal spline paths traversing arbitrary planar boundaries never collide with fake perimeter walls before reaching the Goal Gate.
+- **Continuous Level Auto-Advancement**:
+  - `src/System/Engine/Science/Graphical_Renderer/T/Transitions/General/index.tsx` advances from path Goal Gates (`isWorld1PathArea`) and exploratory North Portal Gates (`isWorld1ExploratoryArea`) into the next World 1 level with `isLevelComplete: false`, allowing seamless continuous gameplay across all 20 levels without halting on the staging/final score screen.
+  - Collision tolerance `currentS >= trackLen - 1` guarantees robust floating-point transition triggering at the terminus.
+- **Kinematics & Movement Loop Synchronization**:
+  - Synchronized `MovementLoop.ts`, `MovementDispatcher.ts`, `JumpAction.ts`, `Movement/General/index.tsx`, and `useGameLoop.ts` so area transitions bind `isStrafingEnabled`, update `arrowKeyTurningMode`, generate new level coins and obstacles, and keep `isLevelComplete: false`.
+- **Goal Zone Distance Telemetry**:
+  - `src/Arena/Do_You_Remember_This/Segment_1/General/index.tsx` uses `state.pathDistanceFeet` and `CourseGraphEngine.getZoneBounds('Do_You_Remember_This')` for Start/Path/Goal sub-areas; `Goal/General/index.tsx` renders live distance progress (`currentS / totalLen FT`) toward the Goal Gate.
+
+## 22. Running Jump Kinematics & Gallop Momentum Validation
+- **Movement Mode Gating Invariant**:
+  - Running jump is strictly limited to `Gallop` mode. Modes `Canter`, `Trot`, `Walk`, `Slow Walk`, and `Very Slow Walk` trigger a standard standing/vertical jump without horizontal momentum.
+- **Dynamic Gallop Rhythm Discovery**:
+  - Resolves gallop period dynamically from animal metadata or state without hardcoded magic numbers (400ms for Abigay/Anninne-Amelia/Dymond/Classics, 300ms for Abigail, or any future gallop rhythm).
+- **Kinematic Momentum Calculation**:
+  - Calculates continuous gallops elapsed while holding "UP": $N_{\text{gallops}} = t_{\text{held}} / T_{\text{gallop}}$.
+  - Validates take-off momentum using physical ratio:
+    $$N_{\text{required}} = \max\left(1.0, \frac{D_{\text{jump}} \cdot T_{\text{gallop}}}{S_{\text{gallop}} \cdot T_{\text{jump}}}\right)$$
+  - Validates trigger when $N_{\text{gallops}} \ge N_{\text{required}}$ (or continuous cruising throttle $v > 0$).
+
+## 23. AI-Generated 8-Level Ad Breaks, BYOK Tier Separation, Templates & Fantasy World 1 Lineup
+- **AI-Generated Interstitial Ad Cadence**:
+  - Tracked via `useLevelLogic.aiLevelsCompleted` (`recordAIGeneratedLevelAdvance` / `resetAIGeneratedProgress`).
+  - `InterstitialAdPolicyEngine.evaluateAreaTransition` triggers an interstitial ad strictly every `AI_GENERATED_AD_BREAK_INTERVAL_LEVELS = 8` completed AI-Generated levels (`AI_GENERATED_EVERY_8_LEVELS`), across both standard and precise movement loops, while keeping local World 1 Arena-Based levels ad-free.
+- **BYOK Free vs. Paid Tier Separation (`src/System/AI/External/Gemini/Tier/`)**:
+  - **Free Tier**: Always resolves strictly to `graphicsEngine: 'procedural'` and `soundEngine: 'procedural'`.
+  - **Paid API Key Tier (Player GCP/GCS BYOK via Insert AI)**: Exclusively unlocks `MP3SoundSystemEngine` (`src/System/Sound/MP3_Sound_System/`) and `MP4GraphicsSystemEngine` (`src/System/Visuals/MP4_Graphics/`), with optional player GCS bucket URL.
+- **AI Arena Templates**:
+  - `Castles/` (`castle_crystal_citadel_courtyard`, `castle_rainbow_drawbridge_keep`, `castle_moonlit_bastion_hall`), expanded `Garden/` (`garden_zion_botanical`, `garden_prism_orchid_conservatory`, `garden_starlight_hedge_labyrinth`, `garden_marigold_meadow_run`), and `Calibrations/` (`calibration_castle_garden_hybrid`, `calibration_fantasy_prism_sanctuary`).
+- **World 1 Local Levels Fantasy-First Lineup (24 Levels)**:
+  - Level 1: `Rainbow_Crystal_Pathway` (`path-based`, 9,000 ft, Selector House East Gate entry)
+  - Level 2: `Fairy_Blossom_Castle_Courtyard` (`exploratory`, 1,000 × 1,000 ft)
+  - Level 3: `Starlight_Ribbon_Causeway` (`path-based`, 9,500 ft)
+  - Level 4: `Emerald_Lantern_Garden` (`exploratory`, 1,100 × 1,100 ft)
+  - Level 5: `Do_You_Remember_This` (`path-based`, 15,000 ft, preserved intact)
+  - Levels 6–24: `World_1_Level_2` .. `World_1_Level_20` (all specs keyed cleanly by `areaId` in `src/World/1/Progression/index.tsx`).
+
+## 24. White Fox Carry-Over (Characters/Foxes/White_Fox)
+- **Visual Craftsmanship (`src/Characters/Foxes/White_Fox/Animations/index.tsx`)**:
+  - Preserved Beta `drawFox` (`#fdf5e6` body, `#ffdab9` peach head, `#ff4d4d` 24-inch side puffs, `#ffc0cb -> #ff69b4` shiny pink warm nose without nostrils, white/blue eyes, animated `#ff00ff -> #4b0082 -> #0000ff` butterfly wings) plus `drawWhiteFoxRiderView` (Fairy-Rider between wings + `drawRiderLegs`) and `drawWhiteFoxPOV` (collarless POV + `drawRiderPOV`).
+- **Acoustic Craftsmanship (`src/Characters/Foxes/White_Fox/Sounds/index.tsx`, `src/System/Sound/SFX/Category/Animal/Fox/`)**:
+  - Preserved `playClassicFoxYip` (`triangle`, `1200Hz -> 800Hz`, `0.15s`, gain `0.1 -> 0.001`), light/airy thumps (`hard`: `sine` `60Hz`, `0.25 * volumeScale`, `0.08s`; `soft`: `1500Hz` bandpass `Q=1.5` grass swish `0.35 * volumeScale`, `0.15s`), gait rhythms (`Gallop [0, 0.08, 0.2]`, `Canter [0, 0.15]`, `Trot [0, 0.25]`, `Walk [0, 0.4]`, `SlowWalk [0]`, `VerySlowWalk [0, 0.15]`, `Scoot [0]`), and jump/pet/lean synthesis.
+- **Zero-Fallback Routing**:
+  - Isolated in `SoundManager.playWithSynth`, `Bark/index.tsx`, `Movement/Jump/index.tsx`, `Interactions/index.tsx`, `Interaction/Fox/`, `CanvasRenderer.ts`, `Drawing.ts`, `SFXEngine.ts`, `Welcome/General/`, `Narration/Animal/Fox/`, and both Initial & In-Game Mount Selection (`Other Animals` tab).
+

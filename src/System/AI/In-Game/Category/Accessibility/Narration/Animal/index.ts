@@ -4,3 +4,10 @@
  */
 
 export * from './Poodle';
+
+export const MountNarrationEngine = {
+  compileMountProfile: (name: string) => {
+    return `Your mount is ${name}, a majestic companion designed for magical rides.`;
+  }
+};
+

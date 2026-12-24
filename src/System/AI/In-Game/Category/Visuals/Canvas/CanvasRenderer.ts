@@ -29,16 +29,17 @@ import {
 import { drawEnvironment, drawWindowViews } from '@/src/Arena/Manorsville/Rasta-Manor/Environment';
 import { drawWorldObjects } from '@/src/System/Engine/Science/Graphical_Renderer/W/WorldRenderer';
 import { drawToyInterface } from '@/src/Courses/Poodle_Ride_Story_Book/StoryBookRenderer';
-import { draw2DView } from '@/src/System/Engine/Scientific_Imports/D/Drawing';
+import { draw2DView } from '@/src/System/Engine/Science/Graphical_Renderer/2-D/Drawing';
 import { drawPoodleRiderView, drawPoodle3D } from '@/src/Characters/Poodles/Abigay_Rose_Kone';
 import { drawAnninneAmeliaRiderView } from '@/src/Characters/Poodles/Anninne-Amelia_Rose_Julisus';
 import { drawAbigailRiderView } from '@/src/Characters/Poodles/Abigail_Marigold_Kenyatta';
 import { drawDymondRiderView } from '@/src/Characters/Poodles/Dymond_Daisy_Qin-Reynolds';
 import { drawPriscillaRiderView, drawPriscillaPOV } from '@/src/Characters/Riders/Priscilla/Animations/PriscillaRiderRenderer';
+import { drawWhiteFoxRiderView, drawWhiteFoxPOV } from '@/src/Characters/Foxes/White_Fox';
 import { drawPoodlePOV } from '@/src/Characters/Riders/Fairy-Rider/POV';
 import { applyLegacyConstraints } from '@/src/System/HardwareOptimization';
 import { formulateAreaMetrics as formulateArenaMetrics } from '@/src/System/AI/In-Game/Category/Arena';
-import { getRelativePositionDescription } from '@/src/System/Engine/Scientific_Imports/P/Positions';
+import { getRelativePositionDescription } from '@/src/System/Engine/Positions/Positions';
 import { getFootage } from '@/src/System/Engine/Science/Physics/Measurements';
 
 export interface CanvasRenderParams {
@@ -157,10 +158,10 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
     drawWindowViews(ctx, sw, sh, state, nowSeconds, cstDate);
 
     if (state.viewMode === 'Rider') {
-      if (state.visualPrefs === 'Active3D') {
+      if (state.visualPrefs === 'Active3D' && state.ridingAnimal !== 'White Fox') {
         drawPoodle3D(ctx, sw, sh, nowSeconds, 0);
       } else {
-        // Draw Poodle (Rider's View - 3rd Person)
+        // Draw Poodle / Companion (Rider's View - 3rd Person)
         if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
           drawPriscillaRiderView(
             ctx,
@@ -172,6 +173,8 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
             state.isPetting,
             state.lastPetTime
           );
+        } else if (state.ridingAnimal === 'White Fox') {
+          drawWhiteFoxRiderView(ctx, sw, sh, isLeaning, nowSeconds);
         } else if (state.ridingAnimal === 'Anninne-Amelia Rose Julisus') {
           drawAnninneAmeliaRiderView(
             ctx,
@@ -215,7 +218,7 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
         }
       }
     } else {
-      // POV Poodle Rendering (1st Person)
+      // POV Rendering (1st Person)
       if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
         drawPriscillaPOV(
           ctx,
@@ -224,6 +227,17 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
           state.isJumping,
           isLeaning,
           isGraspingCollar,
+          nowSeconds,
+          state.isPetting,
+          state.lastPetTime
+        );
+      } else if (state.ridingAnimal === 'White Fox') {
+        drawWhiteFoxPOV(
+          ctx,
+          sw,
+          sh,
+          state.isJumping,
+          isLeaning,
           nowSeconds,
           state.isPetting,
           state.lastPetTime
@@ -261,10 +275,10 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
     drawWindowViews(ctx, GAME_WIDTH, GAME_HEIGHT, state, nowSeconds, cstDate);
 
     if (state.viewMode === 'Rider') {
-      if (state.visualPrefs === 'Active3D') {
+      if (state.visualPrefs === 'Active3D' && state.ridingAnimal !== 'White Fox') {
         drawPoodle3D(ctx, GAME_WIDTH, GAME_HEIGHT, nowSeconds, 0); // Front facing for now
       } else {
-        // Draw Poodle (Rider's View - 3rd Person)
+        // Draw Poodle / Companion (Rider's View - 3rd Person)
         if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
           drawPriscillaRiderView(
             ctx,
@@ -276,6 +290,8 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
             state.isPetting,
             state.lastPetTime
           );
+        } else if (state.ridingAnimal === 'White Fox') {
+          drawWhiteFoxRiderView(ctx, GAME_WIDTH, GAME_HEIGHT, isLeaning, nowSeconds);
         } else if (state.ridingAnimal === 'Anninne-Amelia Rose Julisus') {
           drawAnninneAmeliaRiderView(
             ctx,
@@ -319,7 +335,7 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
         }
       }
     } else {
-      // POV Poodle Rendering (1st Person)
+      // POV Rendering (1st Person)
       if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
         drawPriscillaPOV(
           ctx,
@@ -328,6 +344,17 @@ export function renderCanvasFrame(params: CanvasRenderParams, requestNextFrame: 
           state.isJumping,
           isLeaning,
           isGraspingCollar,
+          nowSeconds,
+          state.isPetting,
+          state.lastPetTime
+        );
+      } else if (state.ridingAnimal === 'White Fox') {
+        drawWhiteFoxPOV(
+          ctx,
+          GAME_WIDTH,
+          GAME_HEIGHT,
+          state.isJumping,
+          isLeaning,
           nowSeconds,
           state.isPetting,
           state.lastPetTime

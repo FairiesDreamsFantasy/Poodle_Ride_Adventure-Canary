@@ -4,4 +4,7 @@
  */
 
 export * from './WhitePoodle';
+export * from './BrownFemalePoodle';
+export * from './BluePoodle';
+export * from './LavenderPoodle';
 export * from './General';

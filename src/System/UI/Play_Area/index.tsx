@@ -50,8 +50,8 @@ import { PoodleLandingPage } from '@/src/System/UI/Landing_Page';
 import { RiderSelectionScreen } from '@/src/System/UI/Rider_Selection_Screen';
 import { InitialMountSelectionScreen } from '@/src/System/UI/Initial_Mount_Selection_Screen';
 import { FinalScore } from '@/src/System/UI/Play_Area/Final_Score';
-import { triggerAmbientSounds } from '@/src/System/Engine/Scientific_Imports/A/Ambient';
-import { handleGoatSchedule } from '@/src/System/Engine/Scientific_Imports/G/Goat';
+import { triggerAmbientSounds } from '@/src/System/Engine/Audio/Ambient';
+import { handleGoatSchedule } from '@/src/System/Engine/Audio/GoatSchedule';
 import { GeneralDOM, DOMEngine } from '@/src/System/DOM';
 import { MultipleChoiceOverlay } from '@/src/System/UI/Play_Area/Components/MultipleChoiceOverlay';
 import { DiagnosticManager } from '@/src/System/Diagnostics/DiagnosticManager';
@@ -178,6 +178,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
   const lastRenderTime = useRef<number>(0);
   const hardwareProfile = useRef(detectHardwareProfile());
   const lastKeyTime = useRef<{ [key: string]: number }>({});
+  const continuousGallopCount = useRef<number>(0);
   const aTapCount = useRef<number>(0);
   const aTapTimeout = useRef<any>(null);
   const aShiftTapCount = useRef<number>(0);
@@ -351,10 +352,16 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
   };
 
   const moveForward = useCallback((isTappedOverride?: boolean, strafeDir?: 'Left' | 'Right', moveAngleOverride?: number, isReverseMode?: boolean) => {
+    if (gameStateRef.current.movementMode === 'Gallop' && !isReverseMode) {
+      continuousGallopCount.current++;
+    } else {
+      continuousGallopCount.current = 0;
+    }
     return handleMoveForward(movementCtx, isTappedOverride, strafeDir, moveAngleOverride, isReverseMode);
   }, [movementCtx]);
 
   const moveReverse = useCallback(() => {
+    continuousGallopCount.current = 0;
     return handleMoveReverse(movementCtx);
   }, [movementCtx]);
 
@@ -379,7 +386,9 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       announceToScreenReader,
       checkCollision,
       bark,
-      mt
+      mt,
+      lastKeyTime,
+      continuousGallopCount
     });
   }, [speak, announceToScreenReader, bark, mt]);
 
@@ -475,7 +484,9 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       moveForward,
       moveReverse,
       rotate,
-      bark
+      bark,
+      setPendingState,
+      setShowAd
     };
 
     const loop = (time: number) => {
@@ -546,8 +557,10 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
 
   if (showAd) {
     const targetArea = pendingState?.nextArea || pendingState?.area;
-    const adLevel = targetArea === 'Soca_Path' ? 'Level0' :
-                    (targetArea?.startsWith('PinkHouse') || targetArea === 'WandaPlatform' || targetArea === 'WandasWarpHouse') ? 'Level1' : 'Default';
+    const adLevel = pendingState?.adLevelTheme || (
+      targetArea === 'Soca_Path' ? 'Level0' :
+      (targetArea?.startsWith('PinkHouse') || targetArea === 'WandaPlatform' || targetArea === 'WandasWarpHouse') ? 'Level1' : 'Default'
+    );
     return (
       <InterstitialAd
         levelTheme={adLevel as any}

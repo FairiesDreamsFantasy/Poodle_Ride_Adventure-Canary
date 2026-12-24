@@ -1,23 +1,26 @@
 import * as Philip from '../../../../Characters/Riders/Philip';
-import * as FairyRider from '../../../../Characters/Riders/Fairy-Rider';
+import * as FairyRider from './Fairy-Rider';
+import * as Mary from './Mary';
+import * as Edward from './Edward';
+import * as GeorgeBlake from './George_Blake';
+import * as AngelaBlake from './Angela_Blake';
+import * as SeanWhite from './Sean_White';
+import * as ShannonWhite from './Shannon_White';
+import * as Femmy from './Femmy';
 import * as Priscilla from './Priscilla';
 
-/**
- * System/Registry/Characters/Riders/index.tsx
- * Registry for riders.
- */
-
-export * from './_Wildcard_';
-export * from './Fairy-Rider';
-export * from './Mary';
-export * from './Edward';
-export * from './George_Blake';
-export * from './Angela_Blake';
-export * from './Sean_White';
-export * from './Shannon_White';
-export * from './Femmy';
-export * from './Index';
 export * from './Disambiguation';
 
-export { Philip, FairyRider, Priscilla };
+export {
+  Philip,
+  FairyRider,
+  Mary,
+  Edward,
+  GeorgeBlake,
+  AngelaBlake,
+  SeanWhite,
+  ShannonWhite,
+  Femmy,
+  Priscilla,
+};
 

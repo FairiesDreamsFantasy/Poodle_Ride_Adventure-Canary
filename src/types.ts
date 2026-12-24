@@ -26,8 +26,11 @@ export interface RiderPOVSpec {
   fieldOfView?: number;
   handsSkinColor?: string;
   handsSkinShadow?: string;
+  handsShadowColor?: string;
   sleevesColor?: string;
   sleevesShadow?: string;
+  sleevesHighlightColor?: string;
+  sleeveAccentColor?: string;
   sleevePattern?: string;
   accentColor?: string;
   hairColor?: string;
