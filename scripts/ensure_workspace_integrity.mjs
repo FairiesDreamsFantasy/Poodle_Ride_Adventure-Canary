@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const execFileAsync = promisify(execFile);
 
-export const REPO_URL = 'https://github.com/FairiesDreamsFantasy/Poodle_Ride_Adventure.git';
+export const REPO_URL = 'https://github.com/FairiesDreamsFantasy/Poodle_Ride_Adventure-Canary.git';
 export const REPO_BRANCH = 'main';
 export const MIN_EXPECTED_SRC_FILES = 7500;
 
