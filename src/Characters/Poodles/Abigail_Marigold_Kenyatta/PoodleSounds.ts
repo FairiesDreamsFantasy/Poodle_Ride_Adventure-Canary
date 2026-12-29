@@ -4,9 +4,8 @@
  * [PRESERVED ARTISTIC CRAFT]
  */
 
-import { playElegantBark } from '@/src/Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Elegant_Bark';
-import { playAbigailGallopLogic } from '@/src/Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Gallop_Sounds/AbigailGallopLogic';
-import { SynthSurfaceType } from '@/src/System/Engine/Science/Acoustics';
+import { playElegantBark } from './Sounds/Elegant_Bark';
+import { playAbigailGallopLogic } from './Sounds/Gallop_Sounds/AbigailGallopLogic';
 
 export { playElegantBark };
 export { playElegantBark as playAbigailBark };
@@ -20,7 +19,7 @@ export const playPoodleBark = playElegantBark;
 export async function playAbigailGallop(
     ctx: AudioContext,
     sfxConnector: (node: AudioNode, hasReverb: boolean) => void,
-    surfaceType: SynthSurfaceType,
+    surfaceType: 'hard' | 'soft',
     hasReverb: boolean,
     area: string
 ) {

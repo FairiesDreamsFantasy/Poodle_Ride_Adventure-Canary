@@ -10,7 +10,7 @@ export const POODLE_CORE = {
     description: "Abigail Marigold Kenyatta is an elegant ally poodle standing 5 feet 3 inches at the shoulder and 7 feet long. She is a refined masterpiece with a slender athletic form.",
   },
   design: {
-    appearance: "Abigail has a refined cream or marigold shaded coat, a slender athletic head form (excluding ears), a warm dry pink nose with a mirror shine and no nostrils, and royal blue eyes. Her skin is a peach color. She wears a magnificent rose-gold tiara adorned with floral white decorations and a pink flower-shaped gem at its center. She wears a luxurious rose-gold collar with an embossed diamond pattern. Your legs are molded into her fur, creating a fused appearance. Her tail is 3 feet long and she is designed only for riding.",
+    appearance: "Abigail has a refined cream or marigold shaded coat, a slender athletic head form (with dimensions excluding ears), and a warm, dry nose with a meaningful mirror shine and no nostrils. Her skin is a peach color. She wears a magnificent rose-gold tiara adorned with floral white decorations and a pink flower-shaped gem at its center. She wears a luxurious rose-gold collar with an embossed diamond pattern. Your legs are molded into her fur, creating a fused appearance. Her tail is 3 feet long and she is designed only for riding.",
     dimensions: {
       shoulderHeightFeet: 5.25, // 5'3"
       lengthFeet: 7,

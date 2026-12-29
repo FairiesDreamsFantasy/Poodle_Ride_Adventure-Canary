@@ -10,14 +10,6 @@
   --color-nursery-orange: #ffa500;
 }
 
-:root {
-  --nursery-pink: #ffc0cb;
-  --nursery-blue: #add8e6;
-  --nursery-white: #ffffff;
-  --nursery-orange: #ffa500;
-}
-
-
 @layer base {
   body {
     @apply bg-black text-white overflow-x-hidden overflow-y-auto;

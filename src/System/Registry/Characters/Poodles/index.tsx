@@ -21,6 +21,3 @@ export * from './Fur_Thickness';
 export * from './Tail_With_Ball-Tip';
 export * from './Disambiguation';
 export * from './Crafted';
-export * as OlgaOliviaRegistry from './Olga-Olivia_Jospehs';
-export * as ChloeRegistry from './Chloe_Joseph_Gray-Michaels';
-

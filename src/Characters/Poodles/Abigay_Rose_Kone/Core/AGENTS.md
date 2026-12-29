@@ -1,7 +1,6 @@
-# Local Directory Protection Notice: src/Characters/Poodles/Abigay_Rose_Kone/Core
+# Abigay Rose Kone Core: Protection Guidelines
 
-## 20000% Ultra-Broad Craftsmanship & Invariant Protections
-- This directory and all enclosed modules are protected under **20000% Ultra-Broad Protections**.
-- **Zero-Stubbing & Zero-Pruning**: Automated simplifications, deletions, mock fallbacks, and modifications are strictly forbidden.
-- **Zero-Fallback Policy**: Explicit branching and non-default logic must be preserved for all characters and subsystems.
-- Refer to root /AGENTS.md and /PROTECTIONS_NOTICES.md for full systemic invariants.
+## Core Specifications & Exports
+- Contains `POODLE_CORE`, `ABIGAY_DESCRIPTION`, and `GAME_CORE_FEATURES`.
+- Exposes structured core character metadata for gameplay, UI selection, and engine binding.
+- Protected from deletion, stubbing, or simplification under 2000% Ultra-Broad Protections.

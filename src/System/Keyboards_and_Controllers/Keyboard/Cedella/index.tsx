@@ -1,11 +1,9 @@
 import { InputContext, InputHandlerResult } from '../../../InputTypes';
 import { handleCommonInventoryKeys } from '../Common';
 import { handleWorldInteraction } from '../Common/Interactions';
-import { getWallInteractionDescription } from '../../../Engine/Input/Descriptions';
+import { getWallInteractionDescription } from '../../../Engine/Scientific_Imports/I/InputDescriptions';
 import { MovementMode } from '../../../Engine/Core/Types';
 import { handleRegularMultiTap, handleShiftMultiTap } from '../Multitap';
-import { CourseGraphEngine } from '../../../Engine/Computer_Science/Course_Graph';
-import { disambiguatePoodle, PoodleClass } from '../../../Registry/Characters/Poodles/Disambiguation';
 
 /**
  * Cedella Keyboard Layout Logic
@@ -30,7 +28,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
       setGameState(prev => {
         const next = !prev.isTTSEnabled;
         const msg = next ? "Speech synthesis enabled." : "Speech synthesis disabled.";
-        speak(msg);
+        speak(msg, 'EN_US');
         announceToScreenReader(msg);
         return { ...prev, isTTSEnabled: next };
       });
@@ -72,8 +70,8 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
   // W Key: Toggle Movement Mode
   if (e.code === 'KeyW' && !isShift) {
     if (state.isInventoryOpen || state.isPoodleSelectionOpen) return true;
-    if (disambiguatePoodle(state.ridingAnimal)?.className === PoodleClass.CLASSIC) {
-      // Classic Poodles are locked to Gallop movement mode; W key is inactive
+    if (state.ridingAnimal === 'Classic White Poodle') {
+      // Classic White Poodle is locked to Gallop movement mode; W key is inactive
       return true;
     }
     const modes: MovementMode[] = ['Gallop', 'Canter', 'Trot', 'Walk', 'Slow Walk', 'Very Slow Walk'];
@@ -83,7 +81,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
     
     setGameState(prev => ({ ...prev, movementMode: nextMode }));
     const msg = `Movement mode toggled to ${nextMode}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -92,7 +90,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
   if (e.code === 'KeyR' && !isShift) {
     if (state.isInventoryOpen || state.isPoodleSelectionOpen) return true;
     const msg = `You are currently riding ${state.ridingAnimal}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -102,7 +100,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
     const nextSpeed = Math.max(0, state.targetSpeed - 5);
     setGameState(prev => ({ ...prev, targetSpeed: nextSpeed }));
     const msg = `Target speed decreased to ${nextSpeed}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -110,7 +108,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
     const nextSpeed = Math.min(100, state.targetSpeed + 5);
     setGameState(prev => ({ ...prev, targetSpeed: nextSpeed }));
     const msg = `Target speed increased to ${nextSpeed}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -129,7 +127,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
       inventoryFocus: 'Tabs'
     }));
     const msg = next ? "Inventory opened." : "Inventory closed.";
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -138,7 +136,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
   if (e.code === 'KeyI' && !isShift) {
     if (state.isInventoryOpen || state.isPaused) return true;
     const wallDesc = getWallInteractionDescription(state);
-    speak(wallDesc);
+    speak(wallDesc, 'EN_US');
     announceToScreenReader(wallDesc);
     return true;
   }
@@ -172,7 +170,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
       selectedPoodleActionIndex: 0
     }));
     const msg = next ? "Poodle selection menu opened. Use arrow keys to pick a poodle." : "Poodle selection menu closed.";
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -181,7 +179,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
   if (e.code === 'KeyO' && !isShift) {
     if (state.isInventoryOpen) {
       if (state.inventoryTab === 'Heart' || state.inventoryTab === 'Map') {
-        speak(`Viewing ${state.inventoryTab} status.`);
+        speak(`Viewing ${state.inventoryTab} status.`, 'EN_US');
         return true;
       }
 
@@ -202,7 +200,7 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
             desc = "A beautiful picture of your massive white poodle partner Abigay.";
           }
         }
-        speak(`Description of ${item}: ${desc}`);
+        speak(`Description of ${item}: ${desc}`, 'EN_US');
         return true;
       }
 
@@ -210,14 +208,14 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
         const item = state.inventory.items[state.selectedInventoryIndex];
         if (item?.id === 'wallet') {
           setGameState(prev => ({ ...prev, isWalletOpen: true, selectedWalletIndex: 0 }));
-          speak("Wallet opened. View items in wallet. Use arrows to navigate.");
+          speak("Wallet opened. View items in wallet. Use arrows to navigate.", 'EN_US');
           return true;
         }
         setGameState(prev => ({ ...prev, inventoryMenuMode: 'Action', selectedActionIndex: 0 }));
         const actionMsg = item?.id === 'umbrella' 
           ? `Action menu for Umbrella opened. It is currently ${state.isUmbrellaEquipped ? 'equipped' : 'not equipped'}. Use arrows to pick: Open, Close, Check, Combine, or Equip.` 
           : "Action menu opened. Use, Check, Combine, or Equip.";
-        speak(actionMsg);
+        speak(actionMsg, 'EN_US');
       } else {
         const item = state.inventory.items[state.selectedInventoryIndex];
         if (item) {
@@ -235,11 +233,11 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
                 inventoryMenuMode: 'Selection'
               }));
               const msg = nextEquipped ? "Umbrella equipped for your poodle ride." : "Umbrella put away.";
-              speak(msg);
+              speak(msg, 'EN_US');
               announceToScreenReader(msg);
             } else if (action === 'Open' || action === 'Close') {
               if (!state.isUmbrellaEquipped) {
-                speak("You must equip the umbrella first before you can open or close it.");
+                speak("You must equip the umbrella first before you can open or close it.", 'EN_US');
               } else {
                 const nextOpen = action === 'Open';
                 setGameState(prev => ({ 
@@ -247,14 +245,14 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
                   isUmbrellaOpen: nextOpen,
                   inventoryMenuMode: 'Selection'
                 }));
-                speak(`Umbrella ${nextOpen ? 'opened' : 'closed'}.`);
+                speak(`Umbrella ${nextOpen ? 'opened' : 'closed'}.`, 'EN_US');
               }
             } else {
-              speak(`${action}ing ${item.name}`);
+              speak(`${action}ing ${item.name}`, 'EN_US');
               setGameState(prev => ({ ...prev, inventoryMenuMode: 'Selection' }));
             }
           } else {
-            speak(`${action}ing ${item.name}`);
+            speak(`${action}ing ${item.name}`, 'EN_US');
             setGameState(prev => ({ ...prev, inventoryMenuMode: 'Selection' }));
           }
         }
@@ -272,28 +270,28 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
       if (state.inventoryFocus === 'Content') {
         if (state.isWalletOpen) {
           setGameState(prev => ({ ...prev, isWalletOpen: false }));
-          speak("Back to items list.");
+          speak("Back to items list.", 'EN_US');
         } else if (state.inventoryMenuMode === 'Action') {
           setGameState(prev => ({ ...prev, inventoryMenuMode: 'Selection' }));
-          speak("Back to item selection.");
+          speak("Back to item selection.", 'EN_US');
         } else if (state.inventoryTab === 'Storybook') {
           if (state.storybookMenuMode === 'PageContent') {
             setGameState(prev => ({ ...prev, storybookMenuMode: 'Pages' }));
-            speak("Back to pages list.");
+            speak("Back to pages list.", 'EN_US');
           } else if (state.storybookMenuMode !== 'Selection') {
             setGameState(prev => ({ ...prev, storybookMenuMode: 'Selection' }));
-            speak("Back to storybook menu.");
+            speak("Back to storybook menu.", 'EN_US');
           } else {
             setGameState(prev => ({ ...prev, inventoryFocus: 'Tabs' }));
-            speak("Back to tabs navigation.");
+            speak("Back to tabs navigation.", 'EN_US');
           }
         } else {
           setGameState(prev => ({ ...prev, inventoryFocus: 'Tabs' }));
-          speak("Back to tabs navigation.");
+          speak("Back to tabs navigation.", 'EN_US');
         }
       } else {
         setGameState(prev => ({ ...prev, isInventoryOpen: false }));
-        speak("Inventory closed.");
+        speak("Inventory closed.", 'EN_US');
       }
       return true;
     }
@@ -309,15 +307,52 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
 };
 
 export const handleCedellaMovement = (ctx: InputContext): InputHandlerResult => {
-  const { gameState, keysPressed, moveForward, moveReverse, rotate, time } = ctx;
+  const { gameState, keysPressed, moveForward, moveReverse, rotate, announceToScreenReader, time } = ctx;
   const results: InputHandlerResult = {};
   
-  // Standard Arrow Keys Support (Numpad freed up for future use)
+  const isJoystickUp = keysPressed.has('Numpad8');
+  const isJoystickDown = keysPressed.has('Numpad2');
+  
+  const isJoystickUpLeft = keysPressed.has('Numpad7');
+  const isJoystickUpRight = keysPressed.has('Numpad9');
+  const isJoystickDownLeft = keysPressed.has('Numpad1');
+  const isJoystickDownRight = keysPressed.has('Numpad3');
+
+  // Standard Arrow Keys Support (Independence)
   const isArrowUp = keysPressed.has('ArrowUp');
   const isArrowDown = keysPressed.has('ArrowDown');
   const isArrowLeft = keysPressed.has('ArrowLeft');
   const isArrowRight = keysPressed.has('ArrowRight');
 
+  // 1. Directional Movement (Non-Snapping Numpad - Continuous)
+  if (isJoystickUp) {
+    moveForward();
+    results.lastMoveTime = time;
+  }
+  if (isJoystickDown) {
+    moveReverse();
+    results.lastMoveTime = time;
+  }
+
+  // Diagonal Support (Continuous)
+  if (isJoystickUpLeft) {
+    moveForward(false, undefined, (gameState.rotation - 45 + 360) % 360);
+    results.lastMoveTime = time;
+  }
+  if (isJoystickUpRight) {
+    moveForward(false, undefined, (gameState.rotation + 45) % 360);
+    results.lastMoveTime = time;
+  }
+  if (isJoystickDownLeft) {
+    moveForward(false, undefined, (gameState.rotation - 135 + 360) % 360, true);
+    results.lastMoveTime = time;
+  }
+  if (isJoystickDownRight) {
+    moveForward(false, undefined, (gameState.rotation + 135) % 360, true);
+    results.lastMoveTime = time;
+  }
+
+  // 2. Standard Arrow Keys (Discrete / Independence)
   if (isArrowUp) {
     moveForward();
     results.lastMoveTime = time;
@@ -327,41 +362,117 @@ export const handleCedellaMovement = (ctx: InputContext): InputHandlerResult => 
     results.lastMoveTime = time;
   }
 
-  const hasManualMove = isArrowUp || isArrowDown;
-
-  if (!hasManualMove) {
-    if (gameState.targetSpeed > 0) {
-      moveForward();
+  // 3. Strafing Logic (If enabled) vs Discrete Turning (If disabled)
+  if (gameState.isStrafingEnabled) {
+    const isJoystickLeft = keysPressed.has('Numpad4');
+    const isJoystickRight = keysPressed.has('Numpad6');
+    if (isJoystickLeft || isArrowLeft) {
+      moveForward(false, 'Left');
       results.lastMoveTime = time;
-    } else if (gameState.targetSpeed < 0) {
-      moveReverse();
+    }
+    if (isJoystickRight || isArrowRight) {
+      moveForward(false, 'Right');
       results.lastMoveTime = time;
+    }
+  } else {
+    // Standard discrete turns if not strafing
+    const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(gameState.area);
+    if (time - (ctx.lastRotateTime || 0) > 300) {
+      if (isArrowLeft) {
+        if (isAdventurePathArea) {
+          announceToScreenReader("Turning is disabled on the Adventure Path.");
+        } else {
+          rotate(-1);
+        }
+        results.lastRotateTime = time;
+      } else if (isArrowRight) {
+        if (isAdventurePathArea) {
+          announceToScreenReader("Turning is disabled on the Adventure Path.");
+        } else {
+          rotate(1);
+        }
+        results.lastRotateTime = time;
+      }
     }
   }
 
-  const isTrackSegment = CourseGraphEngine.isTrackSegment(gameState.area);
-  if (gameState.isStrafingEnabled || isTrackSegment) {
-    if (time - (ctx.lastRotateTime || 0) > 260) {
-      if (isArrowLeft) {
-        moveForward(false, 'Left');
+  return results;
+};
+
+export const handleCedellaJoystick = (ctx: InputContext, lastReactUpdateTime: number): InputHandlerResult => {
+  const { 
+    gameState, 
+    keysPressed, 
+    time, 
+    lastJoystickRotationTime, 
+    lastAnnouncedJoystickAngle, 
+    audio, 
+    speak, 
+    announceToScreenReader,
+    setGameState 
+  } = ctx;
+
+  const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(gameState.area);
+  const isJoystickLeft = keysPressed.has('Numpad4');
+  const isJoystickRight = keysPressed.has('Numpad6');
+  
+  const results: InputHandlerResult = {};
+
+  if ((isJoystickLeft || isJoystickRight) && !gameState.isStrafingEnabled) {
+    if (isAdventurePathArea) {
+      if (time - (ctx.lastRotateTime || 0) > 1000) {
+        announceToScreenReader("Turning is disabled on the Adventure Path.");
         results.lastRotateTime = time;
-        results.lastMoveTime = time;
-      } else if (isArrowRight) {
-        moveForward(false, 'Right');
-        results.lastRotateTime = time;
-        results.lastMoveTime = time;
+      }
+    } else {
+      const isShift = keysPressed.has('ShiftLeft') || keysPressed.has('ShiftRight');
+      const baseRotationSpeed = 180;
+      const rotationSpeed = isShift ? baseRotationSpeed / 4 : baseRotationSpeed; 
+      const dt = lastJoystickRotationTime ? Math.min(0.1, (time - lastJoystickRotationTime) / 1000) : 0.016;
+      results.lastJoystickRotationTime = time;
+      
+      let rotationDelta = 0;
+      if (isJoystickLeft) rotationDelta -= rotationSpeed * dt;
+      if (isJoystickRight) rotationDelta += rotationSpeed * dt;
+
+      if (rotationDelta !== 0) {
+        const oldRotation = gameState.rotation;
+        const newRotation = (oldRotation + rotationDelta + 360) % 360;
+        
+        const oldInt = Math.floor(oldRotation);
+        const newInt = Math.floor(newRotation);
+        if (oldInt !== newInt) {
+          const isMajor = newInt % 15 === 0;
+          audio.playRotationTick(isMajor);
+        }
+
+        const points = [
+          { angle: 0 }, { angle: 45 }, { angle: 90 },
+          { angle: 135 }, { angle: 180 }, { angle: 225 },
+          { angle: 270 }, { angle: 315 }, { angle: 360 }
+        ];
+
+        const match = points.find(p => Math.abs(newRotation - p.angle) < 2.5);
+        if (match) {
+          const announcedAngle = lastAnnouncedJoystickAngle;
+          const normalizedAngle = match.angle === 360 ? 0 : match.angle;
+          if (announcedAngle !== normalizedAngle) {
+            const msg = `${normalizedAngle} degrees`;
+            speak(msg, 'EN_US');
+            announceToScreenReader(msg);
+            results.lastAnnouncedJoystickAngle = normalizedAngle;
+          }
+        }
+
+        gameState.rotation = newRotation;
+        if (time - lastReactUpdateTime > 33) {
+          setGameState(prev => ({ ...prev, rotation: newRotation }));
+          results.lastReactUpdateTime = time;
+        }
       }
     }
   } else {
-    if (time - (ctx.lastRotateTime || 0) > 300) {
-      if (isArrowLeft) {
-        rotate(-1);
-        results.lastRotateTime = time;
-      } else if (isArrowRight) {
-        rotate(1);
-        results.lastRotateTime = time;
-      }
-    }
+    results.lastJoystickRotationTime = time;
   }
 
   return results;

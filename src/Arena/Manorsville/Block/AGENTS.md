@@ -1,7 +1,6 @@
-# Local Directory Protection Notice: src/Arena/Manorsville/Block
-
-## 20000% Ultra-Broad Craftsmanship & Invariant Protections
-- This directory and all enclosed modules are protected under **20000% Ultra-Broad Protections**.
-- **Zero-Stubbing & Zero-Pruning**: Automated simplifications, deletions, mock fallbacks, and modifications are strictly forbidden.
-- **Zero-Fallback Policy**: Explicit branching and non-default logic must be preserved for all characters and subsystems.
-- Refer to root /AGENTS.md and /PROTECTIONS_NOTICES.md for full systemic invariants.
+# Manorsville Block Protection Notice
+1. **Core Purpose**: Houses super block layout definitions for Manorsville (1900 Block, 2000 Block, etc.).
+2. **Super Block Dimensions**:
+   - North/South Edges: 32,000 feet long
+   - East/West Sides: 19,200 feet long
+3. **Protection**: Preserve exact spatial dimensions and alignment logic.

@@ -1,17 +1,7 @@
-/**
- * @license
- * SPDX-License-Identifier: GPL-3.0-or-later
- */
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { GameState } from '../../../Engine/Core/Types/GameState';
 import { POODLES, RegisteredPoodle } from '../../../Registry/UI/Animal_Selection';
-import {
-  POODLE_SELECTION_TABS,
-  PoodleSelectionTabType,
-  navigatePoodleSelectionTab,
-} from '@/src/System/AI/In-Game/Category/Components/Animal_Selection/General';
-import { resetGallopRunUpState } from '@/src/System/AI/In-Game/Category/Animal/Poodle/Crafted_and_Classic';
 
 interface PoodleSelectionMenuProps {
   state: GameState;
@@ -20,7 +10,7 @@ interface PoodleSelectionMenuProps {
   audio: any;
 }
 
-type TabType = PoodleSelectionTabType;
+type TabType = 'Crafted' | 'Classic';
 
 export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameState, speak, audio }) => {
   const currentArea = state.area;
@@ -76,20 +66,14 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
           speak(poodle.description);
           break;
         case "Bark Type":
-          if (poodle.supportsBarkToggle && poodle.barkTypes && poodle.barkTypes.length > 0) {
-             const currentTypeIdx = poodle.barkTypes.indexOf(poodleBarkType);
-             const nextType = poodle.barkTypes[(currentTypeIdx + 1) % poodle.barkTypes.length];
+          if (poodle.supportsBarkToggle) {
+             const currentTypeIdx = poodle.barkTypes!.indexOf(poodleBarkType);
+             const nextType = poodle.barkTypes![(currentTypeIdx + 1) % poodle.barkTypes!.length];
              setGameState(prev => ({ ...prev, poodleBarkType: nextType as any }));
              const displayName = nextType === 'Generic' ? 'Classic' : nextType;
              speak(displayName);
           } else {
-            speak(
-              poodle.category === 'Uncategorized'
-                ? 'Ordinary'
-                : poodle.category === 'Other Animals'
-                ? 'Fox Yip'
-                : 'Classic'
-            );
+            speak("Classic");
           }
           break;
         case "Go Back":
@@ -108,10 +92,8 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
       setGameState(prev => ({ 
         ...prev, 
         ridingAnimal: name, 
-        movementMode: (name === 'White Poodle' || name === 'Classic White Poodle') ? 'Gallop' : prev.movementMode,
         isPoodleSelectionOpen: false,
-        poodleMenuMode: 'Selection',
-        ...resetGallopRunUpState(),
+        poodleMenuMode: 'Selection'
       }));
       speak(`${name} is now ready to ride!`);
     }, 2000);
@@ -140,12 +122,9 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
       if (activeFocus === 'Tabs') {
          if (isLeftKey || isRightKey) {
              e.preventDefault();
-             const nav = navigatePoodleSelectionTab(activeTab, isLeftKey ? 'LEFT' : 'RIGHT');
-             if (nav.changed) {
-               setActiveTab(nav.nextTab);
-               setGameState(prev => ({ ...prev, selectedPoodleIndex: -1, poodleMenuMode: 'Selection' }));
-               speak(nav.nextTab);
-             }
+             const newTab = activeTab === 'Crafted' ? 'Classic' : 'Crafted';
+             setActiveTab(newTab);
+             speak(newTab);
          } else if (isSelectKey) {
              e.preventDefault();
              setActiveFocus('Grid');
@@ -217,23 +196,16 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [state.isPoodleSelectionOpen, poodleMenuMode, validSelectedIndex, selectedPoodleActionIndex, poodleBarkType, activeFocus, activeTab, actions]);
 
-  const tabs: readonly TabType[] = POODLE_SELECTION_TABS;
+  const tabs: TabType[] = ['Crafted', 'Classic'];
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/80 backdrop-blur-md p-8">
       {/* Tabs Menu */}
       <div className="flex gap-4 mb-4">
         {tabs.map((tab) => (
-          <button
-            type="button"
-            key={tab}
-            onClick={() => {
-              setActiveTab(tab);
-              setActiveFocus('Tabs');
-              setGameState(prev => ({ ...prev, selectedPoodleIndex: -1, poodleMenuMode: 'Selection' }));
-              speak(tab);
-            }}
-            className={`px-8 py-3 rounded-t-xl border-4 text-2xl font-bold uppercase transition-all duration-300 shadow-xl cursor-pointer ${
+          <div 
+            key={tab} 
+            className={`px-8 py-3 rounded-t-xl border-4 text-2xl font-bold uppercase transition-all duration-300 shadow-xl ${
               activeTab === tab 
                 ? 'bg-neutral-800 border-pink-500 text-pink-400' 
                 : 'bg-neutral-900 border-neutral-700 text-neutral-500 opacity-50'
@@ -244,7 +216,7 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
             }`}
           >
             {tab}
-          </button>
+          </div>
         ))}
       </div>
 
@@ -321,12 +293,7 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
                              label = "Info";
                            } else if (action === "Bark Type") {
                              if (!poodle.supportsBarkToggle) {
-                               label =
-                                 poodle.category === 'Uncategorized'
-                                   ? 'Bark: Ordinary'
-                                   : poodle.category === 'Other Animals'
-                                   ? 'Sound: Fox Yip'
-                                   : 'Bark: Classic';
+                               label = "Bark: Classic";
                              } else {
                                label = `Bark: ${poodleBarkType === 'Generic' ? 'Classic' : 'BOW'}`;
                              }
@@ -364,9 +331,7 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
                     className="w-64 h-64 rounded-full shadow-2xl border-8 border-white/10 flex items-center justify-center"
                     style={{ backgroundColor: availablePoodles[validSelectedIndex].color }}
                   >
-                     <div className="text-8xl">
-                       {availablePoodles[validSelectedIndex].name === 'White Fox' ? '🦊' : '🐩'}
-                     </div>
+                     <div className="text-8xl">🐩</div>
                   </div>
                   <div className="space-y-4">
                     <h3 className="text-4xl font-black text-white tracking-tighter uppercase italic">

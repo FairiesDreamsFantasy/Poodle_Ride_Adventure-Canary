@@ -1,1 +1,0 @@
-export const CLASSIC_BLUE_POODLE_DESCRIPTION = "An experimental classic blue poodle featuring ethereal frost blue fur with silver sheen, sapphire blue tiara with a crystal diamond gem, silver collar with ice-blue diamond accents, and a cold/wet midnight blue nose.";

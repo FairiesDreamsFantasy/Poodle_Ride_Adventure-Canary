@@ -1,1 +1,1 @@
-export * from '@/src/Arena/Manorsville/Sidewalk/SidewalkRenderer';
+export * from '../SidewalkRenderer';

@@ -1,1 +1,1 @@
-/** Opossums Entry */ export * from '@/src/Characters/Opossums/Animations';
+/** Opossums Entry */ export * from './Animations';

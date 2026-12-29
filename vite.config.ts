@@ -9,36 +9,37 @@ export default defineConfig(({mode}) => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'move-script-to-body',
+        transformIndexHtml(html) {
+          // Find the main script tag injected by Vite
+          const scriptTagMatch = html.match(/<script type="module" crossorigin src=".*"><\/script>/);
+          if (scriptTagMatch) {
+            const scriptTag = scriptTagMatch[0];
+            // Remove it from its current position
+            let newHtml = html.replace(scriptTag, '');
+            // Insert it before the closing body tag
+            newHtml = newHtml.replace('</body>', `  ${scriptTag}\n  </body>`);
+            return newHtml;
+          }
+          return html;
+        }
+      }
     ],
     base: './',
     build: {
-      outDir: 'Poodle_Ride_Adventure',
-      emptyOutDir: true,
+      outDir: 'Poodle_Ride_Adventure_Build',
       chunkSizeWarningLimit: 1500,
       rollupOptions: {
         output: {
           inlineDynamicImports: true,
-          entryFileNames: 'Assets/JS/index.js',
-          chunkFileNames: 'Assets/JS/[name].js',
+          entryFileNames: 'Assets/Game_Workings/index.js',
+          chunkFileNames: 'Assets/Game_Workings/[name].js',
           assetFileNames: (assetInfo) => {
-            const name = assetInfo.name || '';
-            const lower = name.toLowerCase();
-            if (lower.endsWith('.css')) {
-              if (lower === 'index.css' || lower === 'game_style.css') {
-                return 'Assets/CSS/Game_Style.css';
-              }
-              return 'Assets/CSS/[name][extname]';
+            if (assetInfo.name && assetInfo.name.endsWith('.css')) {
+              return 'Assets/CSS/Game_Style.css';
             }
-            if (/\.(png|jpe?g|gif|svg|webp|ico|avif|bmp)$/i.test(lower)) {
-              return 'Assets/Images/[name][extname]';
-            }
-            if (/\.(woff2?|ttf|otf|eot)$/i.test(lower)) {
-              return 'Assets/Fonts/[name][extname]';
-            }
-            if (/\.(mp3|wav|ogg|m4a|flac|mp4|webm)$/i.test(lower)) {
-              return 'Assets/Media/[name][extname]';
-            }
-            return 'Assets/[name][extname]';
+            return 'Assets/Images/[name].[ext]';
           }
         }
       }

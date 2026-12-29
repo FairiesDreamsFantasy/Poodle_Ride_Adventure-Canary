@@ -17,14 +17,5 @@ export const POODLE_SKIN_COLOR_MAP: Record<string, PoodleSkinColor> = {
   'Anninne-Amelia Rose Julisus': PoodleSkinColor.SHINY_TAN,
   'Abigail Marigold Kenyatta': PoodleSkinColor.PEACH,
   'Dymond Daisy Qin-Reynolds': PoodleSkinColor.PEACH_WITH_YELLOWISH_UNDERTONE,
-  'Classic White Poodle': PoodleSkinColor.REFINED_SHINY_PEACH,
-  'White Poodle': PoodleSkinColor.REFINED_SHINY_PEACH,
-  'Classic Brown Female Poodle': PoodleSkinColor.SHINY_TAN,
-  'Brown Female Poodle': PoodleSkinColor.SHINY_TAN,
-  'Classic Blue Poodle': PoodleSkinColor.REFINED_SHINY_PEACH,
-  'Blue Poodle': PoodleSkinColor.REFINED_SHINY_PEACH,
-  'Classic Lavender Poodle': PoodleSkinColor.REFINED_PEACH,
-  'Lavender Poodle': PoodleSkinColor.REFINED_PEACH,
-  'Olga-Olivia': PoodleSkinColor.TAN,
-  'Chloe Joseph Gray-Michaels': PoodleSkinColor.TAN
+  'Classic White Poodle': PoodleSkinColor.REFINED_SHINY_PEACH
 };

@@ -1,6 +1,6 @@
-export * from '@/src/Arena/Manorsville/Rasta-Manor/1st_Floor/Back_Porch/Wall';
+export * from './Wall';
 
-import { BackPorchWallRegistry } from '@/src/Arena/Manorsville/Rasta-Manor/1st_Floor/Back_Porch/Wall';
+import { BackPorchWallRegistry } from './Wall';
 
 export const BACK_PORCH_CONFIG = {
   name: 'Back Porch',

@@ -1,1 +1,0 @@
-export const CLASSIC_LAVENDER_POODLE_DESCRIPTION = "An experimental classic lavender poodle featuring soft pastel lavender fur with amethyst sparkle, amethyst tiara with a royal violet gem, violet collar with pearl-white diamond accents, and a cold/wet soft plum nose.";

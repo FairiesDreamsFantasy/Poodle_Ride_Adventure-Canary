@@ -1,1 +1,1 @@
-export * from '@/src/Arena/Manorsville/Sidewalk/General';
+export * from './General';

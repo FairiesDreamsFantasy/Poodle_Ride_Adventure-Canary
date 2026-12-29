@@ -1,7 +1,7 @@
-import { Direction } from '@/src/System/Engine/Core/Types';
-import { AREA_DIMENSIONS } from '@/src/System/Engine/Core/Constants';
-import { TransitionResult } from '@/src/System/Engine/Transitions';
-import { isSouthward } from '@/src/System/Engine/Core/Utils/Direction';
+import { Direction } from '../../../../../../../System/Engine/Core/Types';
+import { AREA_DIMENSIONS } from '../../../../../../../System/Engine/Core/Constants';
+import { TransitionResult } from '../../../../../../../System/Engine/Transitions';
+import { isSouthward } from '../../../../../../../System/Engine/Core/Utils/Direction';
 
 export const handleSouthDoorTransition = (
   direction: Direction,
@@ -11,8 +11,8 @@ export const handleSouthDoorTransition = (
   currentDims: { width: number, height: number },
   nextDoorwayStep: number
 ): TransitionResult | null => {
-  // Only allow South Door transitions on Floor level (Sky Foyer sits above the rainbow glass doors)
-  if (isSouthward(direction) && level === 'Floor' && isAtSouthDoor) {
+  // Allow transitions from Floor or Sky (if they reached the south end)
+  if (isSouthward(direction) && (level === 'Floor' || level === 'Sky') && isAtSouthDoor) {
     if (nextDoorwayStep === 8) {
       const relX = nextX / currentDims.width;
       return {

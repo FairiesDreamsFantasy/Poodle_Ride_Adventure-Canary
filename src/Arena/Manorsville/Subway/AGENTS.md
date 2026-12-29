@@ -1,7 +1,6 @@
-# Local Directory Protection Notice: src/Arena/Manorsville/Subway
-
-## 20000% Ultra-Broad Craftsmanship & Invariant Protections
-- This directory and all enclosed modules are protected under **20000% Ultra-Broad Protections**.
-- **Zero-Stubbing & Zero-Pruning**: Automated simplifications, deletions, mock fallbacks, and modifications are strictly forbidden.
-- **Zero-Fallback Policy**: Explicit branching and non-default logic must be preserved for all characters and subsystems.
-- Refer to root /AGENTS.md and /PROTECTIONS_NOTICES.md for full systemic invariants.
+# Manorsville Subway Protection Notice
+1. **Core Purpose**: Houses configuration and rendering logic for Manorsville's underground subway system.
+2. **Components**:
+   - Open Trench (visible via 40ft climb-resistant safety fences on East & West block edges)
+   - Tunnels
+   - Platforms

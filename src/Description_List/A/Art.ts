@@ -1,1 +1,1 @@
-export { ART_DESCRIPTIONS } from '@/src/System/AI/In-Game/Category/Accessibility/Narration/Rooms/RoomDescriptions';
+export * from './Art/index';

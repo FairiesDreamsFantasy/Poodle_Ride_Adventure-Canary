@@ -1,7 +1,3 @@
-/**
- * @license
- * SPDX-License-Identifier: GPL-3.0-or-later
- */
 import React from 'react';
 
 
@@ -24,14 +20,14 @@ export function GeneralHeader({
     <div id="general-header-inner" className="flex items-center gap-4">
 
       <div id="header-text-container">
-        <h1 id="header-game-title" className="text-3xl font-bold tracking-tight leading-tight">
+        <h1 id="header-game-title" className="text-3xl font-bold tracking-tight">
           <button 
             id="header-title-button"
             onClick={handleClick}
-            className="text-pink-500 hover:text-pink-400 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-pink-500 rounded px-1 text-left leading-tight"
+            className="text-pink-500 hover:text-pink-400 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-pink-500 rounded px-1"
             title="Return to Landing Page"
           >
-            Canary edition of<br/>Poodle Ride<br/>Adventure
+            Poodle Ride Adventure
           </button>
         </h1>
         <div id="header-badge-container" className="flex items-center gap-2">

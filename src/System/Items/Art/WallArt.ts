@@ -1,8 +1,8 @@
 
 import { FOYER_DESCRIPTIONS } from '../../../Description_List/F/Foyer';
-import { LIONS_PICTURE } from './Pieces/LionsPicture';
-import { RABBIT_CARVINGS } from './Pieces/RabbitCarvings';
-import { MIRROR } from './Pieces/Mirror';
+import { LIONS_PICTURE } from './L/LionsPicture';
+import { RABBIT_CARVINGS } from './R/RabbitCarvings';
+import { MIRROR } from './M/Mirror';
 
 /**
  * Artwork at the North and West Walls

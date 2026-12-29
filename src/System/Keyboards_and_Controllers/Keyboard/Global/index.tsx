@@ -1,9 +1,6 @@
 import { InputContext } from '../../../InputTypes';
-import { getSystemStatusDescription } from '../../../Engine/Core/SystemStatus';
+import { getSystemStatusDescription } from '../../../Engine/Scientific_Imports/S/SystemStatus';
 import { handleWorldInteraction } from '../Common/Interactions';
-import { RIDER_CHARACTERS, FAIRY_RIDER } from '@/src/Characters/Riders/Index';
-import { RiderNarrationEngine } from '@/src/System/AI/In-Game/Category/Accessibility/Narration/Riders';
-import { getPoodleNarration } from '@/src/System/AI/In-Game/Category/Accessibility/Narration/Animal/Poodle';
 
 /**
  * Global keyboard shortcuts and toggles.
@@ -32,11 +29,10 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
   // Key H: Show Love
   if (e.code === 'KeyH' && !isShift) {
     if (state.isInventoryOpen || state.isPaused) return true;
-    const companionLabel = state.ridingAnimal === 'White Fox' ? 'White Fox' : 'poodle';
     if (!state.isSpanked) {
-      speak(`The ${companionLabel} nuzzles your hand. She loves you because you treat her with kindness and oppose Babylonian norms.`);
+      speak("The poodle nuzzles your hand. She loves you because you treat her with kindness and oppose Babylonian norms.", 'EN_US');
     } else {
-      speak(`The ${companionLabel} seems distant.`);
+      speak("The poodle seems distant.", 'EN_US');
     }
     return true;
   }
@@ -46,29 +42,8 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
     if (state.isInventoryOpen || state.isPaused) return true;
     const nextMode = state.viewMode === 'Rider' ? 'POV' : 'Rider';
     setGameState(prev => ({ ...prev, viewMode: nextMode }));
-    speak(`View mode toggled to ${nextMode === 'Rider' ? 'Rider View' : 'POV View'}`);
+    speak(`View mode toggled to ${nextMode === 'Rider' ? 'Rider View' : 'POV View'}`, 'EN_US');
     return true;
-  }
-
-  // Key R: Mount (r) and Rider (Shift-R) Accessibility Narration
-  if (e.code === 'KeyR') {
-    if (state.isInventoryOpen || state.isPaused) return true;
-    if (isShift) {
-      const matchedRider = RIDER_CHARACTERS.find(
-        r => r.name.toLowerCase() === (state.characterName || '').toLowerCase() ||
-             (r.id && r.id.toLowerCase() === (state.characterName || '').toLowerCase())
-      ) || FAIRY_RIDER;
-      const spoken = RiderNarrationEngine.compileRiderPersonProfile(matchedRider);
-      speak(spoken);
-      announceToScreenReader(spoken);
-      return true;
-    } else {
-      const profile = getPoodleNarration(state.ridingAnimal);
-      const spoken = profile ? profile.fullBio : `You are currently riding ${state.ridingAnimal}.`;
-      speak(spoken);
-      announceToScreenReader(spoken);
-      return true;
-    }
   }
 
   // Key L: Lean (Standardized)
@@ -91,7 +66,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
   if (e.code === 'KeyV' && !isShift) {
     const next = !state.isVisualDescriptionEnabled;
     setGameState(prev => ({ ...prev, isVisualDescriptionEnabled: next }));
-    speak(next ? "Visual descriptions enabled." : "Visual descriptions disabled.");
+    speak(next ? "Visual descriptions enabled." : "Visual descriptions disabled.", 'EN_US');
     return true;
   }
 
@@ -113,7 +88,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
     }
     
     setGameState(prev => ({ ...prev, arrowKeyTurningMode: nextMode }));
-    speak(screenReaderMsg);
+    speak(screenReaderMsg, 'EN_US');
     announceToScreenReader(screenReaderMsg);
     return true;
   }
@@ -123,7 +98,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
     const next = !state.showDiagnostics;
     setGameState(prev => ({ ...prev, showDiagnostics: next }));
     const diagMsg = next ? "Diagnostic system enabled." : "Diagnostic system disabled.";
-    speak(diagMsg);
+    speak(diagMsg, 'EN_US');
     announceToScreenReader(diagMsg);
     return true;
   }
@@ -136,7 +111,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
       notifications: { ...prev.notifications, bark: next } 
     }));
     const msg = `Bark notifications ${next ? 'enabled' : 'disabled'}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -149,7 +124,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
       notifications: { ...prev.notifications, jump: next } 
     }));
     const msg = `Jump notifications ${next ? 'enabled' : 'disabled'}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -162,7 +137,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
       notifications: { ...prev.notifications, jumpForward: next } 
     }));
     const msg = `Running jump notifications ${next ? 'enabled' : 'disabled'}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -172,7 +147,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
     const nextSystem = state.measurementSystem === 'Imperial' ? 'Metric' : 'Imperial';
     setGameState(prev => ({ ...prev, measurementSystem: nextSystem }));
     const msg = `Measurement system set to ${nextSystem}.`;
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -186,7 +161,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
   // 4. CST Toggle (Shift + 0)
   if (isShift && e.code === 'Digit0') {
     const next = !state.isCSTEnabled;
-    speak(next ? "CST Clock Enabled (Chicago, IL)" : "CST Clock Disabled");
+    speak(next ? "CST Clock Enabled (Chicago, IL)" : "CST Clock Disabled", 'EN_US');
     setGameState(prev => ({ ...prev, isCSTEnabled: next }));
     return true;
   }
@@ -196,7 +171,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
     const next = !state.isPaused;
     setGameState(prev => ({ ...prev, isPaused: next }));
     const msg = next ? "Game Paused." : "Game Resumed.";
-    speak(msg);
+    speak(msg, 'EN_US');
     announceToScreenReader(msg);
     return true;
   }
@@ -232,7 +207,7 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
       }
 
       setGameState(prev => ({ ...prev, isTTSEnabled: nextInternal, isLocalTTSEnabled: nextLocal }));
-      speak(msg, undefined, true);
+      speak(msg, 'EN_US', true);
       announceToScreenReader(msg, true);
       ctx.lastKeyTime.current['ShiftKeyZ'] = 0; // Reset
       return true;
@@ -244,17 +219,17 @@ export const handleGlobalHotkeys = (e: KeyboardEvent, ctx: InputContext): boolea
   // 6. System Status (Shift + M)
   if (isShift && e.code === 'KeyM') {
     const msg = getSystemStatusDescription(state);
-    speak(msg); // Assume mt() is handled or msg is already converted
+    speak(msg, 'EN_US'); // Assume mt() is handled or msg is already converted
     announceToScreenReader(msg);
     return true;
   }
 
-  // 7. Choice Selection (Digit 1-5)
+  // 8. Choice Selection (Digit 1-5)
   if (state.choices && ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)) {
     const choiceIndex = parseInt(e.code.slice(-1)) - 1;
     if (choiceIndex >= 0 && choiceIndex < state.choices.length) {
       const choice = state.choices[choiceIndex];
-      speak(`Choice ${choiceIndex + 1}: ${choice} selected.`);
+      speak(`Choice ${choiceIndex + 1}: ${choice} selected.`, 'EN_US');
       // For now, choice logic is handled in the component via state observers or callbacks
       // but we register that the key was handled.
       return true;

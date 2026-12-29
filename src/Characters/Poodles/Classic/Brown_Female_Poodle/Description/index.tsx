@@ -1,1 +1,0 @@
-export const CLASSIC_BROWN_FEMALE_POODLE_DESCRIPTION = "An experimental classic brown female poodle companion featuring rich vintage chocolate brown fur, amber tiara with a golden heart gem, gold collar with warm bronze diamond accents, and a cold/wet dark chocolate nose.";

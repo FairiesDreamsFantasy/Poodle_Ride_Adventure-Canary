@@ -2,7 +2,7 @@
 import { 
   HALLWAY_REVERB, CAVE_REVERB, NO_REVERB 
 } from "../index";
-import { getFoyerReverbProfile } from "./Areas/FoyerReverbAlgorithms";
+import { getFoyerReverbProfile } from "./F/FoyerReverbAlgorithms";
 
 /**
  * Reverb Mapping Algorithms

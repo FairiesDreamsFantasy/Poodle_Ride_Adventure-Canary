@@ -1,1 +1,1 @@
-export { drawStreet } from '@/src/Arena/Manorsville/Streets';
+export { drawStreet } from '../../../../Arena/Manorsville/Streets';

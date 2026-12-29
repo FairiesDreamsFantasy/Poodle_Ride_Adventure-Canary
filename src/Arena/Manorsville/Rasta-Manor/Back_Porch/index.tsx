@@ -2,7 +2,7 @@
  * Rasta-Manor: Back Porch
  */
 
-export * from '@/src/Arena/Manorsville/Rasta-Manor/Back_Porch/Animations';
+export * from './Animations';
 
 export const BACK_PORCH_CONFIG = {
   name: 'Back Porch',

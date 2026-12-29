@@ -1,5 +1,5 @@
 
-import { getMeditationHallEchoState } from "./Areas/MeditationHallReverbAlgorithms";
+import { getMeditationHallEchoState } from "./M/MeditationHallReverbAlgorithms";
 import { getPlayAreaEchoState } from "./PlayAreaReverbAlgorithms";
 
 /**

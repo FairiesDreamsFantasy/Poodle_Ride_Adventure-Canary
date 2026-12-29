@@ -1,7 +1,7 @@
-import { Direction } from '@/src/System/Engine/Core/Types';
-import { AREA_DIMENSIONS } from '@/src/System/Engine/Core/Constants';
-import { TransitionResult } from '@/src/System/Engine/Transitions';
-import { isNorthward } from '@/src/System/Engine/Core/Utils/Direction';
+import { Direction } from '../../../../../../../System/Engine/Core/Types';
+import { AREA_DIMENSIONS } from '../../../../../../../System/Engine/Core/Constants';
+import { TransitionResult } from '../../../../../../../System/Engine/Transitions';
+import { isNorthward } from '../../../../../../../System/Engine/Core/Utils/Direction';
 
 export const handleFrontDoorTransition = (
   direction: Direction,
@@ -11,8 +11,8 @@ export const handleFrontDoorTransition = (
   currentDims: { width: number, height: number },
   nextDoorwayStep: number
 ): TransitionResult | null => {
-  // Only allow Front Door transitions on Floor level (Sky Foyer has grand upper windows)
-  if (isNorthward(direction) && level === 'Floor' && isAtNorthDoor) {
+  // Allow transitions from Floor or Sky (if they just descended from ramp)
+  if (isNorthward(direction) && (level === 'Floor' || level === 'Sky') && isAtNorthDoor) {
     if (nextDoorwayStep === 7) {
       const relX = Math.max(0, Math.min(1, nextX / currentDims.width));
       return {

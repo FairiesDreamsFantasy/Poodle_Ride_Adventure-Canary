@@ -7,17 +7,7 @@ export const POODLE_HEAD_WIDTH_MAP: Record<string, number> = {
   'Abigay Rose Kone': 24, // inches
   'Anninne-Amelia Rose Julisus': 22, // inches
   'Dymond Daisy Qin-Reynolds': 45, // inches
-  'Abigail Marigold Kenyatta': 20, // inches
-  'Classic White Poodle': 13.5,
-  'White Poodle': 13.5,
-  'Classic Brown Female Poodle': 13.5,
-  'Brown Female Poodle': 13.5,
-  'Classic Blue Poodle': 13.5,
-  'Blue Poodle': 13.5,
-  'Classic Lavender Poodle': 13.5,
-  'Lavender Poodle': 13.5,
-  'Olga-Olivia': 14.4,
-  'Chloe Joseph Gray-Michaels': 13.2
+  'Abigail Marigold Kenyatta': 20 // inches
 };
 
 export function getPoodleHeadWidth(name: string): number | null {

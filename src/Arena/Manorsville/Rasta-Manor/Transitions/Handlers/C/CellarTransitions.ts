@@ -1,15 +1,9 @@
-import { Direction } from '@/src/System/AI/In-Game/Logic/GameLogic';
-import { TransitionResult } from '@/src/System/Engine/Transitions';
-import { WALL_CLEARANCE_FEET } from '@/src/System/Engine/Core/Constants/Movement';
-import { isNorthward, isSouthward } from '@/src/System/Engine/Core/Utils/Direction';
-import {
-  CELLAR_TARCIST_WIDTH,
-  CELLAR_B1_WARP_Y_MAX
-} from '@/src/Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/FoyerConstants';
+import { Direction } from '../../../../../../System/AI/In-Game/Logic/GameLogic';
+import { TransitionResult } from '../../../../../../System/Engine/Transitions';
 
 export const handleCellarTransitions = (
-  _gridX: number,
-  _gridY: number,
+  gridX: number,
+  gridY: number,
   nextX: number,
   nextY: number,
   level: 'Floor' | 'Sky' | 'Cellar',
@@ -20,32 +14,36 @@ export const handleCellarTransitions = (
   let nextArea = 'Cellar';
   let nextX_out = nextX;
   let nextY_out = nextY;
-  const nextLevel = level;
-  const nextDoorwayStep = doorwayStep;
+  let nextLevel = level;
+  let nextDoorwayStep = doorwayStep;
   let msg = "";
   let isBlocked = false;
-  const shouldBark = false;
-  const barkMsg = "";
-  const barkCount = 1;
-  const isRampStep = false;
-  const isDescending = false;
+  let shouldBark = false;
+  let barkMsg = "";
+  let barkCount = 1;
+  let isRampStep = false;
+  let isDescending = false;
   let handled = false;
 
-  const northMaxY = currentDims.height - WALL_CLEARANCE_FEET;
-
-  // North Exit / Direction check in Cellar (Ascending requires traveling South)
-  if (isNorthward(direction) && nextY > northMaxY) {
-    const isAtLanding = nextX <= CELLAR_TARCIST_WIDTH + 0.5 && nextY >= CELLAR_B1_WARP_Y_MAX;
-    nextY_out = northMaxY;
-    isBlocked = true;
-    handled = true;
-    msg = isAtLanding
-      ? "You have reached the North limit of the Cellar. To ascend back to the Floor Foyer, you must travel South."
-      : "You have reached the North wall of the Cellar.";
+  // North Exit to Foyer (via Cellar Ramp)
+  if (direction === 'North') {
+    const isAtLanding = nextX <= 20 && nextY >= 1980;
+    if (nextY >= 2000 && isAtLanding) {
+      msg = "You leave the indigo square and enter the cellar ramp.";
+      nextArea = 'Foyer';
+      nextY_out = 1980;
+      nextX_out = 10;
+      nextLevel = 'Cellar';
+      handled = true;
+    } else if (nextY >= 2000) {
+      msg = "You must reach the indigo landing square to exit the cellar.";
+      isBlocked = true;
+      handled = true;
+    }
   }
 
   // South Exit to B2 Boiler Room
-  if (isSouthward(direction) && nextY <= WALL_CLEARANCE_FEET && nextX >= 980 && nextX <= 1020) {
+  if (direction === 'South' && nextY <= 1 && nextX >= 980 && nextX <= 1020) {
     msg = "You open the heavy maintenance door and descend into the B2 Boiler Room.";
     nextArea = 'BoilerRoom';
     nextX_out = 4000;
@@ -56,17 +54,7 @@ export const handleCellarTransitions = (
   if (!handled) return null;
 
   return {
-    nextArea: nextArea as any,
-    nextX: nextX_out,
-    nextY: nextY_out,
-    nextLevel,
-    nextDoorwayStep,
-    msg,
-    isBlocked,
-    shouldBark,
-    barkMsg,
-    barkCount,
-    isRampStep,
-    isDescending
+    nextArea: nextArea as any, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep,
+    msg, isBlocked, shouldBark, barkMsg, barkCount, isRampStep, isDescending
   };
 };

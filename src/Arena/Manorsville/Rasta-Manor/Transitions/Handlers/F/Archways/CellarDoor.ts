@@ -1,11 +1,5 @@
-import { Direction } from '@/src/System/Engine/Core/Types';
-import { TransitionResult } from '@/src/System/Engine/Transitions';
-import { isNorthward, isSouthward } from '@/src/System/Engine/Core/Utils/Direction';
-import {
-  CELLAR_DOOR_Y,
-  CELLAR_DOOR_X_MIN,
-  CELLAR_DOOR_X_MAX
-} from '@/src/Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/FoyerConstants';
+import { Direction } from '../../../../../../../System/Engine/Core/Types';
+import { TransitionResult } from '../../../../../../../System/Engine/Transitions';
 
 export const handleCellarDoorTransition = (
   direction: Direction,
@@ -14,11 +8,9 @@ export const handleCellarDoorTransition = (
   nextX: number,
   nextY: number
 ): TransitionResult | null => {
-  const isAtCellarDoorX = nextX >= CELLAR_DOOR_X_MIN && nextX <= CELLAR_DOOR_X_MAX;
-  if (level === 'Floor' && isAtCellarDoorX) {
-    const crossedNorth = isNorthward(direction) && gridY <= CELLAR_DOOR_Y && nextY > CELLAR_DOOR_Y;
-    const crossedSouth = isSouthward(direction) && gridY >= CELLAR_DOOR_Y && nextY < CELLAR_DOOR_Y;
-    if (crossedNorth || crossedSouth) {
+  const isAtCellarDoor = level === 'Floor' && nextX >= 2 && nextX <= 18 && nextY >= 1315 && nextY <= 1325;
+  if (isAtCellarDoor) {
+    if ((direction === 'North' && gridY <= 1320 && nextY > 1320) || (direction === 'South' && gridY >= 1320 && nextY < 1320)) {
       return {
         nextArea: 'Foyer' as any,
         nextX,

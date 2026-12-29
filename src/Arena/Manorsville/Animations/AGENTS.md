@@ -1,7 +1,3 @@
-# Local Directory Protection Notice: src/Arena/Manorsville/Animations
-
-## 20000% Ultra-Broad Craftsmanship & Invariant Protections
-- This directory and all enclosed modules are protected under **20000% Ultra-Broad Protections**.
-- **Zero-Stubbing & Zero-Pruning**: Automated simplifications, deletions, mock fallbacks, and modifications are strictly forbidden.
-- **Zero-Fallback Policy**: Explicit branching and non-default logic must be preserved for all characters and subsystems.
-- Refer to root /AGENTS.md and /PROTECTIONS_NOTICES.md for full systemic invariants.
+# Manorsville Animations Protection Notice
+1. **Core Purpose**: Houses animation rendering logic for Streets and Blocks of Manorsville.
+2. **Protection**: Do not modify or simplify without explicit verification.

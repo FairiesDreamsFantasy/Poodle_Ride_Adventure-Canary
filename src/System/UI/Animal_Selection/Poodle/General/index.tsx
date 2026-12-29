@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { GameState } from '../../../../Engine/Core/Types/GameState';
 import { POODLES, RegisteredPoodle } from '../../../../Registry/UI/Animal_Selection';
-import { handlePoodleAboutAI } from '@/src/System/AI/In-Game/Category/Animal/Poodle/General';
-import { disambiguatePoodle, PoodleClass } from '../../../../Registry/Characters/Poodles/Disambiguation';
 
 interface PoodleSelectionMenuProps {
   state: GameState;
@@ -65,12 +63,12 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
           }
           break;
         case "About":
-          handlePoodleAboutAI(poodle.id, speak);
+          speak(poodle.description);
           break;
         case "Bark Type":
-          if (poodle.supportsBarkToggle && poodle.barkTypes && poodle.barkTypes.length > 0) {
-             const currentTypeIdx = poodle.barkTypes.indexOf(poodleBarkType);
-             const nextType = poodle.barkTypes[(currentTypeIdx + 1) % poodle.barkTypes.length];
+          if (poodle.supportsBarkToggle) {
+             const currentTypeIdx = poodle.barkTypes!.indexOf(poodleBarkType);
+             const nextType = poodle.barkTypes![(currentTypeIdx + 1) % poodle.barkTypes!.length];
              setGameState(prev => ({ ...prev, poodleBarkType: nextType as any }));
              const displayName = nextType === 'Generic' ? 'Classic' : nextType;
              speak(displayName);
@@ -91,12 +89,9 @@ export const General: React.FC<PoodleSelectionMenuProps> = ({ state, setGameStat
     
     // 2-second delay for the effect
     setTimeout(() => {
-      const pData = disambiguatePoodle(name);
-      const isClassic = pData?.className === PoodleClass.CLASSIC;
       setGameState(prev => ({ 
         ...prev, 
-        ridingAnimal: name,
-        movementMode: isClassic ? 'Gallop' : prev.movementMode,
+        ridingAnimal: name, 
         isPoodleSelectionOpen: false,
         poodleMenuMode: 'Selection'
       }));

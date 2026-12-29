@@ -22,8 +22,7 @@ export enum PoodleFurColor {
   BRONZE = 'BRONZE',
   AMBER = 'AMBER',
   LIGHT_YELLOW = 'LIGHT_YELLOW',
-  RED_ORANGE = 'RED_ORANGE',
-  LAVENDER = 'LAVENDER'
+  RED_ORANGE = 'RED_ORANGE'
 }
 
 export const POODLE_FUR_COLOR_MAP: Record<string, PoodleFurColor> = {
@@ -32,13 +31,5 @@ export const POODLE_FUR_COLOR_MAP: Record<string, PoodleFurColor> = {
   'Abigail Marigold Kenyatta': PoodleFurColor.CREAM,
   'Dymond Daisy Qin-Reynolds': PoodleFurColor.LIGHT_YELLOW,
   'Classic White Poodle': PoodleFurColor.WHITE,
-  'White Poodle': PoodleFurColor.WHITE,
-  'Classic Brown Female Poodle': PoodleFurColor.BROWN,
-  'Brown Female Poodle': PoodleFurColor.BROWN,
-  'Classic Blue Poodle': PoodleFurColor.BLUE,
-  'Blue Poodle': PoodleFurColor.BLUE,
-  'Classic Lavender Poodle': PoodleFurColor.LAVENDER,
-  'Lavender Poodle': PoodleFurColor.LAVENDER,
-  'Olga-Olivia': PoodleFurColor.GRAY,
-  'Chloe Joseph Gray-Michaels': PoodleFurColor.GRAY
+  'White Poodle': PoodleFurColor.WHITE
 };

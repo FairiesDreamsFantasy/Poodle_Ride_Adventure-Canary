@@ -1,19 +1,12 @@
-import { ISynth, SynthSurfaceType } from "../I_Synth";
-import { playCarpetStep, playCarpetSlide } from "../CarpetAcoustics";
+import { ISynth } from "../I_Synth";
 import * as AbigaySynth from "../../../../Characters/Poodles/Abigay_Rose_Kone/Sounds/Synthesizer";
 import * as AnninneAmeliaSynth from "../../../../Characters/Poodles/Anninne-Amelia_Rose_Julisus/Sounds/Synthesizer";
 import * as DymondSynth from "../../../../Characters/Poodles/Dymond_Daisy_Qin-Reynolds/Sounds/Synthesizer";
 import * as AbigailSynth from "../../../../Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Synthesizer";
-import * as ClassicWhitePoodleSynth from "../../../../Characters/Poodles/Classic/White_Poodle/Sounds/Synthesizer";
-import * as ClassicBrownFemalePoodleSynth from "../../../../Characters/Poodles/Classic/Brown_Female_Poodle/Sounds/Synthesizer";
-import * as ClassicBluePoodleSynth from "../../../../Characters/Poodles/Classic/Blue_Poodle/Sounds/Synthesizer";
-import * as ClassicLavenderPoodleSynth from "../../../../Characters/Poodles/Classic/Lavender_Poodle/Sounds/Synthesizer";
 
 /**
  * Classic Synth
  * Standard 8-bit inspired but refined synthesis for the Poodle Ride Adventure.
- * Zero-Fallback Policy: Every crafted poodle and classic poodle
- * resolves explicitly to its own authentic gait signature.
  */
 export class ClassicSynth implements ISynth {
   constructor(
@@ -35,175 +28,92 @@ export class ClassicSynth implements ISynth {
     osc.stop(startTime + 0.1);
   }
 
-  private resolveColoredClassicSynth(animal: string) {
-    if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
-      return ClassicBrownFemalePoodleSynth;
-    }
-    if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
-      return ClassicBluePoodleSynth;
-    }
-    if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
-      return ClassicLavenderPoodleSynth;
-    }
-    return null;
-  }
-
-  private isClassicWhitePoodle(animal: string): boolean {
-    return animal === 'Classic White Poodle' || animal === 'White Poodle';
-  }
-
-  private isAbigail(animal: string): boolean {
-    return animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta';
-  }
-
-  playPoodleGallop(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playPoodleGallop(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliasGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
-    } else if (this.isAbigail(animal)) {
+    } else if (animal === 'Abigail Marigold Kenyatta') {
       AbigailSynth.playAbigailGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
     } else if (animal === 'Dymond Daisy Qin-Reynolds') {
       DymondSynth.playDymondGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
-    } else if (coloredClassic) {
-      coloredClassic.playGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
     } else {
       AbigaySynth.playEmpressAbigaysGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
     }
   }
 
-  playPoodleCanter(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playPoodleCanter(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isAbigail(animal)) {
-      AbigailSynth.playCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (animal === 'Dymond Daisy Qin-Reynolds') {
-      DymondSynth.playCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
       AbigaySynth.playCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
     }
   }
 
-  playPoodleTrot(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playPoodleTrot(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isAbigail(animal)) {
-      AbigailSynth.playTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (animal === 'Dymond Daisy Qin-Reynolds') {
-      DymondSynth.playTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
       AbigaySynth.playTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
     }
   }
 
-  playPoodleWalk(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playPoodleWalk(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaWalk(ctx, this.sfxConnector, surfaceType, hasReverb, area);
-    } else if (this.isAbigail(animal)) {
-      AbigailSynth.playPoodleWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (animal === 'Dymond Daisy Qin-Reynolds') {
-      DymondSynth.playPoodleWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
       AbigaySynth.playNyhabinghiWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     }
   }
 
-  playPoodleSlowWalk(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playPoodleSlowWalk(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isAbigail(animal)) {
-      AbigailSynth.playSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (animal === 'Dymond Daisy Qin-Reynolds') {
-      DymondSynth.playSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
       AbigaySynth.playSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     }
   }
 
-  playPoodleVerySlowWalk(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playPoodleVerySlowWalk(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isAbigail(animal)) {
-      AbigailSynth.playVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (animal === 'Dymond Daisy Qin-Reynolds') {
-      DymondSynth.playVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
       AbigaySynth.playVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     }
   }
 
-  playPoodleScoot(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+  playPoodleScoot(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     const now = ctx.currentTime;
     if (surfaceType === 'hard') {
       this.playThump(ctx, now, 0.3, 60, hasReverb);
-    } else if (surfaceType === 'carpet') {
-      playCarpetSlide(ctx, this.sfxConnector, now, 0.34, hasReverb);
     } else {
       this.playGrassSwish(ctx, now, 0.5, hasReverb);
     }
   }
 
-  playRunningJumpSound(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playRunningJumpSound(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
     } else if (animal === 'Dymond Daisy Qin-Reynolds') {
       DymondSynth.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
-    } else if (this.isAbigail(animal)) {
+    } else if (animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta') {
       AbigailSynth.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleRunningJumpSound(ctx, this.sfxConnector, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
     } else {
       AbigaySynth.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
     }
   }
 
-  playJumpSound(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
-    const coloredClassic = this.resolveColoredClassicSynth(animal);
+  playJumpSound(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playJumpSound(ctx, this.sfxConnector, hasReverb);
     } else if (animal === 'Dymond Daisy Qin-Reynolds') {
       DymondSynth.playJumpSound(ctx, this.sfxConnector, hasReverb);
-    } else if (this.isAbigail(animal)) {
+    } else if (animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta') {
       AbigailSynth.playJumpSound(ctx, this.sfxConnector, hasReverb);
-    } else if (this.isClassicWhitePoodle(animal)) {
-      ClassicWhitePoodleSynth.playClassicWhitePoodleJumpSound(ctx, this.sfxConnector, hasReverb);
-    } else if (coloredClassic) {
-      coloredClassic.playJumpSound(ctx, this.sfxConnector, hasReverb);
     } else {
       AbigaySynth.playJumpSound(ctx, this.sfxConnector, hasReverb);
     }
   }
 
-  playElegantBark(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, disableInternalEcho: boolean): void {
+  playElegantBark(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, disableInternalEcho: boolean): void {
     const now = ctx.currentTime;
     const osc1 = ctx.createOscillator();
     const osc2 = ctx.createOscillator();
@@ -225,12 +135,10 @@ export class ClassicSynth implements ISynth {
     osc2.stop(now + 0.15);
   }
 
-  playPoodleThump(ctx: AudioContext, destination: AudioNode, surfaceType: SynthSurfaceType, hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+  playPoodleThump(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
     const now = ctx.currentTime;
     if (surfaceType === 'hard') {
       this.playThump(ctx, now, 0.5, 45, hasReverb);
-    } else if (surfaceType === 'carpet') {
-      playCarpetStep(ctx, this.sfxConnector, now, 0.44, 42, hasReverb, 0.11);
     } else {
       this.playGrassSwish(ctx, now, 0.6, hasReverb);
     }

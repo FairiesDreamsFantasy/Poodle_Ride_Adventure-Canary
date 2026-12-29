@@ -1,10 +1,21 @@
+
 /**
  * Play Area Reverb Algorithms
- * Determines acoustic echo suppression for exterior or specific play areas.
+ * Handles Rugged Play Field and Playground transition logic.
  */
+
 export const getPlayAreaEchoState = (area: string): boolean | null => {
-  if (['Garden', 'FrontPorch', 'BackPorch', 'Sidewalk', 'Street'].includes(area)) {
-    return false;
+  // Arches going to/from Foyer and Rugged Play Field
+  const playFieldArches = [
+    'RuggedPlayFieldToFloorArchway',
+    'GrandPlaygroundToFloorFoyerArchway',
+    'SkyFoyerToPlaygroundPerimeterArchway',
+    'RuggedPlayfieldToSimulatedGardenArchway'
+  ];
+
+  if (playFieldArches.includes(area)) {
+    return false; // Echo ON as requested (poodle internal echo)
   }
+
   return null;
 };

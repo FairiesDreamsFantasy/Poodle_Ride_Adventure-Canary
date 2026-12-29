@@ -1,5 +1,4 @@
-import { GameState } from '@/src/System/Engine/Core/Types';
-import { CourseGraphEngine } from '@/src/System/Engine/Computer_Science/Course_Graph';
+import { GameState } from '../../../../../System/Engine/Core/Types';
 
 export interface ArenaGoalProps {
   ctx: CanvasRenderingContext2D;
@@ -9,12 +8,9 @@ export interface ArenaGoalProps {
   time: number;
 }
 
-export function drawArenaGoal(ctx: CanvasRenderingContext2D, width: number, height: number, state: GameState, _time: number): void {
+export function drawArenaGoal(ctx: CanvasRenderingContext2D, width: number, height: number, state: GameState, time: number): void {
   const scaleX = width / 500;
   const scaleY = height / 500;
-  const totalLen = CourseGraphEngine.getTrackLengthFeet('Do_You_Remember_This') ?? 15000;
-  const currentS = Math.min(totalLen, Math.max(0, Math.round(state.pathDistanceFeet ?? 0)));
-  const remainingFeet = Math.max(0, totalLen - currentS);
 
   // 750ft Goal Buffer Zone
   ctx.fillStyle = '#1A237E'; // Deep blue celebration courtyard
@@ -33,8 +29,5 @@ export function drawArenaGoal(ctx: CanvasRenderingContext2D, width: number, heig
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `${Math.max(12, Math.floor(16 * scaleX))}px sans-serif`;
   ctx.textAlign = 'center';
-  ctx.fillText("GOAL ZONE - PASS THROUGH GATE FOR LEVEL 2!", 250 * scaleX, 220 * scaleY);
-  ctx.font = `${Math.max(10, Math.floor(12 * scaleX))}px sans-serif`;
-  ctx.fillStyle = '#FFD54F';
-  ctx.fillText(`${currentS.toLocaleString()} / ${totalLen.toLocaleString()} FT (${remainingFeet} FT TO GOAL GATE)`, 250 * scaleX, 250 * scaleY);
+  ctx.fillText("FINISH GOAL ZONE - ARENA COURSE COMPLETE!", 250 * scaleX, 220 * scaleY);
 }

@@ -3,13 +3,10 @@
  * [PRESERVED ARTISTIC CRAFT: 300ms rhythm]
  */
 
-import { SynthSurfaceType } from '@/src/System/Engine/Science/Acoustics';
-import { playCarpetStep } from '@/src/System/Sound/Synths/CarpetAcoustics';
-
 export function playAbigailGallop(
   ctx: AudioContext,
   sfxConnector: (node: AudioNode, hasReverb: boolean) => void,
-  surfaceType: SynthSurfaceType,
+  surfaceType: 'hard' | 'soft',
   hasReverb: boolean,
   area: string
 ) {
@@ -59,10 +56,6 @@ export function playAbigailGallop(
     playThump(now, 0.28, 62);
     playThump(now + 0.06, 0.33, 57);
     playThump(now + 0.15, 0.55, 52); 
-  } else if (surfaceType === 'carpet') {
-    playCarpetStep(ctx, sfxConnector, now, 0.24, 62, hasReverb, 0.075);
-    playCarpetStep(ctx, sfxConnector, now + 0.06, 0.28, 57, hasReverb, 0.075);
-    playCarpetStep(ctx, sfxConnector, now + 0.15, 0.44, 52, hasReverb, 0.085);
   } else {
     playGrassSwish(now, 0.65);
   }

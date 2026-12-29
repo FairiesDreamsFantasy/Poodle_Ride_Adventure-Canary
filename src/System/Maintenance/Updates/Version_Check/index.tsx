@@ -1,5 +1,5 @@
 // Version Check Architecture
-export const CURRENT_GAME_VERSION = '1.0 (Canary build)';
+export const CURRENT_GAME_VERSION = '0.9.9.8';
 export const PRODUCTION_ARCADE_URL = 'https://arcade.fairiesdreamsfantasy.com/Poodle_Ride_Adventure';
 
 export interface VersionCheckResult {

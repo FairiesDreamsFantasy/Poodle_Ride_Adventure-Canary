@@ -1,1 +1,1 @@
-export * from '@/src/Characters/Poodles/Abigail_Marigold_Kenyatta/Movements/General';
+export * from './General';

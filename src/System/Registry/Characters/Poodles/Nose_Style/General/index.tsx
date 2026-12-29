@@ -66,63 +66,7 @@ export const POODLE_NOSE_STYLE_MAP: Record<string, NoseMetadata> = {
     nostrils: NoseNostrils.WITHOUT_NOSTRILS,
     hasMirrorShine: false
   },
-  'White Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Classic Brown Female Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Brown Female Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Classic Blue Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Blue Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Classic Lavender Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Lavender Poodle': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITHOUT_NOSTRILS,
-    hasMirrorShine: false
-  },
   'Olga-Olivia': {
-    style: NoseStyle.ROUNDED,
-    moisture: NoseMoisture.WET,
-    temperature: NoseTemperature.COLD,
-    nostrils: NoseNostrils.WITH_NOSTRILS,
-    hasMirrorShine: false
-  },
-  'Chloe Joseph Gray-Michaels': {
     style: NoseStyle.ROUNDED,
     moisture: NoseMoisture.WET,
     temperature: NoseTemperature.COLD,

@@ -1,11 +1,11 @@
-import type { Direction, SynthMode } from '@/src/types';
-import { Opponent } from '@/src/System/Engine/Core/O/Opponents';
-import { GameStatistics } from '@/src/System/AI/In-Game/Logic/Statistics/StatisticsLogic';
-import { Inventory } from '@/src/System/AI/In-Game/Logic/Inventory/InventoryLogic';
-import { WeatherState } from '@/src/System/AI/In-Game/Logic/World/Weather/WeatherLogic';
-import { Area } from '@/src/System/Engine/Core/Types/Areas';
-import { MovementMode } from '@/src/System/Engine/Core/Types/Movement';
-import { Coin } from '@/src/System/Engine/Core/Managers/CoinManager';
+import type { Direction, SynthMode } from '../../../../types';
+import { Opponent } from '../O/Opponents';
+import { GameStatistics } from '../../../AI/In-Game/Logic/Statistics/StatisticsLogic';
+import { Inventory } from '../../../AI/In-Game/Logic/Inventory/InventoryLogic';
+import { WeatherState } from '../../../AI/In-Game/Logic/World/Weather/WeatherLogic';
+import { Area } from './Areas';
+import { MovementMode } from './Movement';
+import { Coin } from '../Managers/CoinManager';
 
 export interface GameState {
   isPlaying: boolean;
@@ -76,13 +76,11 @@ export interface GameState {
     automatedTurning: boolean;
     turningGranularity: '4-Direction' | '8-Direction' | '16-Direction' | 'Full';
   };
-  visualPrefs: 'Auto' | '2D' | 'Simulated3D' | '3D' | 'Hybrid' | '3DPlus' | 'Super3D' | 'Active3D' | 'ThreeJS';
+  visualPrefs: 'Auto' | '2D' | 'Simulated3D' | '3D' | 'Hybrid' | '3DPlus' | 'Super3D' | 'Active3D';
   // Look around state
   isLookingAround: boolean;
   lookRotation: number; // offset in degrees
   isStrafingEnabled: boolean;
-  currentLane?: -1 | 0 | 1;
-  laneVisualOffset?: number;
   targetSpeed: number;
   keyboardLayout: 'Cedella' | 'Standard' | 'Arden Denis';
   // Adventure Path Update State
@@ -122,7 +120,7 @@ export interface GameState {
   characterName: string;
   ridingAnimal: string;
   previousRidingAnimal: string;
-  poodleBarkType: 'Generic' | 'BOW' | 'Classic_A' | 'Classic' | string;
+  poodleBarkType: 'Generic' | 'BOW';
   // Poodle Selection Menu State
   isPoodleSelectionOpen: boolean;
   selectedPoodleIndex: number;
@@ -192,8 +190,4 @@ export interface GameState {
   poodleY?: number;
   poodleRotation?: number;
   poodleSpeed?: number;
-  announceDegreeAngleWithinPosition?: boolean;
-  pathDistanceFeet?: number;
-  currentWorldNumber?: number;
-  currentWorldLevel?: number;
 }

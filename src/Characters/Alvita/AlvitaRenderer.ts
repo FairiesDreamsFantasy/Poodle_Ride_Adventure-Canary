@@ -1,5 +1,5 @@
 
-import { ALVITA_CONSTANTS as C } from '@/src/Characters/Alvita/AlvitaConstants';
+import { ALVITA_CONSTANTS as C } from './AlvitaConstants';
 
 export function drawAlvita(
   ctx: CanvasRenderingContext2D,

@@ -1,7 +1,4 @@
-# Local Directory Protection Notice: src/Arena/Manorsville
-
-## 20000% Ultra-Broad Craftsmanship & Invariant Protections
-- This directory and all enclosed modules are protected under **20000% Ultra-Broad Protections**.
-- **Zero-Stubbing & Zero-Pruning**: Automated simplifications, deletions, mock fallbacks, and modifications are strictly forbidden.
-- **Zero-Fallback Policy**: Explicit branching and non-default logic must be preserved for all characters and subsystems.
-- Refer to root /AGENTS.md and /PROTECTIONS_NOTICES.md for full systemic invariants.
+# Manorsville Master Protection Notice
+1. **Core Purpose**: Root directory for Manorsville area components (Streets, Sidewalk, Descriptions).
+2. **Structure**: Modules re-exported through root `index.tsx`.
+3. **Protection**: Do not simplify, stub, or dilute any components or description data.
