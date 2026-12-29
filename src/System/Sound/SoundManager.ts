@@ -343,6 +343,13 @@ export class SoundManager {
 
   public async playWithSynth(method: keyof ISynth, ...args: any[]) {
     this.init();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      try {
+        await this.ctx.resume();
+      } catch (e) {
+        console.warn("Could not resume AudioContext for synth:", e);
+      }
+    }
     const area = args[0] || 'Foyer';
     // The last argument is usually the animal if it was passed from the public method
     const animal = args[args.length - 1];
@@ -450,11 +457,20 @@ export class SoundManager {
 
     const hasReverb = !!profile;
 
-    if (this.currentSynthMode === 'Classic' || this.currentSynthMode === 'Mix') {
+    const mode = String(this.currentSynthMode || 'Classic');
+    const useClassic = mode === 'Classic' || mode === 'CLASSIC' || mode === 'Mix';
+    const useYamaha =
+      mode === 'Advanced Yamaha' ||
+      mode === 'Canary Yamaha' ||
+      mode === 'Advanced' ||
+      mode === 'ADVANCED' ||
+      mode === 'Mix';
+
+    if (useClassic) {
       // @ts-ignore
       this.classicSynth[method](this.ctx, this.sfxGain, surfaceType, hasReverb, area, animal);
     }
-    if (this.currentSynthMode === 'Advanced' || this.currentSynthMode === 'Mix') {
+    if (useYamaha) {
       // @ts-ignore
       this.advancedSynth[method](this.ctx, this.sfxGain, surfaceType, hasReverb, area, animal);
     }
@@ -501,7 +517,15 @@ export class SoundManager {
 
   async playRunningJumpSound(area: string = 'Foyer', x: number = 0, y: number = 0, z: number = 0, animal: string = 'Abigay Rose Kone') {
     this.init();
-    await J_Sounds.playRunningJumpSound(this as any, area, x, y, z, animal);
+    const mode = String(this.currentSynthMode || 'Classic');
+    const useYamaha = mode === 'Advanced Yamaha' || mode === 'Canary Yamaha' || mode === 'Advanced' || mode === 'ADVANCED' || mode === 'Mix';
+    const useClassic = mode === 'Classic' || mode === 'CLASSIC' || mode === 'Mix';
+    if (useClassic) {
+      await J_Sounds.playRunningJumpSound(this as any, area, x, y, z, animal);
+    }
+    if (useYamaha) {
+      await this.playWithSynth('playRunningJumpSound', area, x, y, z, animal);
+    }
   }
 
   async playPoodleThump(area: string = 'Foyer', x: number = 0, y: number = 0, z: number = 0, animal: string = 'Abigay Rose Kone') {
@@ -614,7 +638,15 @@ export class SoundManager {
 
   async playJumpSound(area: string = 'Foyer', x: number = 0, y: number = 0, z: number = 0, animal: string = 'Abigay Rose Kone') {
     this.init();
-    await J_Sounds.playJumpSound(this as any, area, x, y, z, animal);
+    const mode = String(this.currentSynthMode || 'Classic');
+    const useYamaha = mode === 'Advanced Yamaha' || mode === 'Canary Yamaha' || mode === 'Advanced' || mode === 'ADVANCED' || mode === 'Mix';
+    const useClassic = mode === 'Classic' || mode === 'CLASSIC' || mode === 'Mix';
+    if (useClassic) {
+      await J_Sounds.playJumpSound(this as any, area, x, y, z, animal);
+    }
+    if (useYamaha) {
+      await this.playWithSynth('playJumpSound', area, x, y, z, animal);
+    }
   }
 
   async playForwardSound(x: number = 0, y: number = 0, z: number = 0) {

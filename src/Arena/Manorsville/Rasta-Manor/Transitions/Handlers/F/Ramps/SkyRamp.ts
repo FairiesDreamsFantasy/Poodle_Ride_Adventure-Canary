@@ -7,7 +7,7 @@ import {
   FOYER_SKY_WARP_Y_MIN,
   FOYER_SKY_WARP_Y_MAX,
   SKY_TARCIST_WIDTH as TARCIST_WIDTH
-} from '../../../../1st_Floor/Foyer/FoyerConstants';
+} from '../../../../1st_Floor/Foyer';
 
 export const handleSkyRampTransitions = (
   direction: Direction,

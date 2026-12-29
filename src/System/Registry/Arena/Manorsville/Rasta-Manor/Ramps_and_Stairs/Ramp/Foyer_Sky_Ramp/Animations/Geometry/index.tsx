@@ -2,7 +2,7 @@ import {
   RAMP_X_MAX,
   RAMP_Y_MIN,
   RAMP_Y_MAX,
-} from '../../../../../../../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/FoyerConstants';
+} from '../../../../../../../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer';
 
 export const FoyerSkyRampGeometry = {
   xMin: 0,

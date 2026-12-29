@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { GameState } from '../../AI/In-Game/Logic/GameLogic';
-import { GLASS_BARRIER } from '../../../Arena/Manorsville/Rasta-Manor/Mezzanine_For_1st_Floor/Sky_Foyer/Glass Barriers';
+import { GLASS_BARRIER } from '../../../Arena/Manorsville/Rasta-Manor/Mezzanine_For_1st_Floor/Sky_Foyer';
 import { RHINO_BARRIER } from './Areas/Foyer/RampBarrier';
 import { GRAND_TAPESTRY } from '../../Items/Wall_Decor';
 

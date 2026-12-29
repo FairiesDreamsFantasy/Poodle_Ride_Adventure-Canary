@@ -1,7 +1,7 @@
 import { Direction, GameState } from '../../../../../../System/Engine/Core/Types';
 import { AREA_DIMENSIONS } from '../../../../../../System/Engine/Core/Constants';
 import { TransitionResult } from '../../../../../../System/Engine/Transitions';
-import { EAST_ARCH_Y_MIN, EAST_ARCH_Y_MAX, ELEVATOR_X_MIN, ELEVATOR_Y_MIN, WEST_DOOR_Y_MIN, WEST_DOOR_Y_MAX } from '../../../1st_Floor/Lobby_Stairway_and_Ramps_Level/LobbyConstants';
+import { EAST_ARCH_Y_MIN, EAST_ARCH_Y_MAX, ELEVATOR_X_MIN, ELEVATOR_Y_MIN, WEST_DOOR_Y_MIN, WEST_DOOR_Y_MAX } from '../../../1st_Floor/Lobby_Stairway_and_Ramps_Level';
 
 export const handleLobbyTransitions = (
   gridX: number,

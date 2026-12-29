@@ -1,4 +1,4 @@
-import { SKY_FOYER_DESCRIPTION } from '../../../../../../../../Arena/Manorsville/Rasta-Manor/Mezzanine_For_1st_Floor/Sky_Foyer/Description';
+import { SKY_FOYER_DESCRIPTION } from '../../../../../../../../Arena/Manorsville/Rasta-Manor/Mezzanine_For_1st_Floor/Sky_Foyer';
 import { REGISTERED_SKY_FOYER_DIMENSIONS } from './Dimensions';
 
 /**

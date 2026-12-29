@@ -7,7 +7,7 @@ import {
   PLAYGROUND_WARP_Y_LOW_MAX,
   PLAYGROUND_WARP_Y_HIGH_MIN,
   PLAYGROUND_WARP_Y_HIGH_MAX
-} from '../../../../1st_Floor/Foyer/FoyerConstants';
+} from '../../../../1st_Floor/Foyer';
 
 export const handlePlaygroundRamps = (
   area: string,

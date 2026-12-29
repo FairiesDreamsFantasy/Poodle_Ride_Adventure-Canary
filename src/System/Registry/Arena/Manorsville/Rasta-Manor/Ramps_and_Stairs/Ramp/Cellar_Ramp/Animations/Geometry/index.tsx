@@ -3,7 +3,7 @@ import {
   CELLAR_RAMP_X_MAX,
   CELLAR_RAMP_Y_MIN,
   CELLAR_RAMP_Y_MAX,
-} from '../../../../../../../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/FoyerConstants';
+} from '../../../../../../../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer';
 
 export const CellarRampGeometry = {
   xMin: CELLAR_RAMP_X_MIN,

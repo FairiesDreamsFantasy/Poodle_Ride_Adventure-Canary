@@ -8,6 +8,6 @@ export interface SoundOption {
 
 export const SYNTH_MODES: { id: any; label: string }[] = [
   { id: 'Classic', label: 'Classic Engine' },
-  { id: 'Advanced Yamaha', label: 'Advanced Yamaha Engine' },
+  { id: 'Advanced Yamaha', label: 'Canary Yamaha FM-X Engine' },
   { id: 'Mix', label: 'Mix Engine' }
 ];

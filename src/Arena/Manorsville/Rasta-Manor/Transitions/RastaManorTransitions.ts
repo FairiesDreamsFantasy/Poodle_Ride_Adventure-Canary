@@ -26,8 +26,8 @@ import { handleEmployeesLivingQuartersTransitions } from './Handlers/E/Employees
 import { handleWestCommunalSpaceTransitions } from './Handlers/W/WestCommunalSpaceTransitions';
 import { handleWestGrandArcadeTransitions } from './Handlers/W/WestGrandArcadeTransitions';
 import { handleManorPathTransitions } from './Handlers/L/ManorPathTransitions';
-import { handleMezzanineTransitions } from '../Mezzanine_For_1st_Floor/Southwest_Stairway_And_Ramps_Mezzanine/MezzanineTransitions';
-import { handleSpectatorAreaTransitions } from '../Mezzanine_For_1st_Floor/Spectator_Area/SpectatorAreaTransitions';
+import { handleMezzanineTransitions } from '../Mezzanine_For_1st_Floor/Southwest_Stairway_And_Ramps_Mezzanine';
+import { handleSpectatorAreaTransitions } from '../Mezzanine_For_1st_Floor/Spectator_Area';
 import { handleBoilerRoomTransitions } from '../Cellar/B2/Boiler_Room/BoilerRoomTransitions';
 import { handleCommunalStoreTransitions } from '../Communal_Store/CommunalStoreTransitions';
 

@@ -6,7 +6,7 @@ import {
   CELLAR_B1_WARP_Y_MIN,
   CELLAR_B1_WARP_Y_MAX,
   CELLAR_TARCIST_WIDTH as TARCIST_WIDTH
-} from '../../../../1st_Floor/Foyer/FoyerConstants';
+} from '../../../../1st_Floor/Foyer';
 
 export const handleCellarRampTransitions = (
   direction: Direction,

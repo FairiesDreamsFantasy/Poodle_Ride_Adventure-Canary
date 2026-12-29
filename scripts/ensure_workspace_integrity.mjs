@@ -9,7 +9,7 @@ const execFileAsync = promisify(execFile);
 
 export const REPO_URL = 'https://github.com/FairiesDreamsFantasy/Poodle_Ride_Adventure-Canary.git';
 export const REPO_BRANCH = 'main';
-export const MIN_EXPECTED_SRC_FILES = 3155;
+export const MIN_EXPECTED_SRC_FILES = 2891;
 
 export const CRITICAL_SENTINEL_FILES = [
   'index.html',
@@ -25,9 +25,13 @@ export const CRITICAL_SENTINEL_FILES = [
   'src/Characters/Poodles/Abigay_Rose_Kone/index.tsx',
   'src/Characters/Poodles/Abigay_Rose_Kone/Poodle.tsx',
   'src/System/Index/index.tsx',
+  'src/System/Sound/Synths/Advanced_Synth/index.tsx',
   'src/System/UI/Play_Area/index.tsx',
   'src/System/Registry/Landing_Page/LandingPageContainer.tsx',
   'src/System/UI/Play_Area/Header/General/index.tsx',
+  'src/Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/index.tsx',
+  'src/Arena/Manorsville/Rasta-Manor/1st_Floor/Rugged_Play_Field/index.tsx',
+  'src/Arena/Manorsville/Rasta-Manor/Mezzanine_For_1st_Floor/Sky_Foyer/index.tsx',
 ];
 
 const SHADOW_ROOT_ENTRIES = [
@@ -154,7 +158,17 @@ export function inspectWorkspaceIntegrity(rootDir = process.cwd()) {
   };
 }
 
-function restoreMissingFromSource(srcDir, dstDir, insideSrc = false) {
+function isInsideFlattenedRastaRoom(dstPath, rootDir) {
+  const rel = path.relative(rootDir, dstPath).split(path.sep).join('/');
+  const match = rel.match(/^src\/Arena\/Manorsville\/Rasta-Manor\/(1st_Floor|Mezzanine_For_1st_Floor)\/([^/]+)\/(.+)$/);
+  if (!match) return false;
+  const [, floor, room, subPath] = match;
+  if (subPath === 'index.tsx') return false;
+  const flattenedIndex = path.join(rootDir, 'src', 'Arena', 'Manorsville', 'Rasta-Manor', floor, room, 'index.tsx');
+  return fs.existsSync(flattenedIndex);
+}
+
+function restoreMissingFromSource(srcDir, dstDir, insideSrc = false, rootDir = process.cwd()) {
   let restoredCount = 0;
   const stack = [{ src: srcDir, dst: dstDir }];
 
@@ -170,6 +184,8 @@ function restoreMissingFromSource(srcDir, dstDir, insideSrc = false) {
 
       const srcPath = path.join(src, entry.name);
       const dstPath = path.join(dst, entry.name);
+
+      if (insideSrc && isInsideFlattenedRastaRoom(dstPath, rootDir)) continue;
 
       if (entry.isDirectory()) {
         stack.push({ src: srcPath, dst: dstPath });
@@ -239,7 +255,7 @@ export async function ensureWorkspaceHydrated(rootDir = process.cwd()) {
         const srcSub = path.join(tempDir, dirName);
         const dstSub = path.join(rootDir, dirName);
         if (fs.existsSync(srcSub)) {
-          restoredFiles += restoreMissingFromSource(srcSub, dstSub, dirName === 'src');
+          restoredFiles += restoreMissingFromSource(srcSub, dstSub, dirName === 'src', rootDir);
         }
       }
 

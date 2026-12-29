@@ -1,8 +1,8 @@
 import { GameState } from '../Types';
-import { drawFoyer } from '../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/FoyerRenderer';
+import { drawFoyer } from '../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer';
 import { drawCellarRamp, drawCellar } from '../../../../Arena/Manorsville/Rasta-Manor/Cellar/B1/CellarRenderer';
 import { drawGarden } from '../../../../Arena/Manorsville/Rasta-Manor/Garden/GardenRenderer';
-import { drawWindowViews } from '../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer/Windows/WindowRenderer';
+import { drawWindowViews } from '../../../../Arena/Manorsville/Rasta-Manor/1st_Floor/Foyer';
 import { drawFrontPorch } from '../../../../Arena/Manorsville/Rasta-Manor/Front_Porch/FrontPorchRenderer';
 import { drawBackPorch } from '../../../../Arena/Manorsville/Rasta-Manor/Back_Porch/BackPorchRenderer';
 import { drawSidewalk } from '../../../Building_Blocks/World/Cities/City_parts/Sidewalk/SidewalkRenderer';
