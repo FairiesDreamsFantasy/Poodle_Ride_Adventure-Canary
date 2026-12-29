@@ -25,17 +25,17 @@ export const CozyMenuBarGeneral: React.FC<CozyMenuBarProps> = ({ children, onOpe
             id="cozy-poodle-landing-btn"
             onClick={onOpenLandingPage}
             className="flex items-center gap-2 px-3 py-1.5 bg-amber-900/40 hover:bg-amber-800/60 border border-amber-500/40 text-amber-200 text-xs font-mono font-bold rounded-lg transition-all shadow-md group"
-            title="Poodle Ride Adventure Landing Page"
-            aria-label="Open Poodle Ride Adventure Landing Page"
+            title="Canary Edition of Poodle Ride Adventure Landing Page"
+            aria-label="Open Canary Edition of Poodle Ride Adventure Landing Page"
           >
             <div className="w-5 h-5 rounded-full overflow-hidden bg-amber-950 border border-amber-400/50 flex items-center justify-center p-0.5">
               <img
                 src="/Assets/Images/AI_Gold_Poodle.png"
-                alt="Poodle Ride Adventure Icon"
+                alt="Canary Edition of Poodle Ride Adventure Icon"
                 className="w-full h-full object-contain"
               />
             </div>
-            <span>Poodle Ride</span>
+            <span>Poodle Ride Canary</span>
             <Home className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
           </button>
         )}

@@ -69,7 +69,7 @@ export const LandingPageContainer: React.FC<PoodleLandingPageProps> = ({
     >
       <header id="Header" className="text-center mb-8">
         <h1 className="text-5xl md:text-7xl font-black text-pink-500 uppercase italic leading-none tracking-tighter">
-          Poodle Ride<br/>Adventure
+          Canary Edition of<br/>Poodle Ride<br/>Adventure
         </h1>
       </header>
 

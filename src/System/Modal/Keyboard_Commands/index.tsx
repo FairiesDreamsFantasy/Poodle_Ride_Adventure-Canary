@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { X, Keyboard, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Info } from 'lucide-react';
 
 interface KeyboardCommandsModalProps {

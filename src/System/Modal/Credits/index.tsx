@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 
 interface CreditsModalProps {
@@ -41,7 +41,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ isOpen, onClose }) =
               <X size={32} />
             </div>
             
-            <h2 id="credits-title" className="text-4xl font-black text-pink-500 uppercase italic mb-8 tracking-tighter">Poodle Ride Credits</h2>
+            <h2 id="credits-title" className="text-4xl font-black text-pink-500 uppercase italic mb-8 tracking-tighter">Poodle Ride Canary Credits</h2>
             
             <div className="space-y-6 text-stone-300 overflow-y-auto max-h-[60vh] pr-4 custom-scrollbar">
               <section>

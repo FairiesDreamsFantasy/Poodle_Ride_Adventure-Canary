@@ -27,10 +27,13 @@ export function GeneralHeader({
             className="text-pink-500 hover:text-pink-400 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-pink-500 rounded px-1"
             title="Return to Landing Page"
           >
-            Poodle Ride Adventure
+            Canary Edition of Poodle Ride Adventure
           </button>
         </h1>
         <div id="header-badge-container" className="flex items-center gap-2">
+          <span id="header-canary-badge" className="px-2 py-0.5 bg-amber-900/30 text-amber-300 text-[10px] font-bold rounded border border-amber-500/30 tracking-widest uppercase">
+            Canary Edition
+          </span>
           <span id="header-babylon-badge" className="px-2 py-0.5 bg-emerald-900/30 text-emerald-400 text-[10px] font-bold rounded border border-emerald-500/20 tracking-widest uppercase">
             Babylon-Free
           </span>
