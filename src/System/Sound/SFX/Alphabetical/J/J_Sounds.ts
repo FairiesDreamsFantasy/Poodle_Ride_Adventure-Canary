@@ -4,6 +4,9 @@ import * as AbigaySynth from "../../../../../Characters/Poodles/Abigay_Rose_Kone
 import * as AnninneAmeliaSynth from "../../../../../Characters/Poodles/Anninne-Amelia_Rose_Julisus/Sounds/Synthesizer";
 import * as DymondSynth from "../../../../../Characters/Poodles/Dymond_Daisy_Qin-Reynolds/Sounds/Synthesizer";
 import * as AbigailSynth from "../../../../../Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Synthesizer";
+import * as ClassicBlueSynth from "../../../../../Characters/Poodles/Classic/Blue_Poodle/Sounds/Synthesizer";
+import * as ClassicBrownFemaleSynth from "../../../../../Characters/Poodles/Classic/Brown_Female_Poodle/Sounds/Synthesizer";
+import * as ClassicLavenderSynth from "../../../../../Characters/Poodles/Classic/Lavender_Poodle/Sounds/Synthesizer";
 import { playJumpSound as playJump, playRunningJumpSound as playRunningJump } from "../../../../Registry/Sound/SFX/Poodle/Movement";
 import { disambiguatePoodle, PoodleClass } from "../../../../Registry/Characters/Poodles/Disambiguation";
 
@@ -23,8 +26,13 @@ export const J_Sounds = {
       DymondSynth.playJumpSound(ctx, connectSFX, hasReverb);
     } else if (animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta') {
       AbigailSynth.playJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
+      ClassicBlueSynth.playJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
+      ClassicBrownFemaleSynth.playJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
+      ClassicLavenderSynth.playJumpSound(ctx, connectSFX, hasReverb);
     } else if (pData.className === PoodleClass.CLASSIC) {
-      // Classic White Poodles use the shared jump system logic
       playJump(ctx, connectSFX, hasReverb);
     }
   },
@@ -44,6 +52,12 @@ export const J_Sounds = {
       DymondSynth.playRunningJumpSound(ctx, connectSFX, hasReverb);
     } else if (animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta') {
       AbigailSynth.playRunningJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
+      ClassicBlueSynth.playRunningJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
+      ClassicBrownFemaleSynth.playRunningJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
+      ClassicLavenderSynth.playRunningJumpSound(ctx, connectSFX, hasReverb);
     } else if (pData.className === PoodleClass.CLASSIC) {
       playRunningJump(ctx, connectSFX, hasReverb);
     }
@@ -64,8 +78,13 @@ export const J_Sounds = {
       DymondSynth.playHopSound(ctx, connectSFX, hasReverb);
     } else if (animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta') {
       AbigailSynth.playHopSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
+      ClassicBlueSynth.playJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
+      ClassicBrownFemaleSynth.playJumpSound(ctx, connectSFX, hasReverb);
+    } else if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
+      ClassicLavenderSynth.playJumpSound(ctx, connectSFX, hasReverb);
     } else if (pData.className === PoodleClass.CLASSIC) {
-      // For classic white poodles, hop defaults to jump logic if specific hop not defined
       playJump(ctx, connectSFX, hasReverb);
     }
   }

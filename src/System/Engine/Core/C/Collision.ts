@@ -45,6 +45,8 @@ import { handleLevel0ExternalCollision } from '../../../../World/Main_Game/World
 import { handleWandaCollision } from '../../../../World/Main_Game/World/1/Levels/Level_1/Wandas_Warp_House/WandaCollision';
 import { handleMariaCollision } from '../../../../World/Main_Game/World/1/Levels/Level_7/Marias_Warp_Castle/MariaCollision';
 import { handleTransitions } from '../../Science/Graphical_Renderer/T';
+import { CourseGraphEngine } from '../../Computer_Science/Course_Graph';
+import { getWorld1BlueprintByArea } from '../../../../World/1/Progression';
 
 export interface CollisionResult {
   isBlocked: boolean;
@@ -62,6 +64,10 @@ export interface CollisionResult {
   nextX: number;
   nextY: number;
   nextDirection?: Direction;
+  nextRotation?: number;
+  nextPathDistanceFeet?: number;
+  isStrafingEnabled?: boolean;
+  arrowKeyTurningMode?: 'FourDirection' | 'EightDirection' | 'Full360';
   isLevelComplete?: boolean;
 }
 
@@ -157,6 +163,10 @@ export const checkCollision = (
   isRampStep = transitionResult.isRampStep;
   isDescending = transitionResult.isDescending;
   nextDirection = transitionResult.nextDirection;
+  const nextRotation = transitionResult.nextRotation;
+  const nextPathDistanceFeet = transitionResult.nextPathDistanceFeet;
+  const isStrafingEnabled = transitionResult.isStrafingEnabled;
+  const arrowKeyTurningMode = transitionResult.arrowKeyTurningMode;
   isLevelComplete = transitionResult.isLevelComplete || false;
 
   // Elegant Bark Sequence Logic (Additional checks)
@@ -422,42 +432,51 @@ export const checkCollision = (
       const barnResult = handleBarnCollision(area, nextX, nextY, state);
       isBlocked = barnResult.isBlocked || false;
       wallDesc = barnResult.wallDesc || "";
-    } else if (nextArea === area && nextDoorwayStep === 0) {
-      // Default boundary check for all other areas (only if not in transition)
+    } else if (nextArea === area && nextDoorwayStep === 0 && !CourseGraphEngine.hasDistanceSpine(area) && !CourseGraphEngine.isTrackSegment(area)) {
+      // Default boundary check for non-track exploratory areas (only if not in transition)
+      const world1Bp = getWorld1BlueprintByArea(area);
       if (nextX < 0 || nextX > currentDims.width || nextY < 0 || nextY > currentDims.height) {
         isBlocked = true;
         if (wallDesc === "") {
-          if (nextY >= currentDims.height) wallDesc = `You have reached the North wall of the ${area}.`;
-          else if (nextY <= 0) wallDesc = `You have reached the South wall of the ${area}.`;
-          else if (nextX >= currentDims.width) wallDesc = `You have reached the East wall of the ${area}.`;
-          else if (nextX <= 0) wallDesc = `You have reached the West wall of the ${area}.`;
+          if (world1Bp && world1Bp.arenaStyle === 'exploratory') {
+            if (nextY >= currentDims.height) wallDesc = `You reached the North perimeter of ${world1Bp.name}. Ride toward the center North Portal Gate to advance.`;
+            else if (nextY <= 0) wallDesc = `You reached the South perimeter of ${world1Bp.name}. Ride toward the center South Return Gate to go back.`;
+            else if (nextX >= currentDims.width) wallDesc = `You reached the East perimeter of ${world1Bp.name}.`;
+            else if (nextX <= 0) wallDesc = `You reached the West perimeter of ${world1Bp.name}.`;
+          } else {
+            if (nextY >= currentDims.height) wallDesc = `You have reached the North wall of the ${area}.`;
+            else if (nextY <= 0) wallDesc = `You have reached the South wall of the ${area}.`;
+            else if (nextX >= currentDims.width) wallDesc = `You have reached the East wall of the ${area}.`;
+            else if (nextX <= 0) wallDesc = `You have reached the West wall of the ${area}.`;
+          }
         }
       }
     }
   }
 
-  // Final Boundary Capping (Accuracy Refinement: Wall Clearance)
-  if (!isBlocked && nextArea === area && nextDoorwayStep === 0) {
+  // Final Boundary Capping (Bypass completely on continuous distance-spine & track segments)
+  if (!isBlocked && nextArea === area && nextDoorwayStep === 0 && !CourseGraphEngine.hasDistanceSpine(area) && !CourseGraphEngine.isTrackSegment(area)) {
+    const world1Bp = getWorld1BlueprintByArea(area);
     const clearance = WALL_CLEARANCE_FEET;
     if (nextX < clearance) { 
       nextX = clearance; 
       isBlocked = true; 
-      if (wallDesc === "") wallDesc = `You have reached the West wall of the ${area}.`;
+      if (wallDesc === "") wallDesc = world1Bp ? `You reached the West perimeter of ${world1Bp.name}.` : `You have reached the West wall of the ${area}.`;
     }
     if (nextX > currentDims.width - clearance) { 
       nextX = currentDims.width - clearance; 
       isBlocked = true; 
-      if (wallDesc === "") wallDesc = `You have reached the East wall of the ${area}.`;
+      if (wallDesc === "") wallDesc = world1Bp ? `You reached the East perimeter of ${world1Bp.name}.` : `You have reached the East wall of the ${area}.`;
     }
     if (nextY < clearance) { 
       nextY = clearance; 
       isBlocked = true; 
-      if (wallDesc === "") wallDesc = `You have reached the South wall of the ${area}.`;
+      if (wallDesc === "") wallDesc = world1Bp ? `You reached the South perimeter of ${world1Bp.name}.` : `You have reached the South wall of the ${area}.`;
     }
     if (nextY > currentDims.height - clearance) { 
       nextY = currentDims.height - clearance; 
       isBlocked = true; 
-      if (wallDesc === "") wallDesc = `You have reached the North wall of the ${area}.`;
+      if (wallDesc === "") wallDesc = world1Bp ? `You reached the North perimeter of ${world1Bp.name}.` : `You have reached the North wall of the ${area}.`;
     }
   }
 
@@ -477,6 +496,10 @@ export const checkCollision = (
     nextX,
     nextY,
     nextDirection,
+    nextRotation,
+    nextPathDistanceFeet,
+    isStrafingEnabled,
+    arrowKeyTurningMode,
     isLevelComplete
   };
 };

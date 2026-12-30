@@ -259,8 +259,17 @@ export function createUnified64BitBarkBuffer(
       p1 = 868.5; p2 = 820.25; v1 = 0.4846; v2 = 0.4307;
       echoDelays = [0.15, 0.30];
       isDymond = true;
-    } else if (animal === 'Classic White Poodle') {
+    } else if (animal === 'Classic White Poodle' || animal === 'White Poodle') {
       p1 = 700; p2 = 650; v1 = 0.5438; v2 = 0.4352;
+      echoDelays = [0.15, 0.30];
+    } else if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
+      p1 = 740; p2 = 685; v1 = 0.5438; v2 = 0.4352;
+      echoDelays = [0.15, 0.30];
+    } else if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
+      p1 = 640; p2 = 590; v1 = 0.5480; v2 = 0.4380;
+      echoDelays = [0.15, 0.30];
+    } else if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
+      p1 = 780; p2 = 720; v1 = 0.5420; v2 = 0.4340;
       echoDelays = [0.15, 0.30];
     }
     
@@ -288,7 +297,12 @@ export function createUnified64BitBarkBuffer(
         echoVolume = isInternalReverbEnabled ? 0.3426 : 0.2286;
       } else if (animal === 'Dymond Daisy Qin-Reynolds') {
         echoVolume = isInternalReverbEnabled ? 0.3229 : 0.2152;
-      } else if (animal === 'Classic White Poodle') {
+      } else if (
+        animal === 'Classic White Poodle' || animal === 'White Poodle' ||
+        animal === 'Classic Blue Poodle' || animal === 'Blue Poodle' ||
+        animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle' ||
+        animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle'
+      ) {
         echoVolume = isInternalReverbEnabled ? 0.3262 : 0.2176;
       } else {
         echoVolume = isInternalReverbEnabled ? 0.3262 : 0.2176;

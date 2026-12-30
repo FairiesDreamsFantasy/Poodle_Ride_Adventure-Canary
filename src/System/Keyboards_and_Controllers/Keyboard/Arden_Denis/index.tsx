@@ -1,9 +1,11 @@
 import { InputContext, InputHandlerResult } from '../../../InputTypes';
 import { handleCommonInventoryKeys } from '../Common';
+import { adjustCruiseSpeed, stopCruiseControl } from '../Common/CruiseControl';
 import { handleWorldInteraction } from '../Common/Interactions';
 import { getWallInteractionDescription } from '../../../Engine/Scientific_Imports/I/InputDescriptions';
 import { MovementMode } from '../../../Engine/Core/Types';
 import { handleRegularMultiTap, handleShiftMultiTap } from '../Multitap';
+import { CourseGraphEngine } from '../../../Engine/Computer_Science/Course_Graph';
 
 /**
  * Arden Denis Keyboard Layout Logic
@@ -68,22 +70,15 @@ export const handleArdenDenisKeyDown = (e: KeyboardEvent, ctx: InputContext): bo
     return true;
   }
 
-  // I and K: Cruise Control (Target Speed)
+  // I, K, and \: Cruise Control (Target Speed)
   if (e.code === 'KeyI' && !isShift) {
-    const nextSpeed = Math.min(100, state.targetSpeed + 5);
-    setGameState(prev => ({ ...prev, targetSpeed: nextSpeed }));
-    const msg = `Target speed increased to ${nextSpeed}.`;
-    speak(msg, 'EN_US');
-    announceToScreenReader(msg);
-    return true;
+    return adjustCruiseSpeed(ctx, 5);
   }
   if (e.code === 'KeyK' && !isShift) {
-    const nextSpeed = Math.max(0, state.targetSpeed - 5);
-    setGameState(prev => ({ ...prev, targetSpeed: nextSpeed }));
-    const msg = `Target speed decreased to ${nextSpeed}.`;
-    speak(msg, 'EN_US');
-    announceToScreenReader(msg);
-    return true;
+    return adjustCruiseSpeed(ctx, -5);
+  }
+  if (e.code === 'Backslash' && !isShift) {
+    return stopCruiseControl(ctx);
   }
 
   // E Key: Interactive Key / Menu Action inside inventory
@@ -251,7 +246,7 @@ export const handleArdenDenisKeyDown = (e: KeyboardEvent, ctx: InputContext): bo
 };
 
 export const handleArdenDenisMovement = (ctx: InputContext): InputHandlerResult => {
-  const { keysPressed, moveForward, moveReverse, rotate, time, lastRotateTime } = ctx;
+  const { gameState, keysPressed, moveForward, moveReverse, rotate, time } = ctx;
   const results: InputHandlerResult = {};
 
   const isUp = keysPressed.has('KeyW') || keysPressed.has('ArrowUp');
@@ -262,15 +257,28 @@ export const handleArdenDenisMovement = (ctx: InputContext): InputHandlerResult 
   if (isUp) {
     moveForward();
     results.lastMoveTime = time;
-  }
-  if (isDown) {
+  } else if (isDown) {
+    moveReverse();
+    results.lastMoveTime = time;
+  } else if (gameState.targetSpeed > 0) {
+    moveForward();
+    results.lastMoveTime = time;
+  } else if (gameState.targetSpeed < 0) {
     moveReverse();
     results.lastMoveTime = time;
   }
 
-  const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(ctx.gameState.area);
+  const isAdventurePathArea = CourseGraphEngine.isFixedHeadingTrack(gameState.area);
 
-  if (time - (ctx.lastRotateTime || 0) > 300) {
+  if (gameState.isStrafingEnabled) {
+    if (isLeft) {
+      moveForward(false, 'Left');
+      results.lastMoveTime = time;
+    } else if (isRight) {
+      moveForward(false, 'Right');
+      results.lastMoveTime = time;
+    }
+  } else if (time - (ctx.lastRotateTime || 0) > 300) {
     if (isLeft) {
       if (isAdventurePathArea) {
         ctx.announceToScreenReader("Turning is disabled on the Adventure Path.");

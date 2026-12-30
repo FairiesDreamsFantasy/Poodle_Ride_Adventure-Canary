@@ -42,6 +42,12 @@ import { drawMountainsWarpRoom } from '../../../../World/Main_Game/World/1/Level
 import { drawRestaurant } from '../../../../World/Main_Game/World/1/Levels/Level_7/Courses/Allisons_Manor/Manor/1st_Floor/Restaurant-Communal_Dining_Facility/RestaurantRenderer';
 import { drawRestaurantOutdoor } from '../../../../World/Main_Game/World/1/Levels/Level_7/Courses/Allisons_Manor/Manor/1st_Floor/Restaurant-Communal_Dining_Facility/RestaurantOutdoorRenderer';
 import { drawSocaPath } from '../../../../World/Main_Game/World/1/Levels/Level_7/Courses/Allisons_Manor/Soca_Path/SocaPath';
+import { drawRainbowCrystalPathway } from '../../../../Arena/Rainbow_Crystal_Pathway';
+import { drawFairyBlossomCastleCourtyard } from '../../../../Arena/Fairy_Blossom_Castle_Courtyard';
+import { drawStarlightRibbonCauseway } from '../../../../Arena/Starlight_Ribbon_Causeway';
+import { drawEmeraldLanternGarden } from '../../../../Arena/Emerald_Lantern_Garden';
+import { drawWorld1Arena } from '../../../../World/1/Levels/Renderer';
+import { getWorld1BlueprintByArea } from '../../../../World/1/Progression';
 
 export function drawEnvironment(ctx: CanvasRenderingContext2D, width: number, height: number, state: GameState, time: number) {
   switch (state.area) {
@@ -181,6 +187,18 @@ export function drawEnvironment(ctx: CanvasRenderingContext2D, width: number, he
     case 'Do_You_Remember_This':
       drawDoYouRememberThis(ctx, width, height, state, time);
       break;
+    case 'Rainbow_Crystal_Pathway':
+      drawRainbowCrystalPathway(ctx, width, height, state, time);
+      break;
+    case 'Fairy_Blossom_Castle_Courtyard':
+      drawFairyBlossomCastleCourtyard(ctx, width, height, state, time);
+      break;
+    case 'Starlight_Ribbon_Causeway':
+      drawStarlightRibbonCauseway(ctx, width, height, state, time);
+      break;
+    case 'Emerald_Lantern_Garden':
+      drawEmeraldLanternGarden(ctx, width, height, state, time);
+      break;
     case 'AIGeneratedLevel':
       drawAIGeneratedLevel(ctx, width, height, state, time);
       break;
@@ -188,7 +206,11 @@ export function drawEnvironment(ctx: CanvasRenderingContext2D, width: number, he
       drawGarden(ctx, width, height, state, time); // Placeholder for adventure path
       break;
     default:
-      drawGarden(ctx, width, height, state, time);
+      if (getWorld1BlueprintByArea(state.area)) {
+        drawWorld1Arena(ctx, width, height, state, time);
+      } else {
+        drawGarden(ctx, width, height, state, time);
+      }
   }
 }
 

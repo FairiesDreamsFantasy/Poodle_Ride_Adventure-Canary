@@ -5,6 +5,7 @@ import { checkCollision } from '../../Core/C/Collision';
 import { AREA_DIMENSIONS } from '../../Core/Constants';
 import { generateObstacles, checkObstacleCollision } from '../../../Building_Blocks/Obstacles/ObstacleManager';
 import { DiagnosticManager } from '../../../Diagnostics/DiagnosticManager';
+import { CourseGraphEngine } from '../../Computer_Science/Course_Graph';
 
 export function useGameLoop(
   gameState: GameState,
@@ -95,9 +96,15 @@ export function useGameLoop(
           } else if (isDown) {
             moveReverse();
             lastMoveTime.current = time;
+          } else if (state.targetSpeed > 0) {
+            moveForward();
+            lastMoveTime.current = time;
+          } else if (state.targetSpeed < 0) {
+            moveReverse();
+            lastMoveTime.current = time;
           }
 
-          const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench'].includes(state.area);
+          const isAdventurePathArea = CourseGraphEngine.isFixedHeadingTrack(state.area);
           const isOnCellarRamp = state.area === 'Foyer' && state.level === 'Cellar' && state.gridY >= 51 && state.gridY <= 1990 && state.gridX >= 1 && state.gridX <= 20;
           
           if (isAdventurePathArea || isOnCellarRamp) {
@@ -182,12 +189,19 @@ export function useGameLoop(
       const modeSpecificSpeed = stepSize / (MOVE_COOLDOWN / 1000); 
       const accel = isShift ? modeSpecificSpeed * 2 : modeSpecificSpeed * 4;
 
+      const maxSpeed = modeSpecificSpeed;
+      const cruiseRatio = Math.max(-100, Math.min(100, state.targetSpeed || 0)) / 100;
+      const desiredCruiseSpeed = cruiseRatio >= 0 ? cruiseRatio * maxSpeed : cruiseRatio * (maxSpeed * 0.5);
+
       if (joystickAngle !== null) {
         newSpeed += accel * dt;
       } else if (isUp) {
         newSpeed += accel * dt; 
       } else if (isDown) {
         newSpeed -= accel * dt; 
+      } else if (cruiseRatio !== 0) {
+        if (newSpeed < desiredCruiseSpeed) newSpeed = Math.min(desiredCruiseSpeed, newSpeed + accel * dt);
+        else if (newSpeed > desiredCruiseSpeed) newSpeed = Math.max(desiredCruiseSpeed, newSpeed - accel * dt);
       } else {
         // Friction
         if (newSpeed > 0) newSpeed = Math.max(0, newSpeed - (accel/2) * dt);
@@ -195,11 +209,10 @@ export function useGameLoop(
       }
       
       // Clamp speed
-      const maxSpeed = modeSpecificSpeed;
       newSpeed = Math.max(-maxSpeed/2, Math.min(maxSpeed, newSpeed));
 
       // Rotation
-      const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench'].includes(state.area);
+      const isAdventurePathArea = CourseGraphEngine.isFixedHeadingTrack(state.area) || CourseGraphEngine.hasDistanceSpine(state.area);
       const isOnCellarRamp = state.area === 'Foyer' && state.level === 'Cellar' && state.gridY >= 51 && state.gridY <= 1990 && state.gridX >= 1 && state.gridX <= 20;
 
       if (isAdventurePathArea || isOnCellarRamp) {

@@ -18,6 +18,8 @@ import { drawAnninneAmeliaRiderView } from '../../../Characters/Poodles/Anninne-
 import { drawAbigailRiderView } from '../../../Characters/Poodles/Abigail_Marigold_Kenyatta';
 import { PoodleSelectionMenu } from '../Animal_Selection';
 import { drawDymondRiderView } from '../../../Characters/Poodles/Dymond_Daisy_Qin-Reynolds';
+import { drawClassicPoodleRiderView } from '../../../Characters/Poodles/Classic';
+import { disambiguatePoodle, PoodleClass } from '../../Registry/Characters/Poodles/Disambiguation';
 import { drawWorldObjects } from '../../Engine/Science/Graphical_Renderer/W/WorldRenderer';
 import { drawStoryBookCourse, drawToyInterface } from '../../../World/Main_Game/World/1/Levels/Level_1/Courses/Poodle_Ride_Story_Book/StoryBookRenderer';
 import { drawInitialShort400FeetPath } from '../../../World/Main_Game/World/1/Levels/Level_1/Courses/Poodle_Ride_Story_Book/Initial_Short_400_Feet_Path/InitialPathRenderer';
@@ -49,6 +51,11 @@ import { InventoryMenu } from '../../Registry/UI/Inventory';
 import { generateCoins, checkCoinCollection } from '../../Items/Coins';
 
 import { PoodleLandingPage } from '../Landing_Page';
+import { RiderSelectionScreen } from '../Rider_Selection_Screen';
+import { InitialMountSelectionScreen } from '../Initial_Mount_Selection_Screen';
+import type { PoodleOption } from '../../AI/In-Game/Category/UI/Initial_Mount_Selection_Screen/Poodle/Crafted';
+import { FAIRY_RIDER } from '../../../Characters/Riders/Index';
+import type { RiderCharacter } from '../../../types';
 import { ThanksForPlaying } from './Thanks_4_Playing';
 import { FinalScore } from './Final_Score';
 
@@ -77,6 +84,8 @@ import { DiagnosticManager } from '../../Diagnostics/DiagnosticManager';
 const audio = new SoundManager();
 
 import { PoodleRideProps, MovementContext, handleMoveForward, handleMoveReverse, bark as poodleBark, pet as poodlePet, lean as poodleLean, collar as poodleCollar } from './Main/General';
+import { CourseGraphEngine, clampLaneIndex, laneToLabel, PathLaneIndex } from '../../Engine/Computer_Science/Course_Graph';
+import { getWorld1BlueprintByArea, isWorld1PathArea } from '../../../World/1/Progression';
 
 export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpenDownloads }: PoodleRideProps) {
   const [gameState, setGameState] = useState<GameState>(INITIAL_STATE);
@@ -112,6 +121,10 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
   }, [m, mt, speak]);
 
   const [showLanding, setShowLanding] = useState(true);
+  const [showRiderSelection, setShowRiderSelection] = useState(false);
+  const [showMountSelection, setShowMountSelection] = useState(false);
+  const [selectedRider, setSelectedRider] = useState<RiderCharacter>(FAIRY_RIDER);
+  const [selectedMountOption, setSelectedMountOption] = useState<PoodleOption | null>(null);
   const [showGrid, setShowGrid] = useState(false);
   const [selectedBitMode, setSelectedBitMode] = useState<BitMode>('64-bit');
   const [isKeyboardModalOpen, setIsKeyboardModalOpen] = useState(false);
@@ -124,7 +137,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const isGameplayActive = !showLanding && !gameState.isGameOver && !gameState.isLevelComplete && !showAd && !gameState.isInventoryOpen && !gameState.isPoodleSelectionOpen && !gameState.isPaused && !isKeyboardModalOpen && !gameState.isStorybookOpen;
+    const isGameplayActive = !showLanding && !showRiderSelection && !showMountSelection && !gameState.isGameOver && !gameState.isLevelComplete && !showAd && !gameState.isInventoryOpen && !gameState.isPoodleSelectionOpen && !gameState.isPaused && !isKeyboardModalOpen && !gameState.isStorybookOpen;
     
     if (isGameplayActive) {
       const focus = () => {
@@ -143,13 +156,15 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       };
     }
   }, [
-    showLanding, 
-    gameState.isGameOver, 
-    gameState.isLevelComplete, 
-    showAd, 
-    gameState.isInventoryOpen, 
-    gameState.isPoodleSelectionOpen, 
-    gameState.isPaused, 
+    showLanding,
+    showRiderSelection,
+    showMountSelection,
+    gameState.isGameOver,
+    gameState.isLevelComplete,
+    showAd,
+    gameState.isInventoryOpen,
+    gameState.isPoodleSelectionOpen,
+    gameState.isPaused,
     isKeyboardModalOpen,
     gameState.isStorybookOpen
   ]);
@@ -322,6 +337,12 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     audio.init();
     const foyerDims = AREA_DIMENSIONS['Foyer'];
     const initialObstacles = generateObstacles('Foyer', foyerDims.height);
+    const chosenRiderName = selectedRider?.name || gameStateRef.current.characterName || 'Fairy-Rider';
+    const chosenRiderId = selectedRider?.id || gameStateRef.current.selectedRiderId || 'fairy-rider';
+    const chosenMount = selectedMountOption?.name || gameStateRef.current.ridingAnimal || 'Abigay Rose Kone';
+    const chosenBarkType = (selectedMountOption?.barkType || gameStateRef.current.poodleBarkType || 'BOW') as GameState['poodleBarkType'];
+    const chosenMovementMode = (selectedMountOption?.movementMode || gameStateRef.current.movementMode || 'Gallop') as GameState['movementMode'];
+
     setGameState({
       ...INITIAL_STATE,
       isPlaying: true,
@@ -334,13 +355,21 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       obstacles: initialObstacles,
       isStarted: true,
       viewMode,
+      characterName: chosenRiderName,
+      selectedRiderId: chosenRiderId,
+      ridingAnimal: chosenMount,
+      previousRidingAnimal: chosenMount,
+      poodleBarkType: chosenBarkType,
+      movementMode: chosenMovementMode,
     });
     setShowLanding(false);
-    
-    const welcomeMsg = getDynamicWelcomeMessage(gameState.characterName || 'Fairy-Rider', gameState.ridingAnimal || 'Abigay Rose Kone');
+    setShowRiderSelection(false);
+    setShowMountSelection(false);
+
+    const welcomeMsg = getDynamicWelcomeMessage(chosenRiderName, chosenMount);
     speak(welcomeMsg, 'EN_US');
     announceToScreenReader(welcomeMsg);
-    audio.playPoodleBark();
+    audio.playPoodleBark(0, 0, 0, 'Foyer', chosenMount, chosenBarkType);
   };
 
   // Obstacle beep logic
@@ -441,8 +470,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     const state = gameStateRef.current;
     
     // Disable turning on Adventure Path
-    const adventureAreas = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'];
-    if (adventureAreas.includes(state.area)) {
+    if (CourseGraphEngine.isFixedHeadingTrack(state.area)) {
       bark("Turning is disabled on this path.");
       return;
     }
@@ -558,30 +586,45 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       if (isRunning) {
         audio.playRunningJumpSound(area, 0, 0, 0, state.ridingAnimal);
         
-        // Move forward during jump using rotation for non-grid movement
+        // Move forward during jump using rotation or distance spine
         const jumpDistance = 35; // Increased to ensure 10ft range obstacles are fully cleared
         let nextX = gridX;
         let nextY = gridY;
-        
-        const is3D = state.visualPrefs === '3D' || state.visualPrefs === '3DPlus' || state.visualPrefs === 'Super3D';
-        
-        if (is3D || state.keyboardLayout === 'Arden Denis' || state.keyboardLayout === 'Cedella') {
-          const moveAngle = rotation * Math.PI / 180;
-          nextX += jumpDistance * Math.sin(moveAngle);
-          nextY += jumpDistance * Math.cos(moveAngle);
+        const usesSpline = CourseGraphEngine.hasDistanceSpine(area);
+        let jumpNextS: number | undefined = undefined;
+        let jumpNextRot: number | undefined = undefined;
+        let jumpDir = direction;
+        let collisionState = state;
+
+        if (usesSpline) {
+          const adv = CourseGraphEngine.advanceAlongPath(area, state.pathDistanceFeet ?? 0, jumpDistance, clampLaneIndex(state.currentLane ?? 0));
+          nextX = adv.pose.x;
+          nextY = adv.pose.y;
+          jumpNextS = adv.nextS;
+          jumpNextRot = adv.pose.bearingDeg;
+          jumpDir = adv.pose.direction;
+          collisionState = { ...state, pathDistanceFeet: adv.rawNextS };
         } else {
-          switch(direction) {
-            case 'North': nextY += jumpDistance; break;
-            case 'South': nextY -= jumpDistance; break;
-            case 'East': nextX += jumpDistance; break;
-            case 'West': nextX -= jumpDistance; break;
+          const is3D = state.visualPrefs === '3D' || state.visualPrefs === '3DPlus' || state.visualPrefs === 'Super3D';
+          
+          if (is3D || state.keyboardLayout === 'Arden Denis' || state.keyboardLayout === 'Cedella') {
+            const moveAngle = rotation * Math.PI / 180;
+            nextX += jumpDistance * Math.sin(moveAngle);
+            nextY += jumpDistance * Math.cos(moveAngle);
+          } else {
+            switch(direction) {
+              case 'North': nextY += jumpDistance; break;
+              case 'South': nextY -= jumpDistance; break;
+              case 'East': nextX += jumpDistance; break;
+              case 'West': nextX -= jumpDistance; break;
+            }
           }
         }
         
-        const collision = checkCollision(gridX, gridY, nextX, nextY, level, area, direction, state.doorwayStep, state);
+        const collision = checkCollision(gridX, gridY, nextX, nextY, level, area, jumpDir, state.doorwayStep, collisionState);
         
         // Check for obstacle collision during the jump to mark it as jumped
-        const jumpObstacleResult = checkObstacleCollision({ ...state, gridX: collision.nextX, gridY: collision.nextY, isJumping: true }, state.obstacles);
+        const jumpObstacleResult = checkObstacleCollision({ ...state, gridX: collision.nextX, gridY: collision.nextY, pathDistanceFeet: collision.nextPathDistanceFeet ?? jumpNextS ?? state.pathDistanceFeet, isJumping: true }, state.obstacles);
 
         if (collision.shouldBark) {
           bark(collision.barkMsg, true, collision.barkCount);
@@ -600,6 +643,12 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
             ...jumpingStateProps,
             gridX: collision.nextX,
             gridY: collision.nextY,
+            direction: collision.nextDirection || (usesSpline ? jumpDir : prev.direction),
+            rotation: collision.nextRotation ?? jumpNextRot ?? prev.rotation,
+            pathDistanceFeet: collision.nextPathDistanceFeet ?? jumpNextS ?? prev.pathDistanceFeet,
+            currentLane: collision.nextArea !== prev.area ? 0 : prev.currentLane,
+            isStrafingEnabled: collision.isStrafingEnabled ?? prev.isStrafingEnabled,
+            arrowKeyTurningMode: collision.arrowKeyTurningMode ?? prev.arrowKeyTurningMode,
             area: collision.nextArea as any,
             level: collision.nextLevel as any,
             doorwayStep: collision.nextDoorwayStep,
@@ -657,8 +706,12 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
         e.preventDefault();
       }
 
-      // Prevent repeat for toggle and one-shot actions
-      const isOneShotKey = ['KeyH', 'KeyA', 'KeyD', 'Digit0', 'KeyE', 'KeyZ', 'KeyL', 'KeyC', 'KeyP', 'KeyG', 'KeyI', 'KeyQ', 'Digit3', 'Digit4', 'Digit5', 'Digit6'].includes(e.code);
+      // Prevent repeat for toggle and one-shot actions (allow KeyI repeat in Arden Denis cruise control)
+      const oneShotKeys = ['KeyH', 'KeyA', 'KeyD', 'Digit0', 'KeyE', 'KeyZ', 'KeyL', 'KeyC', 'KeyP', 'KeyG', 'KeyQ', 'Digit3', 'Digit4', 'Digit5', 'Digit6'];
+      if (state.keyboardLayout !== 'Arden Denis') {
+        oneShotKeys.push('KeyI');
+      }
+      const isOneShotKey = oneShotKeys.includes(e.code);
       if (e.repeat && isOneShotKey) return;
       
       if (!e.repeat) {
@@ -763,32 +816,26 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     
     const currentArea = gameState.area;
     const prevArea = prevAreaRef.current;
+    const world1Bp = getWorld1BlueprintByArea(currentArea);
+    const isSplineSpine = CourseGraphEngine.hasDistanceSpine(currentArea);
+    const isTrack = CourseGraphEngine.isContinuousTrackArea(currentArea);
+    const isWide =
+      CourseGraphEngine.isWideZone(currentArea) ||
+      world1Bp?.arenaStyle === 'exploratory' ||
+      currentArea === 'SelectorHouse' ||
+      currentArea === 'Selector_House';
     
-    const CONTINUOUS_TRACKS = [
-      'PoodleRideStoryBookInitialPath',
-      'PoodleRideStoryBookCourse1_Seg1',
-      'PoodleRideStoryBookCourse1_Seg2',
-      'PoodleRideStoryBookCourse1_Seg3',
-      'PoodleRideStoryBookCourse1_Seg4'
-    ];
-    
-    const WIDE_AREAS = [
-      'PinkHouseFoyer',
-      'PoodleRideStoryBookCourse1_Break1',
-      'PoodleRideStoryBookCourse1_Break2',
-      'PoodleRideStoryBookCourse1_Break3',
-      'PoodleRideStoryBookGoalZone',
-      'PoodleRideStoryBookDecisionZone'
-    ];
-    
-    const isTrack = CONTINUOUS_TRACKS.includes(currentArea);
-    const isWide = WIDE_AREAS.includes(currentArea);
-    
-    // 1. Detect environment-based turning mode
+    // 1. Detect environment-based turning mode via CourseGraphEngine & World 1 blueprints
     let targetMode = gameState.arrowKeyTurningMode || 'FourDirection';
     
     if (currentArea === 'WandasWarpHouse' || currentArea === 'WandaPlatform') {
       targetMode = 'EightDirection';
+    } else if (
+      world1Bp ||
+      currentArea === 'SelectorHouse' ||
+      currentArea === 'Selector_House'
+    ) {
+      targetMode = 'Full360';
     } else if (
       currentArea.includes('StoryBookCourse') || 
       currentArea.includes('StoryBookDecision') || 
@@ -796,9 +843,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       currentArea === 'TheGrandPlayground' || 
       currentArea === 'SimulatedGardenArea'
     ) {
-      // "This course with series of turns via any compass direction always have automated steering, 
-      // so the algorithm of switching to a full 360 rotation logic, or 8-directional turn system won't be activated."
-      if (!isTrack) {
+      if (!isTrack || isSplineSpine) {
         targetMode = 'Full360';
       }
     } else {
@@ -815,7 +860,9 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     // 3. Automated Strafing activation/deactivation rules
     if (isTrack && !gameState.isStrafingEnabled) {
       stateUpdates.isStrafingEnabled = true;
-      const msg = "Continuous course track detected. Automated steering is active. Manual lane strafing is enabled. Use left and right arrow keys to glide between lanes.";
+      const msg = isSplineSpine
+        ? "Course track active. Automated 360-degree steering and 3-lane strafing enabled. Use left and right arrow keys to glide between lanes."
+        : "Continuous course track detected. Automated steering is active. Manual lane strafing is enabled. Use left and right arrow keys to glide between lanes.";
       speak(msg, 'EN_US');
       announceToScreenReader(msg);
     } else if (isWide && gameState.isStrafingEnabled) {
@@ -886,8 +933,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     if (gameState.isPlaying) {
       interval = setInterval(() => {
         const state = gameStateRef.current;
-        const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(state.area);
-        if (isAdventurePathArea) {
+        if (CourseGraphEngine.isFixedHeadingTrack(state.area) || isWorld1PathArea(state.area)) {
           setGameState(prev => ({ ...prev, timeElapsed: prev.timeElapsed + 1 }));
         }
       }, 1000);
@@ -988,9 +1034,21 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
 
       const results = handleMovementInput(inputCtx, lastReactUpdateTime.current);
 
-      // If no move command was issued and we were previously moving, reset speed to 0
+      // Sync display speed during active cruise control; reset speed to 0 only when stopped and targetSpeed is 0
       const now = Date.now();
-      if (results.lastMoveTime === undefined && state.speed !== 0 && (now - lastMoveTime.current > MOVE_COOLDOWN + 50)) {
+      if (state.targetSpeed !== 0 && results.lastMoveTime !== undefined) {
+        const modeBaseSpeed =
+          state.movementMode === 'Very Slow Walk' ? 25
+          : state.movementMode === 'Slow Walk' ? 50
+          : state.movementMode === 'Walk' ? 100
+          : state.movementMode === 'Trot' ? 250
+          : state.movementMode === 'Canter' ? 450
+          : 600;
+        const cruiseDisplaySpeed = Math.round((state.targetSpeed / 100) * modeBaseSpeed);
+        if (Math.abs(state.speed - cruiseDisplaySpeed) > 1) {
+          setGameState(prev => ({ ...prev, speed: cruiseDisplaySpeed }));
+        }
+      } else if (results.lastMoveTime === undefined && state.targetSpeed === 0 && state.speed !== 0 && (now - lastMoveTime.current > MOVE_COOLDOWN + 50)) {
         setGameState(prev => ({ ...prev, speed: 0 }));
       }
 
@@ -1022,9 +1080,38 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
         lastRotateTime.current
       );
 
-      const { gridX: nextX, gridY: nextY, speed: newSpeed, rotation: newRotation, direction: currentDir, strafeSpeed, announcement } = update;
+      let { gridX: nextX, gridY: nextY, speed: newSpeed, rotation: newRotation, direction: currentDir, strafeSpeed, announcement } = update;
+      const usesSpline = CourseGraphEngine.hasDistanceSpine(state.area);
+      let nextLane: PathLaneIndex = clampLaneIndex(state.currentLane ?? 0);
+      let spineNextS: number | undefined = state.pathDistanceFeet;
+      let stateForCollision: GameState = state;
 
-      if (announcement) {
+      if (usesSpline) {
+        const currentS = state.pathDistanceFeet ?? 0;
+        if (strafeSpeed !== 0 && now - lastRotateTime.current > 240) {
+          const shiftedLane = CourseGraphEngine.shiftLaneRelativeToHeading(
+            state.area,
+            nextLane,
+            strafeSpeed < 0 ? -1 : 1,
+            state.rotation,
+            currentS
+          );
+          if (shiftedLane !== nextLane) {
+            nextLane = shiftedLane;
+            const laneMsg = laneToLabel(nextLane);
+            speak(laneMsg, 'EN_US');
+            announceToScreenReader(laneMsg);
+          }
+          lastRotateTime.current = now;
+        }
+        const adv = CourseGraphEngine.advanceAlongPath(state.area, currentS, newSpeed * dt, nextLane);
+        nextX = adv.pose.x;
+        nextY = adv.pose.y;
+        newRotation = adv.pose.bearingDeg;
+        currentDir = adv.pose.direction;
+        spineNextS = adv.nextS;
+        stateForCollision = { ...state, pathDistanceFeet: adv.rawNextS, currentLane: nextLane };
+      } else if (announcement) {
         speak(announcement, 'EN_US');
         announceToScreenReader(announcement);
         lastRotateTime.current = now;
@@ -1055,10 +1142,14 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
         state.area, 
         currentDir,
         state.doorwayStep,
-        state
+        stateForCollision
       );
 
       let announcementUpdates = checkAnnouncementFlags(state, collision.nextArea, collision.nextX, collision.nextY);
+
+      const resolvedRotation = collision.nextRotation ?? newRotation;
+      const resolvedPathDistance = collision.nextPathDistanceFeet ?? spineNextS;
+      const resolvedLane = collision.nextArea !== state.area ? 0 : nextLane;
 
       let newState = { ...state, ...announcementUpdates };
       if (collision.isBlocked) {
@@ -1068,8 +1159,13 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           gridX: collision.nextX,
           gridY: collision.nextY,
           speed: 0,
-          rotation: newRotation,
-          direction: currentDir,
+          targetSpeed: 0,
+          rotation: resolvedRotation,
+          direction: collision.nextDirection || currentDir,
+          pathDistanceFeet: resolvedPathDistance,
+          currentLane: resolvedLane,
+          isStrafingEnabled: collision.isStrafingEnabled ?? state.isStrafingEnabled,
+          arrowKeyTurningMode: collision.arrowKeyTurningMode ?? state.arrowKeyTurningMode,
           doorwayStep: collision.nextDoorwayStep,
           isRampStep: collision.isRampStep || false,
           isDescending: collision.isDescending || false,
@@ -1082,7 +1178,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           speak(desc, 'EN_US');
           announceToScreenReader(desc);
           audio.playWallHit(state.area);
-          setGameState(prev => ({ ...prev, speed: 0 }));
+          setGameState(prev => ({ ...prev, speed: 0, targetSpeed: 0 }));
         }
       } else {
         if (Math.abs(newSpeed) > 1) {
@@ -1093,8 +1189,12 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           gridX: collision.nextX,
           gridY: collision.nextY,
           speed: newSpeed,
-          rotation: newRotation,
-          direction: currentDir,
+          rotation: resolvedRotation,
+          direction: collision.nextDirection || currentDir,
+          pathDistanceFeet: resolvedPathDistance,
+          currentLane: resolvedLane,
+          isStrafingEnabled: collision.isStrafingEnabled ?? state.isStrafingEnabled,
+          arrowKeyTurningMode: collision.arrowKeyTurningMode ?? state.arrowKeyTurningMode,
           doorwayStep: collision.nextDoorwayStep,
           isRampStep: collision.isRampStep || false,
           isDescending: collision.isDescending || false,
@@ -1137,7 +1237,9 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
       };
 
       const stepDist = getStepSize(state.movementMode, isShift);
-      const moveDist = Math.sqrt(Math.pow(collision.nextX - state.gridX, 2) + Math.pow(collision.nextY - state.gridY, 2));
+      const moveDist = usesSpline
+        ? Math.abs(newSpeed * dt)
+        : Math.sqrt(Math.pow(collision.nextX - state.gridX, 2) + Math.pow(collision.nextY - state.gridY, 2));
       let nextAccumulated = state.accumulatedDistance + moveDist;
       let nextRampStepCount = state.rampStepCount;
 
@@ -1217,7 +1319,10 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
             newState.gridY !== state.gridY || 
             newState.rotation !== state.rotation || 
             newState.speed !== state.speed ||
-            newState.direction !== state.direction) {
+            newState.direction !== state.direction ||
+            newState.area !== state.area ||
+            newState.pathDistanceFeet !== state.pathDistanceFeet ||
+            newState.currentLane !== state.currentLane) {
           setGameState(newState);
         }
         lastReactUpdateTime.current = time;
@@ -1389,6 +1494,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
             drawPoodle3D(ctx, sw, sh, nowSeconds, 0); 
           } else {
             // Draw Poodle (Rider's View - 3rd Person)
+            const classicLookupLowRes = disambiguatePoodle(state.ridingAnimal);
             if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
               drawPriscillaRiderView(ctx, sw, sh, isLeaning, isGraspingCollar, nowSeconds, state.isPetting, state.lastPetTime);
             } else if (state.ridingAnimal === 'Anninne-Amelia Rose Julisus') {
@@ -1399,6 +1505,8 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
               drawToyInterface(ctx, sw, sh, state, nowSeconds);
             } else if (state.ridingAnimal === 'Dymond Daisy Qin-Reynolds') {
               drawDymondRiderView(ctx, sw, sh, state, nowSeconds);
+            } else if (classicLookupLowRes?.className === PoodleClass.CLASSIC) {
+              drawClassicPoodleRiderView(ctx, sw, sh, isLeaning, isGraspingCollar, nowSeconds, state.ridingAnimal, state.isUmbrellaEquipped, state.isUmbrellaOpen, state.isPetting, state.lastPetTime, state.characterName);
             } else {
               drawPoodleRiderView(ctx, sw, sh, isLeaning, isGraspingCollar, nowSeconds, state.isUmbrellaEquipped, state.isUmbrellaOpen, state.isPetting, state.lastPetTime);
             }
@@ -1408,7 +1516,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
             drawPriscillaPOV(ctx, sw, sh, state.isJumping, isLeaning, isGraspingCollar, nowSeconds, state.isPetting, state.lastPetTime);
           } else {
-            drawPoodlePOV(ctx, sw, sh, state.isJumping, isLeaning, isGraspingCollar, nowSeconds, state.ridingAnimal, state.isPetting, state.lastPetTime);
+            drawPoodlePOV(ctx, sw, sh, state.isJumping, isLeaning, isGraspingCollar, nowSeconds, state.ridingAnimal, state.isPetting, state.lastPetTime, state.characterName);
           }
         }
 
@@ -1434,6 +1542,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
             drawPoodle3D(ctx, GAME_WIDTH, GAME_HEIGHT, nowSeconds, 0); // Front facing for now
           } else {
             // Draw Poodle (Rider's View - 3rd Person)
+            const classicLookupHiRes = disambiguatePoodle(state.ridingAnimal);
             if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
               drawPriscillaRiderView(ctx, GAME_WIDTH, GAME_HEIGHT, isLeaning, isGraspingCollar, nowSeconds, state.isPetting, state.lastPetTime);
             } else if (state.ridingAnimal === 'Anninne-Amelia Rose Julisus') {
@@ -1444,6 +1553,8 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
               drawToyInterface(ctx, GAME_WIDTH, GAME_HEIGHT, state, nowSeconds);
             } else if (state.ridingAnimal === 'Dymond Daisy Qin-Reynolds') {
               drawDymondRiderView(ctx, GAME_WIDTH, GAME_HEIGHT, state, nowSeconds);
+            } else if (classicLookupHiRes?.className === PoodleClass.CLASSIC) {
+              drawClassicPoodleRiderView(ctx, GAME_WIDTH, GAME_HEIGHT, isLeaning, isGraspingCollar, nowSeconds, state.ridingAnimal, state.isUmbrellaEquipped, state.isUmbrellaOpen, state.isPetting, state.lastPetTime, state.characterName);
             } else {
               drawPoodleRiderView(ctx, GAME_WIDTH, GAME_HEIGHT, isLeaning, isGraspingCollar, nowSeconds, state.isUmbrellaEquipped, state.isUmbrellaOpen, state.isPetting, state.lastPetTime);
             }
@@ -1453,7 +1564,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           if (state.characterName === 'Priscilla' || state.ridingAnimal === 'Olga-Olivia') {
             drawPriscillaPOV(ctx, GAME_WIDTH, GAME_HEIGHT, state.isJumping, isLeaning, isGraspingCollar, nowSeconds, state.isPetting, state.lastPetTime);
           } else {
-            drawPoodlePOV(ctx, GAME_WIDTH, GAME_HEIGHT, state.isJumping, isLeaning, isGraspingCollar, nowSeconds, state.ridingAnimal, state.isPetting, state.lastPetTime);
+            drawPoodlePOV(ctx, GAME_WIDTH, GAME_HEIGHT, state.isJumping, isLeaning, isGraspingCollar, nowSeconds, state.ridingAnimal, state.isPetting, state.lastPetTime, state.characterName);
           }
         }
         
@@ -1597,14 +1708,14 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     );
   }
 
-  if (showLanding && !isEmbedded) {
+  if (showLanding && !isEmbedded && !showRiderSelection && !showMountSelection) {
     return (
       <>
         <PoodleLandingPage 
           onStart={(selectedViewMode) => {
             setShowLanding(false);
-            setPendingState({ type: 'START_GAME', isBeta: false, viewMode: selectedViewMode });
-            setShowAd(true);
+            setShowRiderSelection(true);
+            setPendingState(prev => ({ ...(prev || {}), viewMode: selectedViewMode }));
           }} 
           onBack={onBack} 
           onOpenKeyboardModal={() => setIsKeyboardModalOpen(true)}
@@ -1616,6 +1727,53 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           onClose={() => setIsKeyboardModalOpen(false)} 
         />
       </>
+    );
+  }
+
+  if (showRiderSelection && !isEmbedded) {
+    return (
+      <RiderSelectionScreen
+        initialSelectedRider={selectedRider}
+        onSelectRider={(rider) => {
+          setSelectedRider(rider);
+          setGameState(prev => ({ ...prev, characterName: rider.name, selectedRiderId: rider.id }));
+          setShowRiderSelection(false);
+          setShowMountSelection(true);
+        }}
+        onBack={() => {
+          setShowRiderSelection(false);
+          setShowLanding(true);
+        }}
+      />
+    );
+  }
+
+  if (showMountSelection && !isEmbedded) {
+    return (
+      <InitialMountSelectionScreen
+        selectedRider={selectedRider}
+        onSelectMount={(mount) => {
+          setSelectedMountOption(mount);
+          setGameState(prev => ({
+            ...prev,
+            ridingAnimal: mount.name,
+            previousRidingAnimal: mount.name,
+            poodleBarkType: mount.barkType,
+            movementMode: mount.movementMode as any
+          }));
+          setShowMountSelection(false);
+          setPendingState(prev => ({
+            type: 'START_GAME',
+            isBeta: false,
+            viewMode: prev?.viewMode || 'Rider'
+          }));
+          setShowAd(true);
+        }}
+        onBack={() => {
+          setShowMountSelection(false);
+          setShowRiderSelection(true);
+        }}
+      />
     );
   }
 

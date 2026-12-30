@@ -12,11 +12,11 @@ export interface Segment1Props {
 }
 
 export function drawSegment1(ctx: CanvasRenderingContext2D, width: number, height: number, state: GameState, time: number): void {
-  const x = (state as any).x ?? state.poodleX ?? state.gridX ?? 0;
+  const s = state.pathDistanceFeet ?? (state as any).x ?? state.poodleX ?? state.gridX ?? 0;
 
-  if (x < 750) {
+  if (s < 750) {
     drawArenaStart(ctx, width, height, state, time);
-  } else if (x >= 14250) {
+  } else if (s >= 14250) {
     drawArenaGoal(ctx, width, height, state, time);
   } else {
     drawArenaPath(ctx, width, height, state, time);

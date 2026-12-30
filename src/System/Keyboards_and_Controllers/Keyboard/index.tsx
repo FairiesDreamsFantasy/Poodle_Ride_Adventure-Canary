@@ -3,4 +3,5 @@ export * from './Arden_Denis';
 export * from './Standard';
 export * from './Global';
 export * from './Common';
+export * from './Common/CruiseControl';
 export * from './Multitap';

@@ -3,6 +3,9 @@ import * as AbigaySynth from "../../../../Characters/Poodles/Abigay_Rose_Kone/So
 import * as AnninneAmeliaSynth from "../../../../Characters/Poodles/Anninne-Amelia_Rose_Julisus/Sounds/Synthesizer";
 import * as DymondSynth from "../../../../Characters/Poodles/Dymond_Daisy_Qin-Reynolds/Sounds/Synthesizer";
 import * as AbigailSynth from "../../../../Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Synthesizer";
+import * as ClassicBlueSynth from "../../../../Characters/Poodles/Classic/Blue_Poodle/Sounds/Synthesizer";
+import * as ClassicBrownFemaleSynth from "../../../../Characters/Poodles/Classic/Brown_Female_Poodle/Sounds/Synthesizer";
+import * as ClassicLavenderSynth from "../../../../Characters/Poodles/Classic/Lavender_Poodle/Sounds/Synthesizer";
 
 /**
  * Classic Synth
@@ -28,7 +31,19 @@ export class ClassicSynth implements ISynth {
     osc.stop(startTime + 0.1);
   }
 
+  private getClassicModule(animal: string) {
+    if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') return ClassicBlueSynth;
+    if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') return ClassicBrownFemaleSynth;
+    if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') return ClassicLavenderSynth;
+    return null;
+  }
+
   playPoodleGallop(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliasGallop(ctx, this.sfxConnector, surfaceType, hasReverb, area);
     } else if (animal === 'Abigail Marigold Kenyatta') {
@@ -41,6 +56,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playPoodleCanter(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaCanter(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
@@ -49,6 +69,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playPoodleTrot(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaTrot(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
@@ -57,6 +82,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playPoodleWalk(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaWalk(ctx, this.sfxConnector, surfaceType, hasReverb, area);
     } else {
@@ -65,6 +95,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playPoodleSlowWalk(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaSlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
@@ -73,6 +108,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playPoodleVerySlowWalk(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playAnninneAmeliaVerySlowWalk(ctx, this.sfxConnector, surfaceType, hasReverb);
     } else {
@@ -90,6 +130,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playRunningJumpSound(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playRunningJumpSound(ctx, this.sfxConnector, hasReverb);
     } else if (animal === 'Dymond Daisy Qin-Reynolds') {
@@ -102,6 +147,11 @@ export class ClassicSynth implements ISynth {
   }
 
   playJumpSound(ctx: AudioContext, destination: AudioNode, surfaceType: 'hard' | 'soft', hasReverb: boolean, area: string, animal: string = 'Abigay Rose Kone'): void {
+    const classicMod = this.getClassicModule(animal);
+    if (classicMod) {
+      classicMod.playJumpSound(ctx, this.sfxConnector, hasReverb);
+      return;
+    }
     if (animal === 'Anninne-Amelia Rose Julisus') {
       AnninneAmeliaSynth.playJumpSound(ctx, this.sfxConnector, hasReverb);
     } else if (animal === 'Dymond Daisy Qin-Reynolds') {

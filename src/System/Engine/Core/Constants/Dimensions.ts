@@ -1,3 +1,5 @@
+import { WORLD_1_ARENA_BLUEPRINTS } from '../../../../World/1/Progression';
+
 export const GRID_SIZE = 2000; // Expanded to 2000x2000 feet
 export const CLASSIC_GRID_SIZE = 2000;
 
@@ -143,4 +145,7 @@ export const AREA_DIMENSIONS: Record<string, { width: number; height: number }> 
   PrincessTrinikasPathDecisionZone: { width: 50, height: 50 },
   AllisonsDecisionZone: { width: 100, height: 100 },
   PrincessTrinikasRidingPaths: { width: 50, height: 26400 },
+  ...Object.fromEntries(
+    WORLD_1_ARENA_BLUEPRINTS.map((bp) => [bp.areaId, { width: bp.width, height: bp.height }])
+  ),
 };

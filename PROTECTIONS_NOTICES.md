@@ -18,8 +18,15 @@
 - **Door Proximity & 3D Spatial Panning**: Proximity calculation uses relative offsets and rotation-aware 3D spatial panning vector projection `(panX, 0, panZ)` for true listener head orientation at all doors (Rugged Play Field East/West Grand Arcades, Blue Doors, Simulated Garden, Rainbow Glass).
 - **Decorated Red Doors**: Crafted with custom multi-layer acoustic synthesis featuring dual harmonic resonance, gold track pink-noise glide, emerald shimmer, and cushioned solid latch impact.
 - **Street Sounds**: Amplified by 10% (volume 0.055) for all outside areas (Street, Sidewalk, Front Porch, MiniStreet, MiniSidewalk, MiniFrontPorch) and northern Manor zones (Foyer approach, Grand Ballroom, The Grand Playground).
-- **HUD Placement**: Positioned strictly ABOVE the canvas element in accordance with version 0.9.9.7 specifications.
+- HUD Placement: Positioned strictly ABOVE the canvas element in accordance with version 0.9.9.7 specifications.
+- **No Redundant `src/` `AGENTS.md` Files**: Per Canary Edition architecture and `scripts/ensure_workspace_integrity.mjs`, redundant `AGENTS.md`/`agents.md` files inside `src/` are omitted to keep the source tree lean.
 
 ## 4. Hardware Virtualization & System Standards
 - System tools (1 CPU virtualization, browser RAM tools) are gamer tools enabled via BIOS/Firmware emulation in `src/System/Index/Game_Boot/` and `src/System/CPU/` / `src/System/RAM/`.
 - Zero-Fallback Policy: Every lookup must resolve explicitly to prevent unintended fallback leakage.
+
+## 5. Canary Edition v1.0 Additions (Protected)
+- **Rider & Mount Selection Flow**: Includes all 7 canonical riders (including Fairy-Rider, Foxes, and crafted riders) and classic + crafted poodles in `RiderSelectionScreen` and `InitialMountSelectionScreen`.
+- **World 1 & Fantasy Arenas (`CourseGraphEngine` & `src/World/1/`)**: Data-driven 24-level World 1 progression (`Rainbow_Crystal_Pathway`, `Fairy_Blossom_Castle_Courtyard`, `Starlight_Ribbon_Causeway`, `Emerald_Lantern_Garden`, `Do_You_Remember_This`, and generated levels) routed dynamically from `SelectorHouse` East without hardcoded path lists or pseudoscientific wall clamps on spline segments.
+- **Unified Cruise Control (`CruiseControl.ts`)**: Shared forward/reverse `-100%..100%` cruise control (5% steps + instant `\` stop) synchronized across `Standard`, `Cedella`, and `Arden Denis` layouts in both Standard and Precise movement modes.
+

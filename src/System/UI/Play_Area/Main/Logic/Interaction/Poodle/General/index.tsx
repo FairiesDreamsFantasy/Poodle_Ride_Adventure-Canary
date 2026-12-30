@@ -4,7 +4,12 @@ import { handleAbigayBark, handleAbigayPet, handleAbigayLean, handleAbigayCollar
 import { handleAnninneAmeliaBark, handleAnninneAmeliaPet, handleAnninneAmeliaLean, handleAnninneAmeliaCollar } from '../Anninne-Amelia_Rose_Julisus';
 import { handleDymondBark, handleDymondPet, handleDymondLean, handleDymondCollar } from '../Dymond_Daisy_Qin-Reynolds';
 import { handleAbigailBark, handleAbigailPet, handleAbigailLean, handleAbigailCollar } from '../Abigail_Marigold_Kenyatta';
-import { handleClassicWhitePoodleBark, handleClassicWhitePoodlePet, handleClassicWhitePoodleLean, handleClassicWhitePoodleCollar } from '../Classic/White_Poodle';
+import {
+  handleClassicWhitePoodleBark, handleClassicWhitePoodlePet, handleClassicWhitePoodleLean, handleClassicWhitePoodleCollar,
+  handleClassicBluePoodleBark, handleClassicBluePoodlePet, handleClassicBluePoodleLean, handleClassicBluePoodleCollar,
+  handleClassicBrownFemalePoodleBark, handleClassicBrownFemalePoodlePet, handleClassicBrownFemalePoodleLean, handleClassicBrownFemalePoodleCollar,
+  handleClassicLavenderPoodleBark, handleClassicLavenderPoodlePet, handleClassicLavenderPoodleLean, handleClassicLavenderPoodleCollar
+} from '../Classic';
 import { disambiguatePoodle, PoodleClass } from '../../../../../../../Registry/Characters/Poodles/Disambiguation';
 
 /**
@@ -38,6 +43,12 @@ export function handlePoodleBark(
     handleDymondBark(stateRef, audio, speak, announce, isCore, count, areaOverride);
   } else if (ridingAnimal === 'Abigail Marigold Kenyatta') {
     handleAbigailBark(stateRef, audio, speak, announce, isCore, count, areaOverride);
+  } else if (ridingAnimal === 'Classic Blue Poodle' || ridingAnimal === 'Blue Poodle') {
+    handleClassicBluePoodleBark(stateRef, audio, speak, announce, isCore, count, areaOverride);
+  } else if (ridingAnimal === 'Classic Brown Female Poodle' || ridingAnimal === 'Brown Female Poodle') {
+    handleClassicBrownFemalePoodleBark(stateRef, audio, speak, announce, isCore, count, areaOverride);
+  } else if (ridingAnimal === 'Classic Lavender Poodle' || ridingAnimal === 'Lavender Poodle') {
+    handleClassicLavenderPoodleBark(stateRef, audio, speak, announce, isCore, count, areaOverride);
   } else if (pData.className === PoodleClass.CLASSIC) {
     handleClassicWhitePoodleBark(stateRef, audio, speak, announce, isCore, count, areaOverride);
   }
@@ -62,6 +73,12 @@ export function handlePoodlePet(
     handleDymondPet(stateRef, setGameState, audio, speak);
   } else if (ridingAnimal === 'Abigail Marigold Kenyatta') {
     handleAbigailPet(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Blue Poodle' || ridingAnimal === 'Blue Poodle') {
+    handleClassicBluePoodlePet(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Brown Female Poodle' || ridingAnimal === 'Brown Female Poodle') {
+    handleClassicBrownFemalePoodlePet(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Lavender Poodle' || ridingAnimal === 'Lavender Poodle') {
+    handleClassicLavenderPoodlePet(stateRef, setGameState, audio, speak);
   } else if (pData.className === PoodleClass.CLASSIC) {
     handleClassicWhitePoodlePet(stateRef, setGameState, audio, speak);
   }
@@ -86,6 +103,12 @@ export function handlePoodleLean(
     handleDymondLean(stateRef, setGameState, audio, speak);
   } else if (ridingAnimal === 'Abigail Marigold Kenyatta') {
     handleAbigailLean(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Blue Poodle' || ridingAnimal === 'Blue Poodle') {
+    handleClassicBluePoodleLean(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Brown Female Poodle' || ridingAnimal === 'Brown Female Poodle') {
+    handleClassicBrownFemalePoodleLean(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Lavender Poodle' || ridingAnimal === 'Lavender Poodle') {
+    handleClassicLavenderPoodleLean(stateRef, setGameState, audio, speak);
   } else if (pData.className === PoodleClass.CLASSIC) {
     handleClassicWhitePoodleLean(stateRef, setGameState, audio, speak);
   }
@@ -110,6 +133,12 @@ export function handlePoodleCollar(
     handleDymondCollar(stateRef, setGameState, audio, speak);
   } else if (ridingAnimal === 'Abigail Marigold Kenyatta') {
     handleAbigailCollar(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Blue Poodle' || ridingAnimal === 'Blue Poodle') {
+    handleClassicBluePoodleCollar(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Brown Female Poodle' || ridingAnimal === 'Brown Female Poodle') {
+    handleClassicBrownFemalePoodleCollar(stateRef, setGameState, audio, speak);
+  } else if (ridingAnimal === 'Classic Lavender Poodle' || ridingAnimal === 'Lavender Poodle') {
+    handleClassicLavenderPoodleCollar(stateRef, setGameState, audio, speak);
   } else if (pData.className === PoodleClass.CLASSIC) {
     handleClassicWhitePoodleCollar(stateRef, setGameState, audio, speak);
   }

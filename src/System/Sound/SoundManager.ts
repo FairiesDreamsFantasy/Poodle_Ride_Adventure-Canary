@@ -43,6 +43,8 @@ const GARDEN_WARP_ROOM_CONSTANTS = {
 };
 
 import { E_Sounds } from './SFX/Alphabetical/E/ElevatorSounds';
+import { getWorld1BlueprintByArea } from '../../World/1/Progression';
+import { CourseGraphEngine } from '../Engine/Computer_Science/Course_Graph';
 
 export class SoundManager {
   private ctx!: AudioContext;
@@ -399,14 +401,24 @@ export class SoundManager {
       'MeditationHallLibrary': NO_REVERB,
       'MeditationHallLibraryArch': NO_REVERB,
       'MeditationHallMeditationRoomArch': NO_REVERB,
+      'SelectorHouse': HALLWAY_REVERB,
+      'Selector_House': HALLWAY_REVERB,
+      'World_1_Level_10': HALLWAY_REVERB,
+      'Fairy_Blossom_Castle_Courtyard': GENERIC_REVERB,
+      'Emerald_Lantern_Garden': FORESTS_REVERB,
+      'Rainbow_Crystal_Pathway': MOUNTAINS_REVERB,
+      'Starlight_Ribbon_Causeway': MOUNTAINS_REVERB,
     };
 
-    const profile = reverbMap[area] || null;
+    const world1Bp = getWorld1BlueprintByArea(area);
+    const courseSeg = CourseGraphEngine.getSegment(area);
+    const profile =
+      reverbMap[area] ||
+      (world1Bp ? (world1Bp.isOutdoor ? (world1Bp.arenaStyle === 'path-based' ? MOUNTAINS_REVERB : FORESTS_REVERB) : HALLWAY_REVERB) : null) ||
+      (courseSeg ? (courseSeg.isOutdoor ? FORESTS_REVERB : HALLWAY_REVERB) : null);
+
     if (profile) {
       this.setReverbProfile(profile);
-    } else {
-      // If no profile, we might want to disable reverb or use a default
-      // For now, let's keep the current reverb if it's not explicitly mapped
     }
 
     const hardSurfaces = [
@@ -441,9 +453,16 @@ export class SoundManager {
       'PinkHouseDiningRoom', 'PinkHouseKitchen', 'Garden', 'MiniGarden', 'Staging Garden',
       'PoodleRideStoryBookInitialPath', 'PoodleRideStoryBookCourse1_Seg1', 'PoodleRideStoryBookCourse1_Seg2',
       'PoodleRideStoryBookCourse1_Seg3', 'PoodleRideStoryBookCourse1_Seg4', 'PoodleRideStoryBookGoalZone',
-      'PoodleRideStoryBookDecisionZone'
+      'PoodleRideStoryBookDecisionZone', 'SelectorHouse', 'Selector_House'
     ];
-    let surfaceType: 'hard' | 'soft' = hardSurfaces.includes(area) ? 'hard' : 'soft';
+    let surfaceType: 'hard' | 'soft' = 'soft';
+    if (world1Bp) {
+      surfaceType = world1Bp.material === 'Grass' || world1Bp.material === 'Carpet' || world1Bp.material === 'Rug' ? 'soft' : 'hard';
+    } else if (courseSeg) {
+      surfaceType = courseSeg.surface === 'Grass' ? 'soft' : 'hard';
+    } else if (hardSurfaces.includes(area)) {
+      surfaceType = 'hard';
+    }
 
     // Check for Rug in GardenSpecificWarpRoom
     if (area === 'GardenSpecificWarpRoom') {

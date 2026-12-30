@@ -33,7 +33,7 @@ export const ClassicCraftedHUD: React.FC<ClassicCraftedHUDProps> = ({ gameState 
             <div className="h-1 flex-1 bg-stone-800 rounded-full overflow-hidden">
               <div 
                 className="h-full bg-pink-500"
-                style={{ width: `${Math.min((gameState.speed / 600) * 100, 100)}%` }}
+                style={{ width: `${Math.min((Math.abs(gameState.speed) / 600) * 100, 100)}%` }}
               />
             </div>
             <p className="text-white font-bold whitespace-nowrap">{scientificSpeed}</p>

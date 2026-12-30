@@ -1,5 +1,7 @@
 import React from 'react';
 import { GameState } from '../../../Engine/Core/Types';
+import { AREA_DIMENSIONS } from '../../../Engine/Core/Constants';
+import { CourseGraphEngine } from '../../../Engine/Computer_Science/Course_Graph';
 
 export interface Coin {
   id: string;
@@ -35,13 +37,40 @@ export const generateCoins = (area: string, height: number): Coin[] => {
     return coins;
   }
 
+  const dimsWidth = AREA_DIMENSIONS[area]?.width ?? 400;
+  const isSpline = CourseGraphEngine.hasDistanceSpine(area);
+  const trackLen = isSpline ? (CourseGraphEngine.getTrackLengthFeet(area) ?? height) : height;
   const count = 10; // 10 coins per course segment
-  
+
+  if (isSpline) {
+    const laneOffsets = [-5, 0, 5];
+    for (let i = 0; i < count; i++) {
+      const s = Math.max(50, ((i + 0.5) / count) * Math.max(200, trackLen - 100));
+      const laneIdx = laneOffsets[i % laneOffsets.length];
+      const pose = CourseGraphEngine.evaluatePointAtArcLength(area, s, (laneIdx / 5) as -1 | 0 | 1);
+      coins.push({
+        id: `coin-${area}-${i}`,
+        x: pose.x,
+        y: pose.y,
+        area,
+        collected: false,
+        isCollected: false,
+        value: 1,
+      });
+    }
+    return coins;
+  }
+
+  const marginX = dimsWidth < 100 ? Math.max(2, dimsWidth * 0.1) : 50;
+  const spanX = Math.max(4, dimsWidth - marginX * 2);
+  const marginY = trackLen < 100 ? Math.max(2, trackLen * 0.1) : 50;
+  const spanY = Math.max(4, trackLen - marginY * 2);
+
   for (let i = 0; i < count; i++) {
     coins.push({
       id: `coin-${area}-${i}`,
-      x: 50 + Math.random() * 300,
-      y: 50 + Math.random() * (height - 100),
+      x: marginX + Math.random() * spanX,
+      y: marginY + Math.random() * spanY,
       area: area,
       collected: false,
       isCollected: false,

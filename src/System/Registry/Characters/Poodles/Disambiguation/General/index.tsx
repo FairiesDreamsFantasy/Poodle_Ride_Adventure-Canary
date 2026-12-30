@@ -21,6 +21,12 @@ export const POODLE_REGISTRY: Record<string, PoodleClass> = {
   'Dymond Daisy Qin-Reynolds': PoodleClass.CRAFTED,
   'Classic White Poodle': PoodleClass.CLASSIC,
   'White Poodle': PoodleClass.CLASSIC,
+  'Classic Brown Female Poodle': PoodleClass.CLASSIC,
+  'Brown Female Poodle': PoodleClass.CLASSIC,
+  'Classic Blue Poodle': PoodleClass.CLASSIC,
+  'Blue Poodle': PoodleClass.CLASSIC,
+  'Classic Lavender Poodle': PoodleClass.CLASSIC,
+  'Lavender Poodle': PoodleClass.CLASSIC,
   'Olga-Olivia': PoodleClass.BABYLONIAN,
   'Priscilla': PoodleClass.BABYLONIAN
 };

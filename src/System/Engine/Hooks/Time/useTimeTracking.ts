@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { GameState } from '../../../AI/In-Game/Logic/GameLogic';
+import { CourseGraphEngine } from '../../Computer_Science/Course_Graph';
+import { isWorld1PathArea } from '../../../../World/1/Progression';
 
 export function useTimeTracking(
   gameState: GameState,
@@ -11,8 +13,7 @@ export function useTimeTracking(
     if (gameState.isPlaying) {
       interval = setInterval(() => {
         const state = gameStateRef.current;
-        const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench'].includes(state.area);
-        if (isAdventurePathArea) {
+        if (CourseGraphEngine.isFixedHeadingTrack(state.area) || isWorld1PathArea(state.area)) {
           setGameState(prev => ({ ...prev, timeElapsed: prev.timeElapsed + 1 }));
         }
       }, 1000);

@@ -1,4 +1,5 @@
 import { GameState } from '../../AI/In-Game/Logic/GameLogic';
+import { CourseGraphEngine } from '../../Engine/Computer_Science/Course_Graph';
 
 export interface Obstacle {
   id: string;
@@ -60,7 +61,7 @@ export function generateObstacles(area: string, length: number): Obstacle[] {
 }
 
 export function checkObstacleCollision(state: GameState, obstacles: Obstacle[]): { collision: boolean, obstacle: Obstacle | null } {
-  const currentDist = state.gridY;
+  const currentDist = CourseGraphEngine.hasDistanceSpine(state.area) ? (state.pathDistanceFeet ?? state.gridY) : state.gridY;
   const range = 10; // Reduced from 20ft to 10ft (20ft total size) for more forgiving clearing
   
   for (const obstacle of obstacles) {
@@ -77,7 +78,7 @@ export function checkObstacleCollision(state: GameState, obstacles: Obstacle[]):
 }
 
 export function getObstacleBeepInterval(state: GameState, obstacles: Obstacle[]): number | null {
-  const currentDist = state.gridY;
+  const currentDist = CourseGraphEngine.hasDistanceSpine(state.area) ? (state.pathDistanceFeet ?? state.gridY) : state.gridY;
   const nextObstacle = obstacles.find(o => !o.isJumped && o.distance > currentDist);
   
   if (!nextObstacle) return null;

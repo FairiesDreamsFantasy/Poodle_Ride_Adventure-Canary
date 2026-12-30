@@ -1,6 +1,7 @@
 import { GameState, Direction } from '../../Core/Types';
 import { AREA_DIMENSIONS, GRID_SIZE } from '../../Core/Constants';
 import { DIRECTIONS } from '../../Core/Constants/Movement';
+import { CourseGraphEngine } from '../../Computer_Science/Course_Graph';
 
 export interface MovementUpdate {
   gridX: number;
@@ -113,7 +114,11 @@ export const calculateMovement = (
     accel *= 1.5;
   }
 
-  const targetSpeed = state.targetSpeed || 0;
+  const targetSpeedPercent = Math.max(-100, Math.min(100, state.targetSpeed || 0));
+  const desiredCruiseSpeed =
+    targetSpeedPercent >= 0
+      ? (targetSpeedPercent / 100) * maxSpeed
+      : (targetSpeedPercent / 100) * (maxSpeed * 0.5);
 
   if (joystickAngle !== null) {
     newSpeed += accel * dt;
@@ -124,9 +129,9 @@ export const calculateMovement = (
     newSpeed += accel * dt;
   } else if (isDown) {
     newSpeed -= accel * dt;
-  } else if (targetSpeed !== 0) {
-    if (newSpeed < targetSpeed) newSpeed = Math.min(targetSpeed, newSpeed + accel * dt);
-    else if (newSpeed > targetSpeed) newSpeed = Math.max(targetSpeed, newSpeed - accel * dt);
+  } else if (targetSpeedPercent !== 0) {
+    if (newSpeed < desiredCruiseSpeed) newSpeed = Math.min(desiredCruiseSpeed, newSpeed + accel * dt);
+    else if (newSpeed > desiredCruiseSpeed) newSpeed = Math.max(desiredCruiseSpeed, newSpeed - accel * dt);
   } else {
     if (newSpeed > 0) newSpeed = Math.max(0, newSpeed - 100 * dt);
     else if (newSpeed < 0) newSpeed = Math.min(0, newSpeed + 100 * dt);
@@ -154,7 +159,7 @@ export const calculateMovement = (
     }
   }
 
-  const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(state.area);
+  const isAdventurePathArea = CourseGraphEngine.isFixedHeadingTrack(state.area) || CourseGraphEngine.hasDistanceSpine(state.area);
   const turningMode = state.arrowKeyTurningMode || 'FourDirection';
   const isPhysicalLeft = keysPressed.has('ArrowLeft') || (state.keyboardLayout === 'Arden Denis' && keysPressed.has('KeyA'));
   const isPhysicalRight = keysPressed.has('ArrowRight') || (state.keyboardLayout === 'Arden Denis' && keysPressed.has('KeyD'));

@@ -1,6 +1,6 @@
 import { GameState } from '../G/GameLogic';
 import { Opponent } from '../../../Opponents';
-import { renderCoins } from '../../../../Items/Coins';
+import { DEPRECATED_ADVENTURE_PATH_AREAS } from '../../../Computer_Science/Course_Graph';
 
 interface WorldObject {
   x: number;
@@ -42,8 +42,8 @@ export function drawWorldObjects(ctx: CanvasRenderingContext2D, width: number, h
 
   // Add opponents based on area
   if (state.opponents && state.opponents.length > 0) {
-    const adventureAreas = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench'];
-    if (adventureAreas.includes(state.area)) {
+    const adventureAreas = Array.from(DEPRECATED_ADVENTURE_PATH_AREAS);
+    if (DEPRECATED_ADVENTURE_PATH_AREAS.has(state.area)) {
       // Distribute opponents along the path
       const areaIndex = adventureAreas.indexOf(state.area);
       const opponentsInArea = state.opponents.slice(areaIndex * 20, (areaIndex + 1) * 20);

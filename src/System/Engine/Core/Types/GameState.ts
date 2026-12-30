@@ -120,7 +120,7 @@ export interface GameState {
   characterName: string;
   ridingAnimal: string;
   previousRidingAnimal: string;
-  poodleBarkType: 'Generic' | 'BOW';
+  poodleBarkType: 'Generic' | 'BOW' | 'Classic_A' | 'Classic' | 'Fox_Yip';
   // Poodle Selection Menu State
   isPoodleSelectionOpen: boolean;
   selectedPoodleIndex: number;
@@ -190,4 +190,8 @@ export interface GameState {
   poodleY?: number;
   poodleRotation?: number;
   poodleSpeed?: number;
+  pathDistanceFeet?: number;
+  currentLane?: number;
+  laneVisualOffset?: number;
+  selectedRiderId?: string;
 }

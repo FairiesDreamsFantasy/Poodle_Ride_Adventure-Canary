@@ -49,12 +49,39 @@ export const POODLES: RegisteredPoodle[] = [
   },
   {
     id: 'white_poodle',
-    name: 'White Poodle',
-    description: 'The default classic companion poodle. Sized conventionally with standard elegant white coat.',
+    name: 'Classic White Poodle',
+    description: 'The default classic companion poodle. Sized conventionally with standard elegant white coat and pink tiara.',
     category: 'Classic',
     color: '#F8F8FF', // Ghost White
     supportsBarkToggle: false,
-    barkTypes: ['Classic'],
+    barkTypes: ['Classic_A'],
+  },
+  {
+    id: 'brown_female_poodle',
+    name: 'Brown Female Poodle',
+    description: 'Warm chocolate coat classic poodle with golden-amber tiara, matching collar, and rich resonant classic timbre.',
+    category: 'Classic',
+    color: '#8B4513', // Chocolate Brown
+    supportsBarkToggle: false,
+    barkTypes: ['Classic_A'],
+  },
+  {
+    id: 'blue_poodle',
+    name: 'Blue Poodle',
+    description: 'Frost sapphire-blue classic poodle with silver-icy diamond collar, cool crystal tiara, and crisp classic resonance.',
+    category: 'Classic',
+    color: '#64B5D9', // Frost Blue
+    supportsBarkToggle: false,
+    barkTypes: ['Classic_A'],
+  },
+  {
+    id: 'lavender_poodle',
+    name: 'Lavender Poodle',
+    description: 'Pastel amethyst-lavender classic poodle with pearl-violet collar, crystal tiara, and melodic harmonic bark.',
+    category: 'Classic',
+    color: '#C4B5FD', // Lavender
+    supportsBarkToggle: false,
+    barkTypes: ['Classic_A'],
   },
   {
     id: 'olga_olivia',

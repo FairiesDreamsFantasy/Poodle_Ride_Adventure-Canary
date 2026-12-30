@@ -8,6 +8,15 @@ import { handleStoryBookCourseTransitions } from '../../../../../../../World/Mai
 import { handlePinkHouseTransitions } from '../../../../../../../World/Main_Game/World/1/Levels/Level_1/Courses/Poodle_Ride_Story_Book/Pink_House/PinkHouseTransitions';
 import { isNorthward, isSouthward, isEastward, isWestward } from '../../../../../Core/Utils/Direction';
 import { MANORSVILLE_STREET_DESCRIPTION } from '../../../../../../../Arena/Manorsville/Description';
+import { resolveSelectorHouseExit } from '../../../../../../../World/General';
+import {
+  getWorld1BlueprintByArea,
+  isWorld1ExploratoryArea,
+  isWorld1PathArea,
+  resolveWorld1GoalGateAdvance,
+  resolveWorld1StartGateReturn,
+} from '../../../../../../../World/1/Progression';
+import { CourseGraphEngine } from '../../../../../Computer_Science/Course_Graph';
 
 export interface TransitionResult {
   nextArea: string;
@@ -24,6 +33,10 @@ export interface TransitionResult {
   isRampStep: boolean;
   isDescending: boolean;
   nextDirection?: Direction;
+  nextRotation?: number;
+  nextPathDistanceFeet?: number;
+  isStrafingEnabled?: boolean;
+  arrowKeyTurningMode?: 'FourDirection' | 'EightDirection' | 'Full360';
   isLevelComplete?: boolean;
 }
 
@@ -309,7 +322,7 @@ export const handleTransitions = (
   }
 
   // Adventure Garden Transitions
-  if (area === 'Adventure_Garden' && direction === 'South' && nextY <= 1) {
+  if (area === 'Adventure_Garden' && isSouthward(direction) && nextY <= 1) {
     msg = "You return to the trench hallway of the Adventure House.";
     nextArea = 'AdventureHouseTrenchHallway';
     nextX_out = 35;
@@ -318,7 +331,7 @@ export const handleTransitions = (
     return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
   }
 
-  if (area === 'Adventure_Garden' && direction === 'North' && nextY >= currentDims.height - 20) {
+  if (area === 'Adventure_Garden' && isNorthward(direction) && nextY >= currentDims.height - 20) {
     msg = "You cross the 20-foot bridge over the dirt road with horses and cowboys passing below, and enter through the South door of the Selector House. The south door locks behind you.";
     nextArea = 'SelectorHouse';
     nextX_out = 1000;
@@ -327,46 +340,64 @@ export const handleTransitions = (
     return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
   }
 
-  // Selector House Transitions
+  // Selector House Transitions (Data-Driven Gate Routing)
   if (area === 'SelectorHouse' || area === 'Selector_House') {
-    if (direction === 'South' && nextY <= 10) {
+    if (isSouthward(direction) && nextY <= 10) {
       msg = "The south door locks after entering this house. You cannot return to the Adventure Garden.";
       isBlocked = true;
       return { nextArea, nextX, nextY, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
     }
-    // East Gate to Arena
-    if (direction === 'East' && nextX >= currentDims.width - 20 && nextY >= 980 && nextY <= 1020) {
-      msg = "You step through the East Gate into the Do You Remember This arena!";
-      nextArea = 'Do_You_Remember_This';
-      nextX_out = 10;
-      nextY_out = 200;
-      isBlocked = false;
-      return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
+    // East Gate -> World 1, Level 1 (Rainbow Crystal Pathway)
+    if (isEastward(direction) && nextX >= currentDims.width - 24 && nextY >= 960 && nextY <= 1040) {
+      const eastRoute = resolveSelectorHouseExit('East');
+      const entryBp = getWorld1BlueprintByArea(eastRoute.entryArea);
+      const startPose = CourseGraphEngine.evaluatePointAtArcLength(eastRoute.entryArea, 0, 0);
+      return {
+        nextArea: eastRoute.entryArea,
+        nextX: startPose.x,
+        nextY: startPose.y,
+        nextLevel,
+        nextDoorwayStep: 0,
+        msg: `You step through the East Gate into World 1, Level ${entryBp?.levelNumber ?? 1}: ${entryBp?.name ?? 'Rainbow Crystal Pathway'}!`,
+        isBlocked: false,
+        shouldBark: false,
+        barkMsg: '',
+        isRampStep: false,
+        isDescending: false,
+        nextDirection: startPose.direction,
+        nextRotation: startPose.bearingDeg,
+        nextPathDistanceFeet: 0,
+        isStrafingEnabled: true,
+        arrowKeyTurningMode: 'Full360',
+      };
     }
-    // North Gate to Staging Tunnel
-    if (direction === 'North' && nextY >= currentDims.height - 20 && nextX >= 980 && nextX <= 1020) {
+    // North Gate -> Staging Tunnel
+    if (isNorthward(direction) && nextY >= currentDims.height - 24 && nextX >= 960 && nextX <= 1040) {
+      const northRoute = resolveSelectorHouseExit('North');
       msg = "The North Gate slides open to reveal the staging tunnel. Ahead lies a path to Level 1!";
-      nextArea = 'PortalTunnel';
+      nextArea = northRoute.entryArea;
       nextX_out = 5;
       nextY_out = 10;
       isBlocked = false;
       return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
     }
-    // West Gate 1 to Rasta-Manor
-    if (direction === 'West' && nextX <= 20 && nextY >= 1480 && nextY <= 1520) {
+    // West Gate 1 -> Rasta-Manor
+    if (isWestward(direction) && nextX <= 24 && nextY >= 1460 && nextY <= 1540) {
+      const west1Route = resolveSelectorHouseExit('West_1');
       msg = "You are back to the Rasta-Manor. A gentle fall onto a center rug at 1000 feet by 1000 feet.";
-      nextArea = 'RuggedPlayField';
+      nextArea = west1Route.entryArea;
       nextX_out = 1000;
       nextY_out = 1000;
       isBlocked = false;
       return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending, nextDirection: 'North' };
     }
-    // West Gate 2 to AI-Generated Level
-    if (direction === 'West' && nextX <= 20 && nextY >= 480 && nextY <= 520) {
+    // West Gate 2 -> AI-Generated Level
+    if (isWestward(direction) && nextX <= 24 && nextY >= 460 && nextY <= 540) {
       const hasAIKey = !!(localStorage.getItem('GEMINI_API_KEY') || (window as unknown as { GEMINI_API_KEY?: string }).GEMINI_API_KEY);
       if (hasAIKey) {
+        const west2Route = resolveSelectorHouseExit('West_2');
         msg = "West Gate 2 unlocks and slides open. You enter the AI-Generated level!";
-        nextArea = 'AIGeneratedLevel';
+        nextArea = west2Route.entryArea;
         nextX_out = 1000;
         nextY_out = 20;
         isBlocked = false;
@@ -380,7 +411,7 @@ export const handleTransitions = (
   }
 
   // AI-Generated Level Return
-  if (area === 'AIGeneratedLevel' && direction === 'South' && nextY <= 10) {
+  if (area === 'AIGeneratedLevel' && isSouthward(direction) && nextY <= 12) {
     msg = "You exit the AI-Generated level and return to Selector House.";
     nextArea = 'SelectorHouse';
     nextX_out = 20;
@@ -389,14 +420,106 @@ export const handleTransitions = (
     return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
   }
 
-  // Arena Return
-  if (area === 'Do_You_Remember_This' && direction === 'West' && nextX <= 10) {
-    msg = "You exit the arena course and return to Selector House.";
-    nextArea = 'SelectorHouse';
-    nextX_out = 1980;
-    nextY_out = 1000;
-    isBlocked = false;
-    return { nextArea, nextX: nextX_out, nextY: nextY_out, nextLevel, nextDoorwayStep, msg, isBlocked, shouldBark, barkMsg, isRampStep, isDescending };
+  // World 1 Path-Based Arena Bidirectional Gate Transitions (Levels 1, 3, 5, 7, ..., 23)
+  if (isWorld1PathArea(area)) {
+    const len = CourseGraphEngine.getTrackLengthFeet(area) ?? currentDims.height;
+    const candidateS = state.pathDistanceFeet;
+    if (candidateS !== undefined && candidateS >= len) {
+      const adv = resolveWorld1GoalGateAdvance(area);
+      if (adv) {
+        return {
+          nextArea: adv.nextArea,
+          nextX: adv.nextX,
+          nextY: adv.nextY,
+          nextLevel: 'Floor',
+          nextDoorwayStep: 0,
+          msg: adv.msg,
+          isBlocked: false,
+          shouldBark: true,
+          barkMsg: 'The Poodle Barks Elegantly',
+          barkCount: 1,
+          isRampStep: false,
+          isDescending: false,
+          nextDirection: adv.nextDirection,
+          nextRotation: adv.nextRotation,
+          nextPathDistanceFeet: adv.pathDistanceFeet,
+          isStrafingEnabled: adv.isStrafingEnabled,
+          arrowKeyTurningMode: adv.arrowKeyTurningMode,
+        };
+      }
+    } else if (candidateS !== undefined && candidateS < 0) {
+      const ret = resolveWorld1StartGateReturn(area);
+      if (ret) {
+        return {
+          nextArea: ret.nextArea,
+          nextX: ret.nextX,
+          nextY: ret.nextY,
+          nextLevel: 'Floor',
+          nextDoorwayStep: 0,
+          msg: ret.msg,
+          isBlocked: false,
+          shouldBark: false,
+          barkMsg: '',
+          isRampStep: false,
+          isDescending: false,
+          nextDirection: ret.nextDirection,
+          nextRotation: ret.nextRotation,
+          nextPathDistanceFeet: ret.pathDistanceFeet,
+          isStrafingEnabled: ret.isStrafingEnabled,
+          arrowKeyTurningMode: ret.arrowKeyTurningMode,
+        };
+      }
+    }
+  } else if (isWorld1ExploratoryArea(area)) {
+    const bp = getWorld1BlueprintByArea(area);
+    const gateHalf = Math.max(64, Math.round((bp?.northGateWidthFeet ?? 96) / 2));
+    const centerX = currentDims.width / 2;
+    if (isNorthward(direction) && nextY >= currentDims.height - 16 && Math.abs(nextX - centerX) <= gateHalf) {
+      const adv = resolveWorld1GoalGateAdvance(area);
+      if (adv) {
+        return {
+          nextArea: adv.nextArea,
+          nextX: adv.nextX,
+          nextY: adv.nextY,
+          nextLevel: 'Floor',
+          nextDoorwayStep: 0,
+          msg: adv.msg,
+          isBlocked: false,
+          shouldBark: true,
+          barkMsg: 'The Poodle Barks Elegantly',
+          barkCount: 1,
+          isRampStep: false,
+          isDescending: false,
+          nextDirection: adv.nextDirection,
+          nextRotation: adv.nextRotation,
+          nextPathDistanceFeet: adv.pathDistanceFeet,
+          isStrafingEnabled: adv.isStrafingEnabled,
+          arrowKeyTurningMode: adv.arrowKeyTurningMode,
+        };
+      }
+    } else if (isSouthward(direction) && nextY <= 16 && Math.abs(nextX - centerX) <= gateHalf) {
+      const ret = resolveWorld1StartGateReturn(area);
+      if (ret) {
+        return {
+          nextArea: ret.nextArea,
+          nextX: ret.nextX,
+          nextY: ret.nextY,
+          nextLevel: 'Floor',
+          nextDoorwayStep: 0,
+          msg: ret.msg,
+          isBlocked: false,
+          shouldBark: false,
+          barkMsg: '',
+          isRampStep: false,
+          isDescending: false,
+          nextDirection: ret.nextDirection,
+          nextRotation: ret.nextRotation,
+          nextPathDistanceFeet: ret.pathDistanceFeet,
+          isStrafingEnabled: ret.isStrafingEnabled,
+          arrowKeyTurningMode: ret.arrowKeyTurningMode,
+        };
+      }
+    }
   }
 
   // Portal Tunnel to Wanda Platform

@@ -1,4 +1,6 @@
 import { AREA_DIMENSIONS } from '../../../Constants';
+import { getWorld1BlueprintByArea } from '../../../../../../World/1/Progression';
+import { CourseGraphEngine } from '../../../../Computer_Science/Course_Graph';
 
 export const getWallDescription = (direction: string, area: string, x: number, y: number, level: string) => {
   const dims = AREA_DIMENSIONS[area] || { width: 2000, height: 2000 };
@@ -471,6 +473,50 @@ export const getWallDescription = (direction: string, area: string, x: number, y
       return "The street is behind you, and you on an sidewalk.. Rasta-Manor is ahead of you.";
     }
     return "This is a sidewalk that goes around the block. This brick sidewalk is built with artistry and craftsmanship by everyday city workers who care about this city.";
+  } else if (area === 'SelectorHouse' || area === 'Selector_House') {
+    if (direction === 'East') {
+      ahead = getProxMsg(isNearEast, "East Gate opening directly into World 1, Level 1: Rainbow Crystal Pathway");
+      left = getProxMsg(isNearNorth, "North Gate leading to the staging tunnel");
+      right = getProxMsg(isNearSouth, "locked South door");
+    } else if (direction === 'North') {
+      ahead = getProxMsg(isNearNorth, "North Gate leading to the staging Portal Tunnel");
+      left = getProxMsg(isNearWest, "West Gate 1 (Manor return) and West Gate 2 (AI-Generated level)");
+      right = getProxMsg(isNearEast, "East Gate leading to World 1 arenas");
+    } else if (direction === 'West') {
+      ahead = getProxMsg(isNearWest, "West Gate 1 (to Rasta-Manor) and West Gate 2 (to AI-Generated Level)");
+      left = getProxMsg(isNearSouth, "locked South door");
+      right = getProxMsg(isNearNorth, "North Gate leading to the staging tunnel");
+    } else {
+      ahead = getProxMsg(isNearSouth, "locked South door behind you");
+      left = getProxMsg(isNearEast, "East Gate leading to World 1 arenas");
+      right = getProxMsg(isNearWest, "West gates");
+    }
+  } else {
+    const world1Bp = getWorld1BlueprintByArea(area);
+    if (world1Bp) {
+      if (world1Bp.arenaStyle === 'exploratory') {
+        const halfGate = Math.max(48, Math.round(world1Bp.northGateWidthFeet / 2));
+        const alignedNorth = Math.abs(x - world1Bp.width / 2) <= halfGate;
+        if (direction === 'North' || direction === 'Northeast' || direction === 'Northwest') {
+          ahead = alignedNorth
+            ? getProxMsg(isNearNorth, `open North Portal Gate to Level ${world1Bp.levelNumber + 1}`)
+            : getProxMsg(isNearNorth, `North courtyard perimeter with the Portal Gate near center`);
+          left = `open ${world1Bp.name} grounds to the West`;
+          right = `open ${world1Bp.name} grounds to the East`;
+        } else if (direction === 'South' || direction === 'Southeast' || direction === 'Southwest') {
+          ahead = getProxMsg(isNearSouth, `South Return Gate to Level ${Math.max(0, world1Bp.levelNumber - 1)}`);
+          left = `open ${world1Bp.name} grounds to the East`;
+          right = `open ${world1Bp.name} grounds to the West`;
+        } else {
+          ahead = `open ${world1Bp.name} grounds (${world1Bp.width} by ${world1Bp.height} feet)`;
+          left = `North Portal Gate side`;
+          right = `South Return Gate side`;
+        }
+      } else {
+        const bounds = CourseGraphEngine.getZoneBounds(area);
+        return `${world1Bp.name}, a calibrated 3-lane path-based arena spanning ${bounds.lengthFeet} feet with open Start and Goal gates and automatic 8-cardinal steering.`;
+      }
+    }
   }
 
   return `Ahead of you is ${ahead}. On your left is ${left}, and on your right is ${right}.`;

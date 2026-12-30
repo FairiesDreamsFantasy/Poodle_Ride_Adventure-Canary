@@ -4,6 +4,9 @@ import * as AbigaySynth from "../../../../../Characters/Poodles/Abigay_Rose_Kone
 import * as AnninneAmeliaSynth from "../../../../../Characters/Poodles/Anninne-Amelia_Rose_Julisus/Sounds/Synthesizer";
 import * as DymondSynth from "../../../../../Characters/Poodles/Dymond_Daisy_Qin-Reynolds/Sounds/Synthesizer";
 import * as AbigailSynth from "../../../../../Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Synthesizer";
+import * as ClassicBlueSynth from "../../../../../Characters/Poodles/Classic/Blue_Poodle/Sounds/Synthesizer";
+import * as ClassicBrownFemaleSynth from "../../../../../Characters/Poodles/Classic/Brown_Female_Poodle/Sounds/Synthesizer";
+import * as ClassicLavenderSynth from "../../../../../Characters/Poodles/Classic/Lavender_Poodle/Sounds/Synthesizer";
 
 export const R_Sounds = {
   async playRabbitGrunt(context: SoundContext) {
@@ -167,6 +170,12 @@ export const R_Sounds = {
       DymondSynth.playReturnUprightSound(ctx, sfxGain, createPanner, x, y, z, volumeMultiplier);
     } else if (animal === 'Abigail Marigold Kenyatta') {
       AbigailSynth.playReturnUprightSound(ctx, sfxGain, createPanner, x, y, z, volumeMultiplier);
+    } else if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
+      ClassicBlueSynth.playReturnUprightSound(ctx, sfxGain, createPanner, x, y, z, volumeMultiplier);
+    } else if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
+      ClassicBrownFemaleSynth.playReturnUprightSound(ctx, sfxGain, createPanner, x, y, z, volumeMultiplier);
+    } else if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
+      ClassicLavenderSynth.playReturnUprightSound(ctx, sfxGain, createPanner, x, y, z, volumeMultiplier);
     } else {
       AbigaySynth.playReturnUprightSound(ctx, sfxGain, createPanner, x, y, z, volumeMultiplier);
     }

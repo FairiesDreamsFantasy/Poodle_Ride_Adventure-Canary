@@ -17,12 +17,27 @@ export const handleMovementInput = (ctx: InputContext, lastReactUpdateTime: numb
     finalResults = { ...finalResults, ...joystickResults };
   }
 
-  // 2. Handle Movement Logic
+  // 2. Handle Movement Logic (Manual movement uses MOVE_COOLDOWN; active cruise scales monotonically from 5% to 100%)
+  const hasManualMoveKey =
+    keysPressed.has('ArrowUp') ||
+    keysPressed.has('ArrowDown') ||
+    (gameState.keyboardLayout === 'Arden Denis' && (keysPressed.has('KeyW') || keysPressed.has('KeyS'))) ||
+    (gameState.keyboardLayout === 'Cedella' &&
+      (keysPressed.has('Numpad8') ||
+        keysPressed.has('Numpad2') ||
+        keysPressed.has('Numpad7') ||
+        keysPressed.has('Numpad9') ||
+        keysPressed.has('Numpad1') ||
+        keysPressed.has('Numpad3')));
+
   let cooldown = MOVE_COOLDOWN;
-  if (gameState.targetSpeed > 0) {
-    cooldown = Math.max(50, MOVE_COOLDOWN - (gameState.targetSpeed / 300) * 200);
-  } else if (gameState.targetSpeed < 0) {
-    cooldown = Math.min(500, MOVE_COOLDOWN + (Math.abs(gameState.targetSpeed) / 150) * 250);
+  if (!hasManualMoveKey && gameState.targetSpeed !== 0) {
+    const intensity = Math.min(1, Math.abs(gameState.targetSpeed) / 100);
+    if (gameState.targetSpeed > 0) {
+      cooldown = Math.max(200, Math.round(900 - intensity * 700));
+    } else {
+      cooldown = Math.max(260, Math.round(950 - intensity * 690));
+    }
   }
 
   const canMove = !ctx.lastMoveTime || (time - ctx.lastMoveTime > cooldown);

@@ -14,6 +14,9 @@ import * as AnninneAmeliaSynth from "../../../../../../../Characters/Poodles/Ann
 import * as AbigailSynth from "../../../../../../../Characters/Poodles/Abigail_Marigold_Kenyatta/Sounds/Synthesizer";
 import * as DymondSynth from "../../../../../../../Characters/Poodles/Dymond_Daisy_Qin-Reynolds/Sounds/Synthesizer";
 import * as ClassicWhitePoodleSynth from "../../../../../../../Characters/Poodles/Classic/White_Poodle/Sounds/Synthesizer";
+import * as ClassicBluePoodleSynth from "../../../../../../../Characters/Poodles/Classic/Blue_Poodle/Sounds/Synthesizer";
+import * as ClassicBrownFemalePoodleSynth from "../../../../../../../Characters/Poodles/Classic/Brown_Female_Poodle/Sounds/Synthesizer";
+import * as ClassicLavenderPoodleSynth from "../../../../../../../Characters/Poodles/Classic/Lavender_Poodle/Sounds/Synthesizer";
 import { play64BitElegantBark } from "../../../Classic";
 import { disambiguatePoodle, PoodleClass } from "../../../../../../Registry/Characters/Poodles/Disambiguation";
 
@@ -80,6 +83,13 @@ export async function playStandardizedElegantBark(
           'Abigail Marigold Kenyatta': AbigailSynth,
           'Dymond Daisy Qin-Reynolds': DymondSynth,
           'Classic White Poodle': ClassicWhitePoodleSynth,
+          'White Poodle': ClassicWhitePoodleSynth,
+          'Classic Blue Poodle': ClassicBluePoodleSynth,
+          'Blue Poodle': ClassicBluePoodleSynth,
+          'Classic Brown Female Poodle': ClassicBrownFemalePoodleSynth,
+          'Brown Female Poodle': ClassicBrownFemalePoodleSynth,
+          'Classic Lavender Poodle': ClassicLavenderPoodleSynth,
+          'Lavender Poodle': ClassicLavenderPoodleSynth,
           'Abigay Rose Kone': AbigaySynth
         };
         

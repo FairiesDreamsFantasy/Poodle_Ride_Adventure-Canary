@@ -1,4 +1,5 @@
 import { GameState } from '../../../../../System/Engine/Core/Types';
+import { CourseGraphEngine, clampLaneIndex, laneToNumber } from '../../../../../System/Engine/Computer_Science/Course_Graph';
 
 export interface ArenaPathProps {
   ctx: CanvasRenderingContext2D;
@@ -141,17 +142,22 @@ export function drawArenaPath(ctx: CanvasRenderingContext2D, width: number, heig
     }
   }
 
-  // Active Lane Indicator
-  const currentLane = (state as unknown as { currentLane?: number }).currentLane || 1;
-  const activeLaneY = pathTopY + (currentLane - 0.5) * laneHeight;
+  // Active Lane Indicator (mapped from calibrated -1/0/1 lane state across path)
+  const clampedLane = clampLaneIndex(state.currentLane ?? 0);
+  const laneNumber = laneToNumber(clampedLane);
+  const visualLaneIndex = laneNumber === 1 ? 2 : laneNumber === 2 ? 4.5 : 7;
+  const activeLaneY = pathTopY + (visualLaneIndex - 0.5) * laneHeight;
   ctx.fillStyle = '#FFEA00';
   ctx.beginPath();
   ctx.arc(80 * scaleX, activeLaneY, 5 * scaleX, 0, Math.PI * 2);
   ctx.fill();
 
+  const progressFeet = Math.round(state.pathDistanceFeet ?? state.gridX ?? 0);
+  const pose = CourseGraphEngine.evaluatePointAtArcLength('Do_You_Remember_This', progressFeet, clampedLane);
+
   // Information Banner
   ctx.fillStyle = '#FFFFFF';
   ctx.font = `${Math.max(10, Math.floor(11 * scaleX))}px sans-serif`;
   ctx.textAlign = 'left';
-  ctx.fillText(`ARENA COURSE - SEGMENT 1: HONORS YOUR CHILDHOOD | 50FT NARROWED PATH | LANE ${currentLane} OF 8`, 20 * scaleX, 385 * scaleY);
+  ctx.fillText(`ARENA COURSE - SEGMENT 1: HONORS YOUR CHILDHOOD | ${progressFeet} / 15000 FT | ${pose.direction.toUpperCase()} (${Math.round(pose.bearingDeg)}°) | LANE ${laneNumber} OF 3`, 20 * scaleX, 385 * scaleY);
 }

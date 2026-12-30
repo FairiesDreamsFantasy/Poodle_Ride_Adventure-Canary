@@ -35,6 +35,10 @@ export const KeyboardCommandsModal: React.FC<KeyboardCommandsModalProps> = ({ is
     { keys: ['Ctrl', 'Shift', '4'], action: 'Turning Mode' },
     { keys: ['4', '6'], action: 'Smooth Rotation (Cedella)' },
     { keys: ['8', '2'], action: 'Movement (Cedella)' },
+    { keys: ['['], action: 'Cruise Speed -5% (Standard/Cedella)' },
+    { keys: [']'], action: 'Cruise Speed +5% (Standard/Cedella)' },
+    { keys: ['I', 'K'], action: 'Cruise Speed +/-5% (Arden Denis)' },
+    { keys: ['\\'], action: 'Stop Cruise Control (Reset 0%)' },
   ];
 
   return (

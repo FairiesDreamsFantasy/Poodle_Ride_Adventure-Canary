@@ -64,6 +64,16 @@ import { drawRestaurant as drawAllisonsRestaurant } from '../../../World/Main_Ga
 import { drawRestaurantOutdoor as drawAllisonsRestaurantOutdoor } from '../../../World/Main_Game/World/1/Levels/Level_7/Courses/Allisons_Manor/Manor/1st_Floor/Restaurant-Communal_Dining_Facility/RestaurantOutdoorRenderer';
 import { drawMountainsWarpRoom as drawAllisonsMountainsWarpRoom } from '../../../World/Main_Game/World/1/Levels/Level_7/Courses/Allisons_Manor/Manor/1st_Floor/Mountains_Specific_Warp_Room/MountainsWarpRoomRenderer';
 import { drawAllisonsStore } from '../../../World/Main_Game/World/1/Levels/Level_7/Courses/Allisons_Manor/Manor/1st_Floor/Allisons_Store/AllisonsStoreRenderer';
+import { drawAdventureGarden } from '../../../World/Main_Game/World/0/Levels/Level_0/Adventure_Garden';
+import { drawSelectorHouse } from '../../../World/Main_Game/World/0/Levels/Level_0/Selector_House';
+import { drawDoYouRememberThis } from '../../Do_You_Remember_This';
+import { drawAIGeneratedLevel } from '../../../World/Levels/AI-Generated';
+import { drawRainbowCrystalPathway } from '../../Rainbow_Crystal_Pathway';
+import { drawFairyBlossomCastleCourtyard } from '../../Fairy_Blossom_Castle_Courtyard';
+import { drawStarlightRibbonCauseway } from '../../Starlight_Ribbon_Causeway';
+import { drawEmeraldLanternGarden } from '../../Emerald_Lantern_Garden';
+import { drawWorld1Arena } from '../../../World/1/Levels/Renderer';
+import { getWorld1BlueprintByArea } from '../../../World/1/Progression';
 
 export function drawEnvironment(ctx: CanvasRenderingContext2D, width: number, height: number, state: GameState, time: number) {
   switch (state.area) {
@@ -320,8 +330,37 @@ export function drawEnvironment(ctx: CanvasRenderingContext2D, width: number, he
     case 'PablotsPonyField':
       drawPonyField(ctx, width, height, state, time);
       break;
+    case 'Adventure_Garden':
+      drawAdventureGarden(ctx, width, height, state, time);
+      break;
+    case 'SelectorHouse':
+    case 'Selector_House':
+      drawSelectorHouse(ctx, width, height, state, time);
+      break;
+    case 'AIGeneratedLevel':
+      drawAIGeneratedLevel(ctx, width, height, state, time);
+      break;
+    case 'Do_You_Remember_This':
+      drawDoYouRememberThis(ctx, width, height, state, time);
+      break;
+    case 'Rainbow_Crystal_Pathway':
+      drawRainbowCrystalPathway(ctx, width, height, state, time);
+      break;
+    case 'Fairy_Blossom_Castle_Courtyard':
+      drawFairyBlossomCastleCourtyard(ctx, width, height, state, time);
+      break;
+    case 'Starlight_Ribbon_Causeway':
+      drawStarlightRibbonCauseway(ctx, width, height, state, time);
+      break;
+    case 'Emerald_Lantern_Garden':
+      drawEmeraldLanternGarden(ctx, width, height, state, time);
+      break;
     default:
-      drawGarden(ctx, width, height, state, time);
+      if (getWorld1BlueprintByArea(state.area)) {
+        drawWorld1Arena(ctx, width, height, state, time);
+      } else {
+        drawGarden(ctx, width, height, state, time);
+      }
   }
 
   // Draw Coins on top of environment if in a course

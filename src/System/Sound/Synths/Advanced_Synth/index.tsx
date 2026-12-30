@@ -107,6 +107,51 @@ const CANARY_YAMAHA_PROFILES = {
     attackScale: 1.0,
     gainScale: 0.40,
     carrierWave: 'triangle' as OscillatorType,
+  },
+  CLASSIC_BLUE: {
+    name: 'Classic Blue Poodle',
+    baseFreq: 204.0,      // Crisp Sapphire frost OPL2 voice
+    mod1Ratio: 2.0,
+    mod2Ratio: 1.5,
+    mod1Index: 105,
+    mod2Index: 32,
+    subRatio: 0.5,
+    bodyFilterFreq: 1580,
+    bodyQ: 2.1,
+    gallopCycleMs: 400,
+    attackScale: 0.96,
+    gainScale: 0.40,
+    carrierWave: 'triangle' as OscillatorType,
+  },
+  CLASSIC_BROWN_FEMALE: {
+    name: 'Classic Brown Female Poodle',
+    baseFreq: 174.61,     // F3 - Warm amber/chocolate vintage Yamaha timbre
+    mod1Ratio: 1.5,
+    mod2Ratio: 1.0,
+    mod1Index: 88,
+    mod2Index: 22,
+    subRatio: 0.5,
+    bodyFilterFreq: 1240,
+    bodyQ: 2.2,
+    gallopCycleMs: 400,
+    attackScale: 1.04,
+    gainScale: 0.42,
+    carrierWave: 'triangle' as OscillatorType,
+  },
+  CLASSIC_LAVENDER: {
+    name: 'Classic Lavender Poodle',
+    baseFreq: 214.0,      // Melodic pastel amethyst vintage OPL2 resonance
+    mod1Ratio: 2.0,
+    mod2Ratio: 2.5,
+    mod1Index: 98,
+    mod2Index: 34,
+    subRatio: 0.5,
+    bodyFilterFreq: 1720,
+    bodyQ: 2.0,
+    gallopCycleMs: 400,
+    attackScale: 0.95,
+    gainScale: 0.40,
+    carrierWave: 'triangle' as OscillatorType,
   }
 } as const;
 
@@ -137,6 +182,15 @@ export class AdvancedSynth implements ISynth {
     }
     if (animal === 'Abigail Marigold Kenyatta' || animal === 'Abigail Marigold_Kenyatta') {
       return CANARY_YAMAHA_PROFILES.ABIGAIL;
+    }
+    if (animal === 'Classic Blue Poodle' || animal === 'Blue Poodle') {
+      return CANARY_YAMAHA_PROFILES.CLASSIC_BLUE;
+    }
+    if (animal === 'Classic Brown Female Poodle' || animal === 'Brown Female Poodle') {
+      return CANARY_YAMAHA_PROFILES.CLASSIC_BROWN_FEMALE;
+    }
+    if (animal === 'Classic Lavender Poodle' || animal === 'Lavender Poodle') {
+      return CANARY_YAMAHA_PROFILES.CLASSIC_LAVENDER;
     }
     const pData = disambiguatePoodle(animal);
     if (pData?.className === PoodleClass.BABYLONIAN) {

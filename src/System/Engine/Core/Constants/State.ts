@@ -174,4 +174,8 @@ export const INITIAL_STATE: GameState = {
   wandaWestDoorUnlocked: false,
   wandaEastDoorUnlocked: true,
   measurementSystem: 'Imperial',
+  pathDistanceFeet: 0,
+  currentLane: 0,
+  laneVisualOffset: 0,
+  selectedRiderId: 'fairy-rider',
 };

@@ -1,9 +1,11 @@
 import { InputContext, InputHandlerResult } from '../../../InputTypes';
 import { handleCommonInventoryKeys } from '../Common';
+import { adjustCruiseSpeed, stopCruiseControl } from '../Common/CruiseControl';
 import { handleWorldInteraction } from '../Common/Interactions';
 import { getWallInteractionDescription } from '../../../Engine/Scientific_Imports/I/InputDescriptions';
 import { MovementMode } from '../../../Engine/Core/Types';
 import { handleRegularMultiTap, handleShiftMultiTap } from '../Multitap';
+import { CourseGraphEngine } from '../../../Engine/Computer_Science/Course_Graph';
 
 /**
  * Cedella Keyboard Layout Logic
@@ -95,22 +97,15 @@ export const handleCedellaKeyDown = (e: KeyboardEvent, ctx: InputContext): boole
     return true;
   }
 
-  // [ and ]: Cruise Control (Target Speed)
+  // [, ], and \: Cruise Control (Target Speed)
   if (e.code === 'BracketLeft' && !isShift) {
-    const nextSpeed = Math.max(0, state.targetSpeed - 5);
-    setGameState(prev => ({ ...prev, targetSpeed: nextSpeed }));
-    const msg = `Target speed decreased to ${nextSpeed}.`;
-    speak(msg, 'EN_US');
-    announceToScreenReader(msg);
-    return true;
+    return adjustCruiseSpeed(ctx, -5);
   }
   if (e.code === 'BracketRight' && !isShift) {
-    const nextSpeed = Math.min(100, state.targetSpeed + 5);
-    setGameState(prev => ({ ...prev, targetSpeed: nextSpeed }));
-    const msg = `Target speed increased to ${nextSpeed}.`;
-    speak(msg, 'EN_US');
-    announceToScreenReader(msg);
-    return true;
+    return adjustCruiseSpeed(ctx, 5);
+  }
+  if (e.code === 'Backslash' && !isShift) {
+    return stopCruiseControl(ctx);
   }
 
   // J Key: Access Inventory
@@ -362,6 +357,27 @@ export const handleCedellaMovement = (ctx: InputContext): InputHandlerResult => 
     results.lastMoveTime = time;
   }
 
+  // Cruise Control (when no manual forward/reverse/diagonal key is held)
+  const hasManualForwardReverse =
+    isJoystickUp ||
+    isJoystickDown ||
+    isJoystickUpLeft ||
+    isJoystickUpRight ||
+    isJoystickDownLeft ||
+    isJoystickDownRight ||
+    isArrowUp ||
+    isArrowDown;
+
+  if (!hasManualForwardReverse) {
+    if (gameState.targetSpeed > 0) {
+      moveForward();
+      results.lastMoveTime = time;
+    } else if (gameState.targetSpeed < 0) {
+      moveReverse();
+      results.lastMoveTime = time;
+    }
+  }
+
   // 3. Strafing Logic (If enabled) vs Discrete Turning (If disabled)
   if (gameState.isStrafingEnabled) {
     const isJoystickLeft = keysPressed.has('Numpad4');
@@ -376,7 +392,7 @@ export const handleCedellaMovement = (ctx: InputContext): InputHandlerResult => 
     }
   } else {
     // Standard discrete turns if not strafing
-    const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(gameState.area);
+    const isAdventurePathArea = CourseGraphEngine.isFixedHeadingTrack(gameState.area);
     if (time - (ctx.lastRotateTime || 0) > 300) {
       if (isArrowLeft) {
         if (isAdventurePathArea) {
@@ -412,7 +428,7 @@ export const handleCedellaJoystick = (ctx: InputContext, lastReactUpdateTime: nu
     setGameState 
   } = ctx;
 
-  const isAdventurePathArea = ['AdventurePath', 'HedgePath', 'RastafariCave', 'Overpass', 'Suburb', 'OpenTrench', 'Soca_Path'].includes(gameState.area);
+  const isAdventurePathArea = CourseGraphEngine.isFixedHeadingTrack(gameState.area);
   const isJoystickLeft = keysPressed.has('Numpad4');
   const isJoystickRight = keysPressed.has('Numpad6');
   
