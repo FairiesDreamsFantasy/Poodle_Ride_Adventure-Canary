@@ -1,5 +1,6 @@
 // Accessibility Engine Architecture
 // Centralizes TTS narration, high-contrast visual filters, keyboard focus assist, and descriptive speech flags
+import { DEFAULT_TTS_LANGUAGE, speakWithTTSAI } from '../../AI/In-Game/Category/Sound/TTS';
 
 export interface AccessibilitySettings {
   ttsMode: 'ON' | 'ON_LOCAL' | 'OFF';
@@ -46,13 +47,10 @@ class AccessibilityEngineClass {
     if (this.settings.ttsMode === 'OFF') return;
     if (category && !this.settings.screenReaderDescriptions[category]) return;
 
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = this.settings.speechRate;
-      utterance.pitch = this.settings.speechPitch;
-      window.speechSynthesis.speak(utterance);
-    }
+    void speakWithTTSAI(text, DEFAULT_TTS_LANGUAGE, {
+      rate: this.settings.speechRate,
+      pitch: this.settings.speechPitch,
+    });
   }
 }
 

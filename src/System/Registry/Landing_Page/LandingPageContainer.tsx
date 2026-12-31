@@ -12,6 +12,7 @@ import {
   LandingPageFooter
 } from './index';
 import { CreditsModal, InsertAIModal } from '../../Modal';
+import { DEFAULT_TTS_LANGUAGE, speakWithTTSAI } from '../../AI/In-Game/Category/Sound/TTS';
 
 interface PoodleLandingPageProps {
   onStart: (viewMode: 'Rider' | 'POV') => void;
@@ -51,13 +52,11 @@ export const LandingPageContainer: React.FC<PoodleLandingPageProps> = ({
     const channels = ["Front Left", "Front Center", "Front Right", "Back Left", "Back Right", "Back Center"];
     
     for (const channel of channels) {
-      const utterance = new SpeechSynthesisUtterance(channel);
-      const voices = window.speechSynthesis.getVoices();
-      utterance.voice = voices.find(v => v.name.includes('Female')) || voices[0];
-      utterance.rate = 0.8;
-      
-      window.speechSynthesis.speak(utterance);
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await speakWithTTSAI(channel, DEFAULT_TTS_LANGUAGE, {
+        rate: 0.8,
+        cancelPrevious: false,
+      });
+      await new Promise(resolve => setTimeout(resolve, 600));
     }
     audioCtx.close();
   };
