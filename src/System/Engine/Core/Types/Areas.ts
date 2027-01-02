@@ -152,6 +152,10 @@ export type Area =
   | 'World_1_Level_17'
   | 'World_1_Level_18'
   | 'World_1_Level_19'
-  | 'World_1_Level_20';
+  | 'World_1_Level_20'
+  | 'Sunburst_Prism_Boardwalk'
+  | 'Sapphire_Lotus_Sanctuary'
+  | 'Amethyst_Cloud_Viaduct'
+  | 'Golden_Amber_Meadow';
 
 

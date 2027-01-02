@@ -155,6 +155,34 @@ const CLASSIC_WORLD_1_SEEDS: readonly ClassicLevelSeed[] = [
     arenaStyle: 'exploratory',
     description: '1,600-foot marble finale plaza with golden portal gates returning victoriously to Selector House.',
   },
+  {
+    offsetNumber: 21,
+    entryArea: 'Sunburst_Prism_Boardwalk',
+    name: 'Sunburst Prism Boardwalk',
+    arenaStyle: 'path-based',
+    description: '10,000-foot sunlit coastal prism boardwalk with coral archways, turquoise ocean waves, and 3 luminous lanes.',
+  },
+  {
+    offsetNumber: 22,
+    entryArea: 'Sapphire_Lotus_Sanctuary',
+    name: 'Sapphire Lotus Sanctuary',
+    arenaStyle: 'exploratory',
+    description: '1,200-foot tranquil sapphire marble sanctuary centered around a glowing lotus pond and North Portal Gate.',
+  },
+  {
+    offsetNumber: 23,
+    entryArea: 'Amethyst_Cloud_Viaduct',
+    name: 'Amethyst Cloud Viaduct',
+    arenaStyle: 'path-based',
+    description: '10,500-foot violet twilight sky-bridge viaduct lined with crescent arches and floating amethyst lanterns.',
+  },
+  {
+    offsetNumber: 24,
+    entryArea: 'Golden_Amber_Meadow',
+    name: 'Golden Amber Meadow',
+    arenaStyle: 'exploratory',
+    description: '1,250-foot sunlit golden-amber wildflower meadow with drifting pollen sparkles and a return gate to Selector House.',
+  },
 ];
 
 export const WORLD_1_FANTASY_LEVEL_1_ENTRY: WorldLevelEntry = {

@@ -1,23 +1,25 @@
+// Skylights Building Block — Canonical Flat Module
 import React from 'react';
-import { GeneralSkylights } from './General';
-import { SkylightsAnimations } from './Animations';
-import { Skylights2D } from './2-D';
-import { Skylights3D } from './3-D';
-import { SkylightsPolygons } from './Polygons';
-import { SkylightsPixelations } from './Pixelations';
-import { SkylightsGeometry } from './Geometry';
-import { SkylightsColorPalette } from './Color_Palette';
 
-export const Skylights: React.FC<any> = (props) => {
-  return (
-    <GeneralSkylights {...props}>
-      <SkylightsAnimations {...props} />
-      <Skylights2D {...props} />
-      <Skylights3D {...props} />
-      <SkylightsPolygons {...props} />
-      <SkylightsPixelations {...props} />
-      <SkylightsGeometry {...props} />
-      <SkylightsColorPalette {...props} />
-    </GeneralSkylights>
-  );
+export interface SkylightMetrics {
+  shape: 'Octagonal' | 'Rectangular' | 'Domed';
+  transmittance: number;
+  uvRejection: number;
+  frameMaterial: string;
+}
+
+export const SKYLIGHT_METRICS: SkylightMetrics = {
+  shape: 'Octagonal',
+  transmittance: 0.82,
+  uvRejection: 0.99,
+  frameMaterial: 'Anodized Brass & Tempered Glass',
 };
+
+export const Skylights: React.FC<React.PropsWithChildren<{ id?: string }>> = ({
+  id = 'skylights-canonical',
+  children,
+}) => {
+  return <div id={id}>{children}</div>;
+};
+
+export default Skylights;

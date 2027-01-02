@@ -1,23 +1,24 @@
+// Ramps Building Block — Canonical Flat Module
 import React from 'react';
-import { GeneralRamps } from './General';
-import { RampsAnimations } from './Animations';
-import { Ramps2D } from './2-D';
-import { Ramps3D } from './3-D';
-import { RampsPolygons } from './Polygons';
-import { RampsPixelations } from './Pixelations';
-import { RampsGeometry } from './Geometry';
-import { RampsColorPalette } from './Color_Palette';
 
-export const Ramps: React.FC<any> = (props) => {
-  return (
-    <GeneralRamps {...props}>
-      <RampsAnimations {...props} />
-      <Ramps2D {...props} />
-      <Ramps3D {...props} />
-      <RampsPolygons {...props} />
-      <RampsPixelations {...props} />
-      <RampsGeometry {...props} />
-      <RampsColorPalette {...props} />
-    </GeneralRamps>
-  );
+export interface RampMetrics {
+  /** Preserved Sky Ramp Foyer teleportation zone width in feet (see AGENTS.md). */
+  skyRampWidthFeet: number;
+  maxRecommendedSlopeRatio: number;
+  standardRailingHeightFeet: number;
+}
+
+export const RAMP_METRICS: RampMetrics = {
+  skyRampWidthFeet: 19.5,
+  maxRecommendedSlopeRatio: 1 / 12,
+  standardRailingHeightFeet: 3.5,
 };
+
+export const Ramps: React.FC<React.PropsWithChildren<{ id?: string }>> = ({
+  id = 'ramps-canonical',
+  children,
+}) => {
+  return <div id={id}>{children}</div>;
+};
+
+export default Ramps;

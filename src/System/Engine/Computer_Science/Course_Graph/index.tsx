@@ -237,9 +237,16 @@ function buildWorld1PathCourseSegment(levelNumber: number, entryId: string, name
   const legs = buildSequentialLegs(0, 200, legDefs);
   const startDir = bearingToDirection8(legs[0].bearingDeg);
   const surface: PathCourseSegment['surface'] =
-    entryId === 'Rainbow_Crystal_Pathway' || entryId === 'Starlight_Ribbon_Causeway' || entryId === 'World_1_Level_11' || entryId === 'World_1_Level_15'
+    entryId === 'Rainbow_Crystal_Pathway' ||
+    entryId === 'Starlight_Ribbon_Causeway' ||
+    entryId === 'Amethyst_Cloud_Viaduct' ||
+    entryId === 'World_1_Level_11' ||
+    entryId === 'World_1_Level_15'
       ? 'Stone'
-      : entryId === 'World_1_Level_5' || entryId === 'World_1_Level_9' || entryId === 'World_1_Level_13'
+      : entryId === 'Sunburst_Prism_Boardwalk' ||
+        entryId === 'World_1_Level_5' ||
+        entryId === 'World_1_Level_9' ||
+        entryId === 'World_1_Level_13'
       ? 'Hardwood'
       : 'Dirt';
 

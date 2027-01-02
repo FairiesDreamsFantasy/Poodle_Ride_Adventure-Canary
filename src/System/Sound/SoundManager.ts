@@ -408,6 +408,10 @@ export class SoundManager {
       'Emerald_Lantern_Garden': FORESTS_REVERB,
       'Rainbow_Crystal_Pathway': MOUNTAINS_REVERB,
       'Starlight_Ribbon_Causeway': MOUNTAINS_REVERB,
+      'Sunburst_Prism_Boardwalk': MOUNTAINS_REVERB,
+      'Amethyst_Cloud_Viaduct': MOUNTAINS_REVERB,
+      'Sapphire_Lotus_Sanctuary': GENERIC_REVERB,
+      'Golden_Amber_Meadow': FORESTS_REVERB,
     };
 
     const world1Bp = getWorld1BlueprintByArea(area);

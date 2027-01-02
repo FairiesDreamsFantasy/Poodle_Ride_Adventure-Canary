@@ -46,6 +46,10 @@ import { drawRainbowCrystalPathway } from '../../../../Arena/Rainbow_Crystal_Pat
 import { drawFairyBlossomCastleCourtyard } from '../../../../Arena/Fairy_Blossom_Castle_Courtyard';
 import { drawStarlightRibbonCauseway } from '../../../../Arena/Starlight_Ribbon_Causeway';
 import { drawEmeraldLanternGarden } from '../../../../Arena/Emerald_Lantern_Garden';
+import { drawSunburstPrismBoardwalk } from '../../../../Arena/Sunburst_Prism_Boardwalk';
+import { drawSapphireLotusSanctuary } from '../../../../Arena/Sapphire_Lotus_Sanctuary';
+import { drawAmethystCloudViaduct } from '../../../../Arena/Amethyst_Cloud_Viaduct';
+import { drawGoldenAmberMeadow } from '../../../../Arena/Golden_Amber_Meadow';
 import { drawWorld1Arena } from '../../../../World/1/Levels/Renderer';
 import { getWorld1BlueprintByArea } from '../../../../World/1/Progression';
 
@@ -198,6 +202,18 @@ export function drawEnvironment(ctx: CanvasRenderingContext2D, width: number, he
       break;
     case 'Emerald_Lantern_Garden':
       drawEmeraldLanternGarden(ctx, width, height, state, time);
+      break;
+    case 'Sunburst_Prism_Boardwalk':
+      drawSunburstPrismBoardwalk(ctx, width, height, state, time);
+      break;
+    case 'Sapphire_Lotus_Sanctuary':
+      drawSapphireLotusSanctuary(ctx, width, height, state, time);
+      break;
+    case 'Amethyst_Cloud_Viaduct':
+      drawAmethystCloudViaduct(ctx, width, height, state, time);
+      break;
+    case 'Golden_Amber_Meadow':
+      drawGoldenAmberMeadow(ctx, width, height, state, time);
       break;
     case 'AIGeneratedLevel':
       drawAIGeneratedLevel(ctx, width, height, state, time);

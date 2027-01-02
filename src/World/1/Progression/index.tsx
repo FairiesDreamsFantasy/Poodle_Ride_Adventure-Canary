@@ -51,6 +51,20 @@ export function computeWorld1PathZoneMetrics(
       goalZoneStart: 8900,
     };
   }
+  if (areaId === 'Sunburst_Prism_Boardwalk') {
+    return {
+      lengthFeet: 10000,
+      startZoneLength: 600,
+      goalZoneStart: 9400,
+    };
+  }
+  if (areaId === 'Amethyst_Cloud_Viaduct') {
+    return {
+      lengthFeet: 10500,
+      startZoneLength: 600,
+      goalZoneStart: 9900,
+    };
+  }
   const lengthFeet = 8000 + levelNumber * 500;
   const startZoneLength = 600;
   return {
@@ -313,6 +327,38 @@ const EXPLORATORY_SPECS_BY_AREA: Readonly<
     accentColor: '#FFD700',
     northGateWidthFeet: 100,
   },
+  Sapphire_Lotus_Sanctuary: {
+    width: 1200,
+    height: 1200,
+    lengthFeet: 1200,
+    material: 'Marble',
+    surfaceId: 'marble',
+    isOutdoor: true,
+    spawnX: 600,
+    spawnY: 24,
+    spawnDirection: 'North',
+    spawnRotation: 0,
+    ambienceTheme: 'water_plaza',
+    primaryColor: '#0288D1',
+    accentColor: '#F48FB1',
+    northGateWidthFeet: 96,
+  },
+  Golden_Amber_Meadow: {
+    width: 1250,
+    height: 1250,
+    lengthFeet: 1250,
+    material: 'Grass',
+    surfaceId: 'grass',
+    isOutdoor: true,
+    spawnX: 625,
+    spawnY: 24,
+    spawnDirection: 'North',
+    spawnRotation: 0,
+    ambienceTheme: 'meadow_breeze',
+    primaryColor: '#F9A825',
+    accentColor: '#66BB6A',
+    northGateWidthFeet: 96,
+  },
 };
 
 export const WORLD_1_ARENA_BLUEPRINTS: readonly World1ArenaBlueprint[] = WORLD_1_LEVEL_LINEUP.map((entry) => {
@@ -323,9 +369,11 @@ export const WORLD_1_ARENA_BLUEPRINTS: readonly World1ArenaBlueprint[] = WORLD_1
     const isStoneOrBrick =
       areaId === 'Rainbow_Crystal_Pathway' ||
       areaId === 'Starlight_Ribbon_Causeway' ||
+      areaId === 'Amethyst_Cloud_Viaduct' ||
       areaId === 'World_1_Level_11' ||
       areaId === 'World_1_Level_15';
     const isWood =
+      areaId === 'Sunburst_Prism_Boardwalk' ||
       areaId === 'World_1_Level_5' ||
       areaId === 'World_1_Level_9' ||
       areaId === 'World_1_Level_13';
@@ -370,12 +418,21 @@ export const WORLD_1_ARENA_BLUEPRINTS: readonly World1ArenaBlueprint[] = WORLD_1
           ? '#7C4DFF'
           : areaId === 'Starlight_Ribbon_Causeway'
           ? '#1E88E5'
+          : areaId === 'Sunburst_Prism_Boardwalk'
+          ? '#FF7043'
+          : areaId === 'Amethyst_Cloud_Viaduct'
+          ? '#7B2CBF'
           : areaId === 'World_1_Level_3'
           ? '#2E7D32'
           : areaId === 'World_1_Level_7'
           ? '#B71C1C'
           : '#6D4C41',
-      accentColor: areaId === 'Rainbow_Crystal_Pathway' ? '#FF4081' : '#FFEA00',
+      accentColor:
+        areaId === 'Rainbow_Crystal_Pathway'
+          ? '#FF4081'
+          : areaId === 'Amethyst_Cloud_Viaduct'
+          ? '#E0AAFF'
+          : '#FFEA00',
       northGateWidthFeet: 15,
     };
   }
