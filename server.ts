@@ -116,10 +116,17 @@ async function startServer() {
           fs.rmSync(tempBuildPath, { recursive: true, force: true });
         }
 
-        console.log("Background build: compiling live assets using Vite...");
+        console.log("Background build: compiling offline package using Vite (Zero Ads, Zero Nav Links)...");
         buildState.progress = "compiling";
-        await execPromise(`npx vite build --outDir ${tempBuildFolderName} --mode production`);
-        console.log("Background build: compiled successfully");
+        await execPromise(`npx vite build --config vite.offline.config.ts`, {
+          env: {
+            ...process.env,
+            VITE_OFFLINE_DISTRO: "true",
+            VITE_DISTRO_TARGET: "offline-html",
+            VITE_OFFLINE_OUT_DIR: tempBuildFolderName,
+          },
+        });
+        console.log("Background build: compiled offline bundle successfully");
 
         // Validate the temp build directory exists
         if (!fs.existsSync(tempBuildPath)) {

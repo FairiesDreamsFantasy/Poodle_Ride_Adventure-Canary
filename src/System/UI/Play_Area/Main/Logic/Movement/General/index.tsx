@@ -3,6 +3,7 @@ import { GameState, DIRECTIONS, MOVE_COOLDOWN, getCSTTime, getLightingMode, AREA
 import { SoundManager } from '../../../../../../Sound/SoundManager';
 import { DiagnosticManager } from '../../../../../../Diagnostics/DiagnosticManager';
 import { CourseGraphEngine, clampLaneIndex, laneToLabel, PathLaneIndex } from '../../../../../../Engine/Computer_Science/Course_Graph';
+import { InterstitialAdPolicyEngine } from '../../../../../../AI/In-Game/Category/UI/Ads';
 
 export interface MovementContext {
   gameStateRef: React.MutableRefObject<GameState>;
@@ -263,10 +264,20 @@ export function handleMoveForward(
         direction: isReverseMode ? state.direction : nextState.direction
       };
       speak(mt(getWallDescription(state.direction, nextArea, Math.floor(nextState.gridX), Math.floor(nextState.gridY), nextState.level)), 'EN_US');
-      setPendingState(updatedState);
-      if (updatedState.showInterstitialAd) setShowAd(true);
-      else {
-        setGameState(updatedState);
+      const courseAdDecision = InterstitialAdPolicyEngine.evaluateAreaTransition({
+        fromArea: state.area,
+        toArea: nextArea,
+        isCourseTransition: true,
+      });
+      if (courseAdDecision.shouldShowAd) {
+        setPendingState({
+          ...updatedState,
+          showInterstitialAd: false,
+          currentAdLevel: courseAdDecision.targetAdLevel,
+        });
+        setShowAd(true);
+      } else {
+        setGameState({ ...updatedState, showInterstitialAd: false });
         setPendingState(null);
       }
       return;
@@ -328,6 +339,12 @@ export function handleMoveForward(
   const isLevelTransition = collision.isLevelComplete || (collision.nextLevel !== undefined && collision.nextLevel !== state.level && typeof collision.nextLevel === 'number');
 
   if (isLevelTransition) {
+    const adDecision = InterstitialAdPolicyEngine.evaluateAreaTransition({
+      fromArea: state.area,
+      toArea: nextArea,
+      isLevelComplete: Boolean(collision.isLevelComplete),
+      isCourseTransition: false,
+    });
     const updatedState = {
       ...state,
       ...announcementUpdates,
@@ -341,11 +358,16 @@ export function handleMoveForward(
       doorwayStep: collision.nextDoorwayStep,
       isMiniatureMode: nextArea === 'Sidewalk' || nextArea === 'Street' || nextArea.startsWith('Mini'),
       isLevelComplete: false,
-      showInterstitialAd: true,
-      currentAdLevel: (state.currentAdLevel % 3) + 1
+      showInterstitialAd: false,
+      currentAdLevel: adDecision.shouldShowAd ? (state.currentAdLevel % 3) + 1 : state.currentAdLevel,
     };
-    setPendingState(updatedState);
-    setShowAd(true);
+    if (adDecision.shouldShowAd) {
+      setPendingState(updatedState);
+      setShowAd(true);
+    } else {
+      setGameState(updatedState);
+      setPendingState(null);
+    }
     return;
   }
 
@@ -467,11 +489,17 @@ export function handleMoveReverse(ctx: MovementContext) {
         coins: generateCoins(nextArea, nextDims.height),
         movementMode: nextState.area === 'PoodleRideStoryBookDecisionZone' ? 'Gallop' as any : nextState.movementMode
       };
-      if (updatedState.showInterstitialAd) {
-        setPendingState(updatedState);
+      const reverseAdDecision = InterstitialAdPolicyEngine.evaluateAreaTransition({
+        fromArea: state.area,
+        toArea: nextArea,
+        isCourseTransition: true,
+      });
+      if (reverseAdDecision.shouldShowAd) {
+        setPendingState({ ...updatedState, showInterstitialAd: false });
         setShowAd(true);
       } else {
-        setGameState(updatedState);
+        setGameState({ ...updatedState, showInterstitialAd: false });
+        setPendingState(null);
       }
       speak(mt(getWallDescription(moveDirection as Direction, nextArea, Math.floor(nextState.gridX), Math.floor(nextState.gridY), nextState.level)), 'EN_US');
       return;

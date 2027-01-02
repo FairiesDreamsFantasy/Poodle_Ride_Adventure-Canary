@@ -13,6 +13,7 @@ import {
 } from './index';
 import { CreditsModal, InsertAIModal } from '../../Modal';
 import { DEFAULT_TTS_LANGUAGE, speakWithTTSAI } from '../../AI/In-Game/Category/Sound/TTS';
+import { isOfflineDistroMode } from '../../Utilities/offlineDistro';
 
 interface PoodleLandingPageProps {
   onStart: (viewMode: 'Rider' | 'POV') => void;
@@ -29,6 +30,7 @@ export const LandingPageContainer: React.FC<PoodleLandingPageProps> = ({
   onOpenDownloads,
   isExternalModalOpen
 }) => {
+  const offlineDistro = isOfflineDistroMode();
   const [isCreditsOpen, setIsCreditsOpen] = useState(false);
   const [isAIModalOpen, setIsAIModalOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'Rider' | 'POV'>('Rider');
@@ -72,7 +74,7 @@ export const LandingPageContainer: React.FC<PoodleLandingPageProps> = ({
         </h1>
       </header>
 
-      <LandingPageNavigation />
+      {!offlineDistro && <LandingPageNavigation />}
       
       <main className="max-w-4xl w-full space-y-12">
         <GraphicsDisplay viewMode={viewMode} onViewModeChange={setViewMode} />
@@ -110,7 +112,7 @@ export const LandingPageContainer: React.FC<PoodleLandingPageProps> = ({
         <InsertAIModal isOpen={isAIModalOpen} onClose={() => setIsAIModalOpen(false)} />
       </main>
 
-      <LandingPageFooter />
+      {!offlineDistro && <LandingPageFooter />}
     </div>
   );
 };

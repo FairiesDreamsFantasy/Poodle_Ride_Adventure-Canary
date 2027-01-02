@@ -1,4 +1,5 @@
 import { GameState } from '../AI/In-Game/Logic/GameLogic';
+import { isInterstitialAdExemptDistro } from '../Utilities/offlineDistro';
 
 export type CourseArea = 
   | 'AdventurePath' 
@@ -74,8 +75,8 @@ export function checkCourseTransition(state: GameState): GameState {
         gridX: 50, // Center on 100x100 platform
         rampStepCount: 0,
         isAdventurePathActive: false,
-        showInterstitialAd: true,
-        currentAdLevel: (state.currentAdLevel % 3) + 1,
+        showInterstitialAd: !isInterstitialAdExemptDistro(),
+        currentAdLevel: isInterstitialAdExemptDistro() ? state.currentAdLevel : (state.currentAdLevel % 3) + 1,
         screenReaderText: `FINISH LINE! You have reached the end of the course and advanced to Level ${nextLevelNum}.`
       };
     }

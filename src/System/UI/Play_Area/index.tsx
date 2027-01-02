@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Rabbit as DogIcon, X, Clock, Pause, Play } from 'lucide-react';
 import { InterstitialAd } from '../../Registry/UI/Ads';
+import { InterstitialAdPolicyEngine } from '../../AI/In-Game/Category/UI/Ads';
+import { isInterstitialAdExemptDistro, isOfflineDistroMode } from '../../Utilities/offlineDistro';
 import { SoundManager } from '../../Sound/SoundManager';
 import { manageDoorProximity } from './General/DoorManager';
 import { 
@@ -130,6 +132,8 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
   const [isKeyboardModalOpen, setIsKeyboardModalOpen] = useState(false);
 
   const gameContainerRef = useRef<HTMLElement>(null);
+  const offlineDistro = isOfflineDistroMode();
+  const interstitialAdExempt = isInterstitialAdExemptDistro();
   const [showAd, setShowAd] = useState(false);
   const [isAdBlocked, setIsAdBlocked] = useState(false);
   const [selectedSynth, setSelectedSynth] = useState<SynthMode>('Classic');
@@ -1667,10 +1671,9 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     speak(`Keyboard layout set to ${layout}`, 'EN_US');
   };
 
-  if (showAd) {
+  if (showAd && !interstitialAdExempt) {
     const targetArea = pendingState?.nextArea || pendingState?.area;
-    const adLevel = targetArea === 'Soca_Path' ? 'Level0' : 
-                    (targetArea?.startsWith('PinkHouse') || targetArea === 'WandaPlatform' || targetArea === 'WandasWarpHouse') ? 'Level1' : 'Default';
+    const adLevel = InterstitialAdPolicyEngine.resolveThemeForArea(targetArea, pendingState?.type);
     return (
       <InterstitialAd 
         levelTheme={adLevel as any}
@@ -1697,8 +1700,13 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
         score={gameState.score} 
         onRestart={() => {
           setGameState(INITIAL_STATE);
-          setPendingState({ type: 'START_GAME', isBeta: false });
-          setShowAd(true);
+          const adDecision = InterstitialAdPolicyEngine.evaluatePreGameplay('RESTART');
+          if (adDecision.shouldShowAd) {
+            setPendingState({ type: 'START_GAME', isBeta: false });
+            setShowAd(true);
+          } else {
+            startGame(false);
+          }
         }}
         onHome={() => {
           setShowLanding(true);
@@ -1762,12 +1770,19 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
             movementMode: mount.movementMode as any
           }));
           setShowMountSelection(false);
-          setPendingState(prev => ({
-            type: 'START_GAME',
-            isBeta: false,
-            viewMode: prev?.viewMode || 'Rider'
-          }));
-          setShowAd(true);
+          const chosenViewMode = pendingState?.viewMode || 'Rider';
+          const adDecision = InterstitialAdPolicyEngine.evaluatePreGameplay('RIDE_NOW');
+          if (adDecision.shouldShowAd) {
+            setPendingState({
+              type: 'START_GAME',
+              isBeta: false,
+              viewMode: chosenViewMode,
+            });
+            setShowAd(true);
+          } else {
+            setPendingState(null);
+            startGame(false, chosenViewMode);
+          }
         }}
         onBack={() => {
           setShowMountSelection(false);
@@ -1813,8 +1828,13 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
           score={gameState.score} 
           onRestart={() => {
             setGameState(INITIAL_STATE);
-            setPendingState({ type: 'START_GAME', isBeta: false });
-            setShowAd(true);
+            const adDecision = InterstitialAdPolicyEngine.evaluatePreGameplay('RESTART');
+            if (adDecision.shouldShowAd) {
+              setPendingState({ type: 'START_GAME', isBeta: false });
+              setShowAd(true);
+            } else {
+              startGame(false);
+            }
           }}
           onHome={() => {
             setShowLanding(true);
@@ -1829,7 +1849,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
     <ThemeProvider>
       <SystemTheme
         headerComponent={
-          !isEmbedded && gameState.isHeaderVisible ? (
+          !offlineDistro && !isEmbedded && gameState.isHeaderVisible ? (
             <PlayAreaHeader 
               setGameState={setGameState} 
               onGoToLanding={() => {
@@ -1842,7 +1862,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
         menuBarComponent={
           <PlayAreaMenuBar
             onGoToLanding={() => { setShowLanding(true); setGameState(INITIAL_STATE); }}
-            isHeaderVisible={gameState.isHeaderVisible}
+            isHeaderVisible={offlineDistro ? false : gameState.isHeaderVisible}
             setGameState={setGameState} 
             gameState={gameState}
             onToggleMute={() => setIsMuted(!isMuted)}
@@ -1862,7 +1882,14 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
         hudComponent={<HUD gameState={gameState} />}
         diagnosticsComponent={<Diagnostics gameState={gameState} />}
         gameViewComponent={
-          <div ref={gameContainerRef as any} className="w-full flex flex-col items-center">
+          <div
+            ref={gameContainerRef as any}
+            className={
+              offlineDistro
+                ? 'w-full flex-1 min-h-0 flex flex-col items-center justify-center'
+                : 'w-full flex flex-col items-center'
+            }
+          >
             <GameView 
               canvasRef={canvasRef}
               gameState={gameState}
@@ -1880,7 +1907,7 @@ export default function PoodleRideAdventure({ isEmbedded = false, onBack, onOpen
             />
           </div>
         }
-        footerComponent={<PlayAreaFooter />}
+        footerComponent={!offlineDistro ? <PlayAreaFooter /> : null}
       />
 
       <MultipleChoiceOverlay 

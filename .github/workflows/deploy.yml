@@ -1,0 +1,49 @@
+name: Deploy Canary Web Bundle
+
+on:
+  push:
+    branches:
+      - Canary
+      - Stable
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    name: Build & Publish Canary Web Release
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies (Lockfile-Safe)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || npm install
+          else
+            npm install
+          fi
+
+      - name: Strict TypeScript Type-Check
+        run: npm run lint
+
+      - name: Build Canary Production Web Bundle
+        run: npm run build
+
+      - name: Upload Compiled Web Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: poodle-ride-adventure-canary-web
+          path: Poodle_Ride_Adventure_Build/
+          retention-days: 30

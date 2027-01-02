@@ -1,0 +1,56 @@
+name: Canary CI — Type-Check, Web Build & Offline Verification
+
+on:
+  push:
+    branches:
+      - main
+      - Canary
+  pull_request:
+    branches:
+      - main
+      - Canary
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-canary-build:
+    name: Verify Build & Config Lock
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies (Lockfile-Safe)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || npm install
+          else
+            npm install
+          fi
+
+      - name: Verify Workspace Integrity
+        run: npm run hydrate
+
+      - name: Strict TypeScript Type-Check
+        run: npm run lint
+
+      - name: Build Canary Web Application
+        run: npm run build
+
+      - name: Build Classic file://-Safe Offline Bundle (Zero Ads, Zero Nav Links)
+        env:
+          VITE_OFFLINE_DISTRO: "true"
+          VITE_DISTRO_TARGET: "offline-html"
+        run: npm run build:offline
+
+      - name: Run Non-Negotiable 8-Test Scientific Verification Suite
+        run: npm run test:offline

@@ -8,9 +8,11 @@
     "start": "tsx server.ts",
     "build": "node scripts/ensure_workspace_integrity.mjs && vite build",
     "preview": "vite preview",
-    "clean": "rm -rf Poodle_Ride_Adventure_Build",
+    "clean": "rm -rf Poodle_Ride_Adventure_Build dist-offline",
     "lint": "tsc --noEmit",
-    "hydrate": "node scripts/ensure_workspace_integrity.mjs"
+    "hydrate": "node scripts/ensure_workspace_integrity.mjs",
+    "build:offline": "vite build --config vite.offline.config.ts",
+    "test:offline": "node scripts/verify_offline_distro.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
